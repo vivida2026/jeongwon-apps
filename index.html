@@ -10,12 +10,10 @@
       :root {
         color-scheme: light dark;
         --bg: #f2edf8;
-        --bg-soft: #e9e1f5;
         --card: #ffffff;
         --ink: #352a4d;
         --ink-soft: #6f6390;
         --accent: #6d5a9e;
-        --accent-deep: #54427f;
         --line: #ddd2ef;
         --icon-bg: #efe8fa;
         --shadow: 0 2px 10px rgba(84, 66, 127, 0.08);
@@ -24,12 +22,10 @@
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #221a33;
-          --bg-soft: #2b2142;
           --card: #31264a;
           --ink: #f1ebfc;
           --ink-soft: #c3b6e0;
           --accent: #b7a3e3;
-          --accent-deep: #d3c4f5;
           --line: #453664;
           --icon-bg: #3d2f5e;
           --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
@@ -44,32 +40,46 @@
         color: var(--ink);
         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic",
           "Noto Sans KR", system-ui, sans-serif;
-        line-height: 1.45;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        line-height: 1.4;
       }
+
+      /* Phone: everything fits in one screen, no scrolling */
       .wrap {
         max-width: 880px;
         margin: 0 auto;
-        padding: 12px 14px 32px;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: 10px 12px max(10px, calc(env(safe-area-inset-bottom, 0px) + var(--bottom-padding, 0px) + 6px));
+        overflow: hidden;
       }
-      header { padding: 4px 2px 0; }
+      header { flex: 0 0 auto; padding: 0 2px; }
       h1 {
         margin: 0;
-        font-size: 15px;
+        font-size: 13px;
         font-weight: 700;
-        letter-spacing: 0;
         line-height: 1.3;
         color: var(--ink-soft);
       }
-      section { margin-top: 20px; }
+      section {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        margin-top: 10px;
+      }
+      section:nth-of-type(1) { flex: 3.15 1 0; }
+      section:nth-of-type(2) { flex: 1.08 1 0; }
+      section:nth-of-type(3) { flex: 1.08 1 0; }
       h2 {
-        margin: 0 2px 10px;
-        font-size: 18px;
+        flex: 0 0 auto;
+        margin: 0 2px 6px;
+        font-size: 13px;
         font-weight: 800;
         letter-spacing: -0.01em;
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
       }
       h2::after {
         content: "";
@@ -79,29 +89,29 @@
         background: var(--line);
       }
       .grid {
+        flex: 1 1 0;
+        min-height: 0;
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 9px;
-      }
-      @media (min-width: 640px) {
-        .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-        .wrap { padding: 20px 24px 40px; }
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 1fr;
+        gap: 8px;
       }
       .card {
         display: flex;
         align-items: center;
-        gap: 12px;
-        min-height: 66px;
-        padding: 11px 12px 11px 13px;
+        gap: 9px;
+        min-height: 0;
+        padding: 8px 10px;
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 16px;
+        border-radius: 15px;
         box-shadow: var(--shadow);
         color: inherit;
         text-decoration: none;
         -webkit-tap-highlight-color: transparent;
         transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
       }
+      .card.wide { grid-column: span 2; }
       .card:hover, .card:focus-visible {
         transform: translateY(-2px);
         box-shadow: var(--shadow-hover);
@@ -111,11 +121,11 @@
       .card:active { transform: scale(0.99); }
       .icon {
         flex: 0 0 auto;
-        width: 44px;
-        height: 44px;
+        width: clamp(32px, 5.6dvh, 44px);
+        height: clamp(32px, 5.6dvh, 44px);
         display: grid;
         place-items: center;
-        font-size: 23px;
+        font-size: clamp(18px, 3dvh, 23px);
         line-height: 1;
         background: var(--icon-bg);
         border-radius: 12px;
@@ -123,29 +133,65 @@
       .text { flex: 1; min-width: 0; }
       .name {
         display: block;
-        font-size: 18px;
+        font-size: clamp(14px, 2.1dvh, 16.5px);
         font-weight: 800;
         letter-spacing: -0.01em;
+        line-height: 1.25;
+        word-break: keep-all;
       }
       .desc {
         display: block;
         margin-top: 2px;
-        font-size: 14px;
+        font-size: clamp(11px, 1.65dvh, 12.5px);
+        line-height: 1.3;
         color: var(--ink-soft);
         word-break: keep-all;
       }
-      .arrow {
-        flex: 0 0 auto;
-        font-size: 22px;
-        font-weight: 300;
-        color: var(--accent);
-        padding-right: 2px;
-      }
+      .arrow { display: none; }
       footer {
-        margin-top: 26px;
+        flex: 0 0 auto;
+        margin-top: 9px;
         text-align: center;
-        font-size: 14px;
+        font-size: 12px;
         color: var(--ink-soft);
+      }
+
+      /* Very short screens (small phones, landscape): tighten further */
+      @media (max-width: 639px) and (max-height: 600px) {
+        .wrap { padding-top: 6px; }
+        section { margin-top: 6px; }
+        h2 { margin-bottom: 4px; font-size: 12px; }
+        .grid { gap: 6px; }
+        .card { padding: 5px 8px; border-radius: 12px; }
+        .desc { display: none; }
+        footer { display: none; }
+      }
+
+      /* Larger screens: roomier cards, natural height */
+      @media (min-width: 640px) {
+        .wrap {
+          height: auto;
+          display: block;
+          overflow: visible;
+          padding: 20px 24px 40px;
+        }
+        h1 { font-size: 15px; }
+        section { display: block; margin-top: 20px; }
+        h2 { margin: 0 2px 10px; font-size: 18px; gap: 10px; }
+        .grid { display: grid; grid-auto-rows: auto; gap: 10px; }
+        .card { min-height: 66px; padding: 11px 12px 11px 13px; gap: 12px; border-radius: 16px; }
+        .icon { width: 44px; height: 44px; font-size: 23px; }
+        .name { font-size: 18px; }
+        .desc { font-size: 14px; }
+        .arrow {
+          display: block;
+          flex: 0 0 auto;
+          font-size: 22px;
+          font-weight: 300;
+          color: var(--accent);
+          padding-right: 2px;
+        }
+        footer { margin-top: 26px; font-size: 14px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .card { transition: none; }
@@ -164,7 +210,7 @@
         <h2 id="daily">매일 쓰는 것</h2>
         <div class="grid">
           <a class="card" href="https://vivida2026.github.io/gyeongju-lunch/" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">🍚</span>
+            <span class="icon" aria-hidden="true">🍱</span>
             <span class="text">
               <span class="name">경주 점심 뽑기</span>
               <span class="desc">오늘 점심 뭐 먹지? 동네·메뉴 골라 뽑기</span>
@@ -199,7 +245,7 @@
             <span class="arrow" aria-hidden="true">›</span>
           </a>
 
-          <a class="card" href="https://vivida2026.github.io/nayi-memo/" target="_blank" rel="noopener">
+          <a class="card wide" href="https://vivida2026.github.io/nayi-memo/" target="_blank" rel="noopener">
             <span class="icon" aria-hidden="true">📝</span>
             <span class="text">
               <span class="name">나의 메모</span>
@@ -214,7 +260,7 @@
         <h2 id="hobby">기록·취미</h2>
         <div class="grid">
           <a class="card" href="https://vivida2026.github.io/nayi-haru/" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">📔</span>
+            <span class="icon" aria-hidden="true">🌙</span>
             <span class="text">
               <span class="name">나의 하루</span>
               <span class="desc">하루 한 줄, 나의 일기</span>
@@ -223,7 +269,7 @@
           </a>
 
           <a class="card" href="https://vivida2026.github.io/seungyoon-gasajib/" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">🎤</span>
+            <span class="icon" aria-hidden="true">🎧</span>
             <span class="text">
               <span class="name">이승윤 가사집</span>
               <span class="desc">앨범별 노래와 오늘의 한 곡</span>
@@ -236,7 +282,7 @@
       <section aria-labelledby="game">
         <h2 id="game">게임</h2>
         <div class="grid">
-          <a class="card" href="https://vivida2026.github.io/silla-sanseongbi/" target="_blank" rel="noopener">
+          <a class="card wide" href="https://vivida2026.github.io/silla-sanseongbi/" target="_blank" rel="noopener">
             <span class="icon" aria-hidden="true">👑</span>
             <span class="text">
               <span class="name">신라 보물비</span>
