@@ -14,6 +14,7 @@
         --ink: #352a4d;
         --ink-soft: #6f6390;
         --accent: #6d5a9e;
+        --accent-ink: #ffffff;
         --line: #ddd2ef;
         --icon-bg: #efe8fa;
         --shadow: 0 2px 10px rgba(84, 66, 127, 0.08);
@@ -26,6 +27,7 @@
           --ink: #f1ebfc;
           --ink-soft: #c3b6e0;
           --accent: #b7a3e3;
+          --accent-ink: #2a2044;
           --line: #453664;
           --icon-bg: #3d2f5e;
           --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
@@ -143,9 +145,57 @@
       footer {
         flex: 0 0 auto;
         margin-top: 9px;
-        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
         font-size: 12px;
         color: var(--ink-soft);
+      }
+      .share-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 14px;
+        border: none;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 800;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .share-btn:hover, .share-btn:focus-visible {
+        box-shadow: var(--shadow-hover);
+        outline: none;
+      }
+      .share-btn:active { transform: scale(0.97); }
+      .share-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        transform: translate(-50%, 12px);
+        max-width: calc(100vw - 32px);
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 13.5px;
+        font-weight: 700;
+        text-align: center;
+        word-break: keep-all;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 10;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
       }
 
       /* Very short screens (small phones, landscape): tighten further */
@@ -156,7 +206,9 @@
         .grid { gap: 6px; }
         .card { padding: 5px 8px; border-radius: 12px; }
         .desc { display: none; }
-        footer { display: none; }
+        footer { margin-top: 6px; }
+        .footer-text { display: none; }
+        .share-btn { padding: 5px 12px; }
       }
 
       /* Larger screens: roomier cards, natural height */
@@ -183,10 +235,12 @@
           padding-right: 2px;
         }
         footer { margin-top: 26px; font-size: 14px; }
+        .share-btn { padding: 8px 18px; font-size: 14px; }
+        .share-btn svg { width: 16px; height: 16px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .card { transition: none; }
-        .card:hover, .card:active { transform: none; }
+        .card, .share-btn, .toast { transition: none; }
+        .card:hover, .card:active, .share-btn:active { transform: none; }
       }
     </style>
   <link rel="manifest" href="https://vivida2026.github.io/jeongwon-apps/manifest.json" />
@@ -280,8 +334,77 @@
         </div>
       </section>
 
-      <footer>앱 8개가 한곳에 모였어요 💜</footer>
+      <footer>
+        <span class="footer-text">앱 8개가 한곳에 모였어요 💜</span>
+        <button class="share-btn" type="button" id="shareBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15V4" />
+            <path d="m7 8 5-5 5 5" />
+            <path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6" />
+          </svg>
+          공유하기
+        </button>
+      </footer>
     </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var SHARE_TITLE = "by 정원";
+        var SHARE_URL = "https://vivida2026.github.io/jeongwon-apps/";
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+
+        function showToast(message) {
+          toast.textContent = message;
+          toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove("show");
+          }, 2400);
+        }
+
+        function copyUrl() {
+          function done() { showToast("주소가 복사됐어요!"); }
+          function fail() { showToast(SHARE_URL); }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_URL).then(done, function () {
+              legacyCopy() ? done() : fail();
+            });
+          } else {
+            legacyCopy() ? done() : fail();
+          }
+        }
+
+        function legacyCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = SHARE_URL;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        document.getElementById("shareBtn").addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: SHARE_TITLE, url: SHARE_URL }).catch(function (err) {
+              // User closed the share sheet: leave it at that.
+              if (err && err.name === "AbortError") return;
+              copyUrl();
+            });
+          } else {
+            copyUrl();
+          }
+        });
+      })();
+    </script>
   <div style="text-align:center;font-size:12px;color:#8a7aa8;padding:2px 0 8px">by 정원</div>
 </body>
 </html>
