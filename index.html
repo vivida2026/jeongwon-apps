@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/jeongwon-apps/icon-192.png" />
+    <title>정원의 앱 모음</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2edf8;
+        --bg-soft: #e9e1f5;
+        --card: #ffffff;
+        --ink: #352a4d;
+        --ink-soft: #6f6390;
+        --accent: #6d5a9e;
+        --accent-deep: #54427f;
+        --line: #ddd2ef;
+        --icon-bg: #efe8fa;
+        --shadow: 0 2px 10px rgba(84, 66, 127, 0.08);
+        --shadow-hover: 0 6px 20px rgba(84, 66, 127, 0.16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221a33;
+          --bg-soft: #2b2142;
+          --card: #31264a;
+          --ink: #f1ebfc;
+          --ink-soft: #c3b6e0;
+          --accent: #b7a3e3;
+          --accent-deep: #d3c4f5;
+          --line: #453664;
+          --icon-bg: #3d2f5e;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+          --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans KR", system-ui, sans-serif;
+        line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 20px 18px 44px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: flex-end;
+        min-height: 24px;
+      }
+      .by {
+        font-size: 14px;
+        color: var(--ink-soft);
+        letter-spacing: 0.02em;
+      }
+      header { padding: 6px 2px 8px; }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 8vw, 44px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--accent-deep);
+      }
+      .subtitle {
+        margin: 8px 0 0;
+        font-size: 18px;
+        color: var(--ink-soft);
+      }
+      section { margin-top: 34px; }
+      h2 {
+        margin: 0 2px 14px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      h2::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--line);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+        .wrap { padding: 28px 24px 56px; }
+      }
+      .card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 92px;
+        padding: 18px 16px 18px 18px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        color: inherit;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      }
+      .card:hover, .card:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+        border-color: var(--accent);
+        outline: none;
+      }
+      .card:active { transform: scale(0.99); }
+      .icon {
+        flex: 0 0 auto;
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        line-height: 1;
+        background: var(--icon-bg);
+        border-radius: 16px;
+      }
+      .text { flex: 1; min-width: 0; }
+      .name {
+        display: block;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .desc {
+        display: block;
+        margin-top: 3px;
+        font-size: 16px;
+        color: var(--ink-soft);
+        word-break: keep-all;
+      }
+      .arrow {
+        flex: 0 0 auto;
+        font-size: 28px;
+        font-weight: 300;
+        color: var(--accent);
+        padding-right: 2px;
+      }
+      footer {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card { transition: none; }
+        .card:hover, .card:active { transform: none; }
+      }
+    </style>
+  <link rel="manifest" href="https://vivida2026.github.io/jeongwon-apps/manifest.json" />
+</head>
+  <body>
+    <div class="wrap">
+      <div class="topbar"><span class="by">by 정원</span></div>
+
+      <header>
+        <h1>정원의 앱 모음</h1>
+        <p class="subtitle">내가 만든 앱, 한곳에서 바로 열어요.</p>
+      </header>
+
+      <section aria-labelledby="daily">
+        <h2 id="daily">매일 쓰는 것</h2>
+        <div class="grid">
+          <a class="card" href="https://vivida2026.github.io/gyeongju-lunch/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">🍚</span>
+            <span class="text">
+              <span class="name">경주 점심 뽑기</span>
+              <span class="desc">오늘 점심 뭐 먹지? 동네·메뉴 골라 뽑기</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="card" href="https://vivida2026.github.io/haru-letter/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">💌</span>
+            <span class="text">
+              <span class="name">정원의 하루편지</span>
+              <span class="desc">매일 아침 도착하는 편지와 오늘의 영어</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="card" href="https://vivida2026.github.io/naecha-eodi/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">🚗</span>
+            <span class="text">
+              <span class="name">내차 어디?</span>
+              <span class="desc">주차한 자리 기록하고 바로 찾기</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="card" href="https://vivida2026.github.io/haru-chaenggim/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">💊</span>
+            <span class="text">
+              <span class="name">하루챙김</span>
+              <span class="desc">약 체크·식단·혈당·혈압 기록</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="card" href="https://vivida2026.github.io/nayi-memo/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">📝</span>
+            <span class="text">
+              <span class="name">나의 메모</span>
+              <span class="desc">메모와 가고 싶은 곳 모아두기</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="hobby">
+        <h2 id="hobby">기록·취미</h2>
+        <div class="grid">
+          <a class="card" href="https://vivida2026.github.io/nayi-haru/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">📔</span>
+            <span class="text">
+              <span class="name">나의 하루</span>
+              <span class="desc">하루 한 줄, 나의 일기</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="card" href="https://vivida2026.github.io/seungyoon-gasajib/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">🎤</span>
+            <span class="text">
+              <span class="name">이승윤 가사집</span>
+              <span class="desc">앨범별 노래와 오늘의 한 곡</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="game">
+        <h2 id="game">게임</h2>
+        <div class="grid">
+          <a class="card" href="https://vivida2026.github.io/silla-sanseongbi/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">👑</span>
+            <span class="text">
+              <span class="name">신라 보물비</span>
+              <span class="desc">떨어지는 보물을 바구니로 받아요</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>앱 8개가 한곳에 모였어요 💜</footer>
+    </div>
+  </body>
+</html>
