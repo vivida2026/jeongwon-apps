@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>로드킬 빠른 신고</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --text: #111214;
+  --quiet: #646A73;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --accent: #C62828;
+  --accent-bg: rgba(198, 40, 40, 0.10);
+  --green: #1B7A46;
+  --green-bg: rgba(27, 122, 70, 0.11);
+  --amber: #9E5600;
+  --amber-bg: rgba(217, 130, 0, 0.13);
+  --blue: #1D5DC6;
+  --blue-bg: rgba(29, 93, 198, 0.10);
+  --radius-card: 20px;
+  --radius-part: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgba(255, 255, 255, 0.08);
+    --text: #F4F5F7;
+    --quiet: #B2B7C2;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --accent: #FF7B7B;
+    --accent-bg: rgba(255, 100, 100, 0.16);
+    --green: #5AD18B;
+    --green-bg: rgba(90, 209, 139, 0.15);
+    --amber: #FFBE55;
+    --amber-bg: rgba(255, 180, 50, 0.16);
+    --blue: #7AB0FF;
+    --blue-bg: rgba(122, 176, 255, 0.16);
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px calc(40px + env(safe-area-inset-bottom));
+}
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+header.top h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sub { font-size: 12px; color: var(--quiet); }
+
+.safety {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-radius: 16px;
+  padding: 13px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+  margin: 10px 0 6px;
+}
+.label:first-child { margin-top: 0; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  appearance: none;
+  border: none;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.chip:active { transform: scale(0.97); }
+
+/* Primary call card */
+.call-primary {
+  background: var(--accent-bg);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 12px;
+}
+.call-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.call-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 4px 0 2px;
+}
+.call-desc {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.call-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  background: var(--accent);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 14px;
+  transition: transform 120ms ease-out;
+}
+.call-btn:active { transform: scale(0.98); }
+
+.alt-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.alt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.alt-btn span.num { color: var(--blue); font-weight: 700; }
+
+/* Location & Script */
+.gps-btn, .copy-btn, .save-btn {
+  appearance: none;
+  border: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+.gps-btn { background: var(--blue-bg); color: var(--blue); }
+.copy-btn { background: var(--key); color: var(--on-key); margin-top: 8px; }
+.save-btn { background: var(--green-bg); color: var(--green); margin-top: 8px; }
+
+.input {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  min-height: 44px;
+  margin-top: 8px;
+  outline: none;
+}
+.script-box {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+.toast {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+.log-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.log-item + .log-item { border-top: 1px solid var(--fill); }
+.log-time { font-size: 11px; color: var(--quiet); }
+.del-btn {
+  appearance: none;
+  border: none;
+  background: var(--fill);
+  color: var(--quiet);
+  font: inherit;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.5;
+  text-align: center;
+  padding-top: 4px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>로드킬 빠른 신고</h1>
+    <div class="sub">경주 · 전국 공용</div>
+  </header>
+
+  <div class="safety">
+    비상등 켜고 안전지대 정차 후 전화하세요.<br>
+    2차 사고 위험이 크니 도로 위로 직접 나가지 마세요.
+  </div>
+
+  <section class="card">
+    <h2>어디에서 발견하셨나요?</h2>
+
+    <div class="label">도로 종류</div>
+    <div class="chips" id="roadChips"></div>
+
+    <div class="label">동물 상태</div>
+    <div class="chips" id="stateChips"></div>
+
+    <div class="label">동물</div>
+    <div class="chips" id="animalChips"></div>
+
+    <div id="resultBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>위치 · 신고 멘트 복사</h2>
+    <button type="button" class="gps-btn" id="gpsBtn">현재 GPS 좌표 불러오기</button>
+    <input type="text" class="input" id="locInput" placeholder="위치 메모 (예: 경주 현곡면 국도 7호선 방면, ○○앞)">
+    <div class="script-box" id="scriptBox" style="user-select:text;-webkit-user-select:text"></div>
+    <div class="label" style="margin-top:6px">위 신고 멘트를 길게 눌러 복사하세요 (또는 전화 연결 후 그대로 읽어 주세요)</div>
+    <button type="button" class="save-btn" id="saveBtn">내 신고 기록에 남기기</button>
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <section class="card" id="logCard" style="display:none">
+    <h2>내 신고 기록</h2>
+    <div id="logList"></div>
+  </section>
+
+  <div class="disclaimer">
+    출처: 정부민원안내콜센터(110) · 경상북도 산림문화체험센터 야생동물구조센터 · 대한민국 정책브리핑 (2026-12-29 확인).<br>
+    야간·공휴일이나 관할 외 지역은 110번으로 거시면 해당 담당 기관으로 안내됩니다.
+  </div>
+</div>
+
+<script>
+(function () {
+  var ROADS = [
+    { id: 'local', label: '일반도로 · 시내' },
+    { id: 'national', label: '국도 · 지방도' },
+    { id: 'highway', label: '고속도로' }
+  ];
+  var STATES = [
+    { id: 'dead', label: '사망 (수거 요청)' },
+    { id: 'alive', label: '살아 있음 (구조 요청)' }
+  ];
+  var ANIMALS = [
+    { id: 'cat', label: '고양이' },
+    { id: 'dog', label: '개' },
+    { id: 'wild', label: '고라니·야생동물' },
+    { id: 'other', label: '기타' }
+  ];
+
+  var road = sessionStorage.getItem('rk_road') || 'local';
+  var state = sessionStorage.getItem('rk_state') || 'dead';
+  var animal = sessionStorage.getItem('rk_animal') || 'cat';
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined && txt !== null) e.textContent = txt;
+    return e;
+  }
+
+  function renderChips(id, items, cur, onPick) {
+    var wrap = document.getElementById(id);
+    wrap.textContent = '';
+    items.forEach(function (it) {
+      var b = el('button', 'chip' + (it.id === cur ? ' active' : ''), it.label);
+      b.type = 'button';
+      b.addEventListener('click', function () { onPick(it.id); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function getRecommendation() {
+    if (road === 'highway') {
+      return {
+        kicker: '고속도로 · 가장 빠름',
+        name: '한국도로공사 콜센터',
+        tel: '1588-2504',
+        desc: '이정표(거리표지·방면)를 함께 말씀해 주세요. 2차 사고 방지를 위해 차 안에서 안전하게 신고하세요.',
+        alts: [
+          { name: '정부민원안내콜센터', tel: '110' }
+        ]
+      };
+    }
+    if (state === 'alive' && (animal === 'wild' || animal === 'other')) {
+      return {
+        kicker: '살아 있는 야생동물 구조',
+        name: '경북 야생동물구조센터',
+        tel: '054-840-8251',
+        desc: '직접 만지지 말고 멀리서 지켜보며 구조센터에 연락해 주세요. 야간·공휴일에는 아래 번호로 연락하세요.',
+        alts: [
+          { name: '야간 · 공휴일 구조', tel: '054-840-8280' },
+          { name: '경주시 환경과', tel: '054-779-6364' },
+          { name: '정부민원안내콜센터', tel: '110' }
+        ]
+      };
+    }
+    if (state === 'alive') {
+      return {
+        kicker: '살아 있는 개 · 고양이 (경주 직통)',
+        name: '경주시청 대표 · 당직 (평일 환경과 연결)',
+        tel: '054-779-8585',
+        desc: '개·고양이 등 반려동물은 지자체 담당 부서로 바로 신고하는 게 가장 빠릅니다. 평일 주간에는 아래 환경과 직통도 가능해요.',
+        alts: [
+          { name: '경주시 환경과 직통 (평일)', tel: '054-779-6364' },
+          { name: '정부민원안내콜센터 (전국)', tel: '110' }
+        ]
+      };
+    }
+    return {
+      kicker: road === 'national' ? '국도 · 지방도 수거 (직통 우선)' : '일반도로 · 시내 수거 (경주 직통)',
+      name: '경주시 환경과 직통 (평일)',
+      tel: '054-779-6364',
+      desc: '110은 중앙 콜센터를 거쳐야 합니다. 평일 주간은 경주시 환경과 직통, 야간·공휴일은 경주시청 당직실로 바로 연결하세요.',
+      alts: [
+        { name: '경주시청 대표 · 야간/공휴일 당직', tel: '054-779-8585' },
+        { name: '환경부 민원 (지역번호+128)', tel: '128' },
+        { name: '정부민원안내콜센터 (다른 지역)', tel: '110' }
+      ]
+    };
+  }
+
+  function renderResult() {
+    var r = getRecommendation();
+    var box = document.getElementById('resultBox');
+    box.textContent = '';
+
+    var p = el('div', 'call-primary');
+    p.appendChild(el('div', 'call-kicker', r.kicker));
+    p.appendChild(el('div', 'call-name', r.name));
+    p.appendChild(el('div', 'call-desc', r.desc));
+
+    var a = el('a', 'call-btn', r.tel + ' 바로 전화하기');
+    a.href = 'tel:' + r.tel;
+    p.appendChild(a);
+    box.appendChild(p);
+
+    if (r.alts && r.alts.length) {
+      var alts = el('div', 'alt-list');
+      r.alts.forEach(function (x) {
+        var ab = el('a', 'alt-btn');
+        ab.href = 'tel:' + x.tel;
+        ab.appendChild(el('span', '', x.name));
+        ab.appendChild(el('span', 'num', x.tel));
+        alts.appendChild(ab);
+      });
+      box.appendChild(alts);
+    }
+  }
+
+  function buildScript() {
+    var roadLabel = (ROADS.find(function (x) { return x.id === road; }) || ROADS[0]).label;
+    var stateLabel = (STATES.find(function (x) { return x.id === state; }) || STATES[0]).label;
+    var animalLabel = (ANIMALS.find(function (x) { return x.id === animal; }) || ANIMALS[0]).label;
+    var loc = document.getElementById('locInput').value.trim() || '(위치 입력 또는 위 GPS 버튼 클릭)';
+    return '안녕하세요, 로드킬 신고합니다.\n- 도로: ' + roadLabel + '\n- 동물: ' + animalLabel + '\n- 상태: ' + stateLabel + '\n- 위치: ' + loc;
+  }
+
+  function renderScript() {
+    document.getElementById('scriptBox').textContent = buildScript();
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    setTimeout(function () { if (t.textContent === msg) t.textContent = ''; }, 2400);
+  }
+
+  document.getElementById('locInput').addEventListener('input', renderScript);
+
+  document.getElementById('gpsBtn').addEventListener('click', function () {
+    if (!navigator.geolocation) {
+      toast('이 환경에서는 GPS를 지원하지 않아요. 폰의 피클 앱에서 열거나 도로명을 직접 적어 주세요.');
+      return;
+    }
+    toast('GPS 위치 확인 중...');
+    function onOk(pos) {
+      var lat = pos.coords.latitude.toFixed(5);
+      var lng = pos.coords.longitude.toFixed(5);
+      var cur = document.getElementById('locInput').value.trim();
+      var coord = 'GPS ' + lat + ', ' + lng;
+      document.getElementById('locInput').value = cur ? (cur + ' (' + coord + ')') : coord;
+      renderScript();
+      toast('GPS 좌표를 넣었어요!');
+    }
+    function onFail(err) {
+      if (err && err.code === 1) {
+        toast('위치 권한이 꺼져 있어요. 앱 위치 허용을 켜거나 도로명을 직접 적어 주세요.');
+      } else if (err && err.code === 3) {
+        toast('위치 확인 시간이 초과됐어요. 야외에서 다시 누르거나 도로명을 적어 주세요.');
+      } else {
+        toast('현재 위치를 찾지 못했어요. (PC나 실내는 안 잡힐 수 있어요) 도로명을 직접 적어 주세요.');
+      }
+    }
+    navigator.geolocation.getCurrentPosition(onOk, function (err) {
+      if (err && err.code === 1) { onFail(err); return; }
+      navigator.geolocation.getCurrentPosition(onOk, onFail, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+    }, { enableHighAccuracy: true, timeout: 6000 });
+  });
+
+  function loadLogs() {
+    var arr = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('rk_log_') === 0) {
+        try {
+          var v = JSON.parse(localStorage.getItem(k));
+          if (v) arr.push({ key: k, data: v });
+        } catch (e) {}
+      }
+    }
+    arr.sort(function (a, b) { return (b.data.ts || 0) - (a.data.ts || 0); });
+    return arr;
+  }
+
+  function renderLogs() {
+    var arr = loadLogs();
+    var card = document.getElementById('logCard');
+    var list = document.getElementById('logList');
+    list.textContent = '';
+    if (!arr.length) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = '';
+    arr.forEach(function (item) {
+      var row = el('div', 'log-item');
+      var left = el('div', '');
+      left.appendChild(el('div', '', (item.data.animal || '') + ' · ' + (item.data.state || '') + ' · ' + (item.data.loc || '위치 미기재')));
+      left.appendChild(el('div', 'log-time', item.data.time || ''));
+      row.appendChild(left);
+      var del = el('button', 'del-btn', '삭제');
+      del.type = 'button';
+      del.addEventListener('click', function () {
+        localStorage.removeItem(item.key);
+        renderLogs();
+      });
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    var now = new Date();
+    var ts = now.getTime();
+    var animalLabel = (ANIMALS.find(function (x) { return x.id === animal; }) || ANIMALS[0]).label;
+    var stateLabel = (STATES.find(function (x) { return x.id === state; }) || STATES[0]).label;
+    var rec = {
+      ts: ts,
+      time: now.toLocaleString('ko-KR'),
+      animal: animalLabel,
+      state: stateLabel,
+      loc: document.getElementById('locInput').value.trim() || '위치 미기재'
+    };
+    localStorage.setItem('rk_log_' + ts, JSON.stringify(rec));
+    renderLogs();
+    toast('신고 기록에 저장했어요!');
+  });
+
+  function renderAll() {
+    renderChips('roadChips', ROADS, road, function (v) { road = v; sessionStorage.setItem('rk_road', v); renderAll(); });
+    renderChips('stateChips', STATES, state, function (v) { state = v; sessionStorage.setItem('rk_state', v); renderAll(); });
+    renderChips('animalChips', ANIMALS, animal, function (v) { animal = v; sessionStorage.setItem('rk_animal', v); renderAll(); });
+    renderResult();
+    renderScript();
+    renderLogs();
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
