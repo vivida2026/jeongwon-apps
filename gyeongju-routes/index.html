@@ -280,13 +280,122 @@ header.top h1 {
 }
 .ext-link span.sub { font-size: 12px; color: var(--quiet); font-weight: 500; }
 .disclaimer { font-size: 12px; color: var(--quiet); line-height: 1.5; padding: 6px 4px 0; text-align: center; }
+
+/* QR share */
+.top-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.qr-btn {
+  appearance: none;
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.qr-btn:active { transform: scale(0.96); }
+
+.qr-card-row { display: flex; align-items: center; gap: 14px; }
+.qr-thumb-btn {
+  appearance: none;
+  border: none;
+  background: #FFFFFF;
+  padding: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 0;
+  transition: transform 120ms ease-out;
+}
+.qr-thumb-btn:active { transform: scale(0.97); }
+.qr-thumb-btn img {
+  display: block;
+  width: 108px;
+  height: 108px;
+  border-radius: 12px;
+  image-rendering: pixelated;
+}
+.qr-card-info { flex: 1; min-width: 0; }
+.qr-card-desc { font-size: 13px; color: var(--quiet); line-height: 1.45; margin-bottom: 6px; }
+.qr-card-url {
+  display: block;
+  font-size: 12px;
+  color: var(--blue);
+  line-height: 1.4;
+  word-break: break-all;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 8px 0;
+}
+.qr-card-url:active { opacity: 0.7; }
+
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.qr-modal[hidden] { display: none; }
+.qr-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+.qr-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  max-height: calc(100% - 8px);
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius-card);
+  padding: 22px 20px calc(16px + env(safe-area-inset-bottom));
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+.qr-dialog h2 { margin: 0 0 4px; font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+.qr-dialog-desc { font-size: 13px; color: var(--quiet); line-height: 1.45; margin-bottom: 14px; }
+.qr-dialog-img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  image-rendering: pixelated;
+}
+.qr-dialog-url { font-size: 12px; color: var(--blue); line-height: 1.4; word-break: break-all; margin-bottom: 16px; }
+.qr-close {
+  appearance: none;
+  border: none;
+  background: var(--key);
+  color: var(--on-key);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.qr-close:active { transform: scale(0.97); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <h1 id="appTitle">경주 시내버스 노선</h1>
-    <div class="sub-date" id="checkedDate"></div>
+    <div class="top-right">
+      <div class="sub-date" id="checkedDate"></div>
+      <button class="qr-btn" id="qrOpen" type="button" aria-label="QR 코드 보기" aria-haspopup="dialog">QR</button>
+    </div>
   </header>
 
   <div class="lang-bar" role="group" aria-label="Language">
@@ -327,13 +436,38 @@ header.top h1 {
     <div class="card" id="linksCard"></div>
   </main>
 
+  <section class="card" id="qrCard">
+    <h2 id="qrCardTitle"></h2>
+    <div class="qr-card-row">
+      <button class="qr-thumb-btn" id="qrCardOpen" type="button" aria-label="QR 코드 보기" aria-haspopup="dialog">
+        <img id="qrCardImg" src="gyeongju-routes-qr.png" alt="QR" width="108" height="108">
+      </button>
+      <div class="qr-card-info">
+        <div class="qr-card-desc" id="qrCardDesc"></div>
+        <a class="qr-card-url" id="qrCardUrl" href="https://vivida2026.github.io/jeongwon-apps/gyeongju-routes/" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </section>
+
   <div class="disclaimer" id="disclaimer"></div>
+</div>
+
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+  <div class="qr-backdrop" id="qrBackdrop"></div>
+  <div class="qr-dialog" role="document">
+    <h2 id="qrModalTitle"></h2>
+    <div class="qr-dialog-desc" id="qrModalDesc"></div>
+    <img class="qr-dialog-img" id="qrModalImg" src="gyeongju-routes-qr.png" alt="QR" width="220" height="220">
+    <div class="qr-dialog-url" id="qrModalUrl"></div>
+    <button class="qr-close" id="qrClose" type="button"></button>
+  </div>
 </div>
 
 <script id="busData" type="application/json">{"checkedAt":"2026-12-29","transfer":["2012-10-15부터 전면 무료환승 실시.","교통카드로 하차 태그 후 30분 이내 다른 노선 버스로 1회 환승 무료.","현금 승차 또는 같은 노선은 무료환승 제외.","여러 명 환승 시 카드 소지자 1인에 한하여 무료(1인 1카드).","환승 추가요금: 환승 형태와 무관하게 일반·청소년·어린이 모두 무료(경주시 교통정보센터 요금안내).","경주문화관광 안내: 하차 후 30분 이내 1일 1회 환승 가능(교통카드 이용 시, 타 노선만)."],"station":{"boardingStop":{"name":"경주역(KTX)","stopCode":"03142","bstopId":352000923,"lat":35.7983594419516,"lon":129.140007986345,"address":"경상북도 경주시 건천읍 경주역로 80","note":"경주역을 출발하는 모든 노선(50·51·60·61·70·331·700·710·711·1100·1150·1200·1600)이 이 정류장에서 탄다. 정류소 번호 03142는 공공데이터포털 전국 버스정류장 위치정보·경주시 BIS 정류소 코드."},"arrivalStop":{"name":"경주역(KTX)종점","stopCode":"03143","bstopId":352000145,"lat":35.79895,"lon":129.140488,"note":"순환 노선이 회차해 도착하는 정류장. 승차 정류장(03142)과 좌표 기준 약 79m 떨어져 있음."},"notFromStation":[{"number":"71","finding":"2026-12-29 경주시 교통정보센터(BIS) 전체 노선 목록(108개 노선명)에 71번이 없다. 2023-02-23 경주시 보도에는 경주역 경유 노선으로 71번이 언급되어 있으나 현재는 운행 정보를 찾을 수 없다."},{"number":"203","finding":"BIS 정류장 순서상 경주역(KTX)을 지나지 않는다. 시외버스터미널이 기점이고 시내 방향은 203 하행(시외버스터미널→옥산1리.독락당)뿐이다. 경주역에서 가려면 터미널에서 환승."},{"number":"500","finding":"BIS 정류장 순서상 경주역(KTX)을 지나지 않는다. 시외버스터미널 기점 순환(내남·봉계)이라 경주역에서 가려면 터미널에서 환승."},{"number":"302","finding":"BIS 정류장 순서상 경주역(KTX)을 지나지 않는다(서악·무열왕릉·건천 방향). 2024년 방문기에는 경주역 정차로 소개되었으나 현재 데이터에는 없다."},{"number":"1000","finding":"BIS상 황리단길공영주차장 또는 경주월드 기점의 급행 순환으로, 경주역(KTX) 정류장을 지나지 않는다."}],"generalCautions":["경주 시내버스 요금은 거리와 무관하게 한 요금: 일반 현금 1,500원·교통카드 1,450원. 만 6~18세는 어린이·청소년 교통카드로 무료(현금은 1,200원/800원). 70세 이상 경주시 어르신 카드 무료.","환승: 교통카드로 하차 태그 후 30분 이내 다른 노선으로 1회 무료. 현금 승차·같은 노선은 제외. 여러 명이 카드 1장으로 타면 환승 할인은 카드 소지자 1명만.","위의 소요시간은 일부만 경주시 공식 안내(시내 20~25분, 터미널→불국사 35~45분)이고 나머지는 추정 표시다. BIS에는 노선별 소요시간이 없다.","첫차·막차·배차간격은 경주시 교통정보센터 BIS 노선목록의 FIRST_RUN_HHMI / LAST_RUN_HHMI / MAX_HEAD(최대 배차간격) 값이다. 정확한 개별 출발 시각표는 BIS에 비어 있어 실시간 BIS(livebus.gyeongju.go.kr)나 현장 안내 확인이 필요하다."],"destinations":[{"order":1,"id":"terminal-and-city-center","name":"시외·고속버스터미널 / 시내 중심","summary":"경주역에서 시내로 들어가는 가장 기본 경로. 거의 모든 노선이 터미널을 지난다.","buses":["50","51","70","331","700","710","711","60","61","1100","1150","1200"],"alightStop":"고속버스.시외버스터미널 (정류소번호 01045) — 1200번은 시외버스터미널 (01224)","byBus":[{"number":"50","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":19,"stopsAfterBoard":18,"note":"충효·신경주대 방면으로 돌아서 터미널 도착"},{"number":"51","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":19,"stopsAfterBoard":18,"note":"충효·신경주대 방면으로 돌아서 터미널 도착"},{"number":"70","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":19,"stopsAfterBoard":18,"note":"충효·신경주대 방면으로 돌아서 터미널 도착"},{"number":"331","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":20,"stopsAfterBoard":19,"note":"경주역세권(데시앙) 경유 후 충효→터미널"},{"number":"700","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":19,"stopsAfterBoard":18,"note":"감포까지 가는 노선이라 운행이 적음(첫차 07:50·막차 14:50). 같은 방향으로 먼저 오는 50·51·70·710·711을 타도 터미널에 간다"},{"number":"710","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":13,"stopsAfterBoard":12,"note":"서악·무열왕릉 경유. 터미널까지 12개 정류장 뒤"},{"number":"711","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":13,"stopsAfterBoard":12,"note":"서악·무열왕릉 경유. 터미널까지 12개 정류장 뒤"},{"number":"60","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":15,"stopsAfterBoard":14,"note":"서악·무열왕릉 경유(14개 정류장 뒤). 배차가 길다(최대 120분)"},{"number":"61","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":15,"stopsAfterBoard":14,"note":"서악·무열왕릉 경유(14개 정류장 뒤). 배차가 길다(최대 120분)"},{"number":"1100","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":2,"stopsAfterBoard":1,"note":"감포행 급행 — 경주역 다음 정류장이 터미널"},{"number":"1150","alightStop":"고속버스.시외버스터미널","alightStopCode":"01045","stopSeq":2,"stopsAfterBoard":1,"note":"양남행 급행 — 경주역 다음 정류장이 터미널"},{"number":"1200","alightStop":"시외버스터미널","alightStopCode":"01224","stopSeq":2,"stopsAfterBoard":1,"note":"안강·강동행 급행 — 경주역 다음 정류장. 고속버스터미널 정류장(01045)이 아닌 시외버스터미널 정류장(01224)에 정차"}],"estimatedMinutes":"약 20분 (경주역→터미널). 경주시 스마트관광은 경주역에서 시내 주요 목적지까지 약 20~25분으로 안내","timeBasis":"경주시 스마트관광(공식) \"약 20~25분이면 시내 주요 목적지\" / 외부 길찾기 안내에서 경주역→터미널 약 20분으로 표기(교차 확인). BIS 공식 소요시간은 없음","cautions":["충효·신경주대 방향 노선(50·51·70·331·700)은 19~20정류장, 서악·무열왕릉 방향 노선(60·61·710·711)은 13~15정류장 만에 터미널에 닿는다. 어느 쪽이든 터미널·시내로 간다.","1100·1150 급행도 터미널이 두 번째 정류장이지만 하루 몇 회뿐이다.","터미널에서 내리면 황리단길·대릉원까지 도보 약 8분(외부 안내 기준)."],"transferAlternative":null,"sourceUrls":["https://gjsmarttour.kr/index.nm?lang=KO&menuCd=251","https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":2,"id":"hwangridangil-daereungwon","name":"황리단길·대릉원","summary":"경주역에서 오는 거의 모든 노선이 시내를 지난다. 황리단길은 서라벌사거리·황리단길(또는 서라벌문화회관·황리단길 / 천마총후문·황리단길) 하차, 대릉원은 천마총후문·황리단길 또는 월성동행정복지센터 하차.","buses":["50","51","70","331","700","60","61","710","711"],"alightStop":"서라벌사거리.황리단길 (01190) / 서라벌문화회관.황리단길 (01498) / 천마총후문.황리단길 (01313)","byBus":[{"number":"50","alightStop":"서라벌사거리.황리단길","alightStopCode":"01190","stopSeq":20,"stopsAfterBoard":19,"note":"황리단길 입구. 터미널 다음 정류장"},{"number":"51","alightStop":"서라벌사거리.황리단길","alightStopCode":"01190","stopSeq":20,"stopsAfterBoard":19,"note":"황리단길 입구. 터미널 다음 정류장"},{"number":"70","alightStop":"서라벌사거리.황리단길","alightStopCode":"01190","stopSeq":20,"stopsAfterBoard":19,"note":"황리단길 입구. 터미널 다음 정류장"},{"number":"331","alightStop":"서라벌사거리.황리단길","alightStopCode":"01190","stopSeq":21,"stopsAfterBoard":20,"note":"황리단길 입구"},{"number":"700","alightStop":"서라벌사거리.황리단길","alightStopCode":"01190","stopSeq":20,"stopsAfterBoard":19,"note":"황리단길 입구"},{"number":"60","alightStop":"서라벌문화회관.황리단길","alightStopCode":"01498","stopSeq":16,"stopsAfterBoard":15,"note":"황리단길·대릉원 쪽. 다음 정류장이 천마총후문.황리단길(17번째), 월성동행정복지센터(19번째, 첨성대 인접)"},{"number":"61","alightStop":"서라벌문화회관.황리단길","alightStopCode":"01498","stopSeq":16,"stopsAfterBoard":15,"note":"황리단길·대릉원 쪽. 다음 정류장이 천마총후문.황리단길(17번째), 월성동행정복지센터(19번째, 첨성대 인접)"},{"number":"710","alightStop":"서라벌문화회관.황리단길","alightStopCode":"01498","stopSeq":14,"stopsAfterBoard":13,"note":"황리단길·대릉원 쪽. 다음 정류장이 천마총후문.황리단길(15번째)"},{"number":"711","alightStop":"서라벌문화회관.황리단길","alightStopCode":"01498","stopSeq":14,"stopsAfterBoard":13,"note":"황리단길·대릉원 쪽. 다음 정류장이 천마총후문.황리단길(15번째)"}],"alightForDaereungwon":{"stop":"천마총후문.황리단길 (01313) — 60·61·710·711 / 월성동행정복지센터 (01280) — 10·11·60·61·700·710·711","note":"경주문화관광 10번 안내: 대릉원 하차 정류장은 월성동주민센터(정류장 ID 01-280), 도보 5~7분. 경주시 스마트관광은 노서동(대릉원 후문)·대릉원 정문·첨성대·황리단길 외곽까지 60·61번 이용을 안내.","routesFromStation":["60","61","710","711"],"routesFromStationToWolseong":["60","61","700","710","711"]},"estimatedMinutes":"약 20~25분 (경주시 스마트관광 공식 안내)","timeBasis":"경주시 스마트관광 공식 \"약 20~25분이면 시내 주요 목적지\"","cautions":["경주시 스마트관광: \"성동시장의 경우 조금 돌아가는 노선이 있으니 주의\" — 60·61처럼 시내를 한 바퀴 도는 노선은 50·51·70보다 오래 걸린다.","황리단길 입구에서 내려면 \"서라벌사거리.황리단길\"(01190) 정류장, 대릉원 후문 쪽은 \"천마총후문.황리단길\"(01313) 정류장."],"transferAlternative":null,"sourceUrls":["https://gjsmarttour.kr/index.nm?lang=KO&menuCd=251","https://search.gyeongju.go.kr/tour/page.do?mnu_uid=4748","https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":3,"id":"cheomseongdae-donggung","name":"첨성대·동궁과월지","summary":"첨성대는 60·61번(첨성대 정류장), 동궁과월지는 700·710·711번(동궁과월지 정류장)이 바로 앞에 선다. 50·51·70·331번은 이 두 정류장을 지나지 않는다.","buses":["60","61","700","710","711"],"alightStop":"첨성대 (01317) / 동궁과월지 (01238) / 월성동행정복지센터 (01280)","byBus":[{"number":"60","alightStop":"첨성대","alightStopCode":"01317","stopSeq":20,"stopsAfterBoard":19,"note":"첨성대 정류장. 1개 전 정류장이 월성동행정복지센터(19번째)"},{"number":"61","alightStop":"첨성대","alightStopCode":"01317","stopSeq":20,"stopsAfterBoard":19,"note":"첨성대 정류장. 1개 전 정류장이 월성동행정복지센터(19번째)"},{"number":"700","alightStop":"동궁과월지","alightStopCode":"01238","stopSeq":28,"stopsAfterBoard":27,"note":"동궁과월지 정류장 바로 하차. 전 정류장 월성동행정복지센터(27번째)"},{"number":"710","alightStop":"동궁과월지","alightStopCode":"01238","stopSeq":18,"stopsAfterBoard":17,"note":"동궁과월지 정류장 바로 하차"},{"number":"711","alightStop":"동궁과월지","alightStopCode":"01238","stopSeq":18,"stopsAfterBoard":17,"note":"동궁과월지 정류장 바로 하차. 다음 정류장이 국립경주박물관(19번째)"}],"estimatedMinutes":"약 20~30분 (추정 — 경주시 스마트관광 \"시내 주요 목적지 20~25분\" 기준)","timeBasis":"공식 소요시간 없음. 시내권 거리 기준 추정 + 경주시 스마트관광 20~25분 안내","cautions":["50·51·70·331번을 탔다면 첨성대·동궁과월지 정류장은 지나지 않으므로, 시내에서 60·61·700·710·711번으로 갈아타거나 처음부터 해당 노선을 타야 한다.","60·61번은 최대 배차 120분으로 드물다. 700·710·711번이 시간이 맞으면 더 편하다."],"transferAlternative":"50·51·70·331·700·710·711번으로 터미널(고속버스.시외버스터미널) 또는 시내에서 하차 후 60·61·700·710·711번으로 환승(교통카드 30분 이내 1회 무료). 다만 60·61·700·710·711번 모두 경주역에서 출발하므로 굳이 환승할 필요는 없다.","sourceUrls":["https://gjsmarttour.kr/index.nm?lang=KO&menuCd=251","https://search.gyeongju.go.kr/tour/page.do?mnu_uid=4748","https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":4,"id":"bomun-tourist-complex","name":"보문관광단지","summary":"경주역에서 보문단지로 바로 가는 노선은 710번(경주월드까지)과 700번(감포 방향, 호텔권 경유)이다. 711번은 통일전·불국사 방향이라 보문단지를 지나지 않는다.","buses":["710","700"],"alightStop":"북군동펜션마을.동궁원 (01154) ~ 경주월드.캘리포니아비치 (01034) 중 목적지 정류장","byBus":[{"number":"710","alightStop":"북군동펜션마을.동궁원","alightStopCode":"01154","stopSeq":24,"stopsAfterBoard":23,"note":"보문단지 첫 정류장(24번째). 이후 켄싱턴리조트.한화콘도(25)·라한셀렉트,테디베어박물관(27)·소노캄.일성콘도(28)·경상북도 문화관광공사(30)·힐튼호텔.KT수련원.하이코(31)·더케이호텔.황룡원(32)·경주월드.캘리포니아비치(35) 순"},{"number":"700","alightStop":"북군동펜션마을.동궁원","alightStopCode":"01154","stopSeq":34,"stopsAfterBoard":33,"note":"보문단지 첫 정류장(34번째). 이어서 켄싱턴리조트.한화콘도(35)·라한셀렉트,테디베어박물관(37)·소노캄.일성콘도(38)·경상북도 문화관광공사(40)·힐튼호텔.KT수련원.하이코(41)·더케이호텔.황룡원(42)·경주세계문화엑스포공원(44) 순. 경주월드.캘리포니아비치 정류장은 감포 회차 뒤 복귀 방향(144번째)에만 선다. 첫차 07:50·막차 14:50, 최대 배차 300분"}],"estimatedMinutes":"약 30~40분 (추정 — 710번 기준 보문단지 첫 정류장까지 23개 정류장)","timeBasis":"공식 소요시간 안내 없음(추정)","cautions":["700번은 첫차 07:50·막차 14:50, 최대 배차 300분으로 운행이 매우 적다.","경주시 스마트관광은 \"보문관광단지, 불국사: 700번\"이라고 안내하지만, 실제 BIS 데이터 기준 보문단지에는 710번(06:30~20:46, 최대 60분)이 더 자주 온다.","700번의 보문단지 정류장 순서에는 경주월드.캘리포니아비치가 없다(감포에서 돌아오는 복귀 방향 144번째에만 있음). 경주월드는 710번(35번째) 또는 터미널에서 10·100·100-1·150·150-1번 환승."],"transferAlternative":"경주역에서 아무 노선 → 고속버스.시외버스터미널(01045) 하차 → 터미널 정류장에서 10·11·100·100-1·150·150-1번 → 보문단지.경주월드(100·150계열) 또는 경주월드.캘리포니아비치(10·11·100-1·150-1) 하차. (교통카드 30분 이내 환승 1회 무료)","sourceUrls":["https://gjsmarttour.kr/index.nm?lang=KO&menuCd=251","https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":5,"id":"bulguksa","name":"불국사","summary":"경주역에서 불국사로 바로 가는 노선은 711번(통일전 경유, 07:07~20:23)·700번(감포 방향, 07:50~14:50)·1150번(양남행 급행, 08:00~17:50)이다. 1100번 급행은 불국사가 아니라 \"불국파출소\" 정류장에 선다.","buses":["711","700","1150","1100"],"alightStop":"불국사 (01160) — 1100번은 불국파출소","byBus":[{"number":"711","alightStop":"불국사","alightStopCode":"01160","stopSeq":38,"stopsAfterBoard":37,"note":"동궁과월지·국립경주박물관·통일전 경유. 최대 배차 70분"},{"number":"700","alightStop":"불국사","alightStopCode":"01160","stopSeq":52,"stopsAfterBoard":51,"note":"동궁과월지·분황사·보문단지·엑스포 경유. 첫차 07:50·막차 14:50, 최대 배차 300분"},{"number":"1150","alightStop":"불국사","alightStopCode":"01160","stopSeq":5,"stopsAfterBoard":4,"note":"양남행 급행 — 터미널·경주월드 다음 정류장이 불국사(5번째). 최대 배차 240분"},{"number":"1100","alightStop":"불국파출소","alightStopCode":"01077","stopSeq":3,"stopsAfterBoard":2,"note":"감포행 급행. 정류장 이름이 \"불국파출소\"로, 불국사 정류장이 아님 — 하차 후 도보 필요. 같은 급행이라도 불국사 정류장에 서는 1150번을 택하는 편이 낫다"}],"estimatedMinutes":"711번 약 40분 안팎, 700번 약 50분 안팎 (외부 여행 안내 인용 · 공식 소요시간 안내 없음)","timeBasis":"공식 소요시간 없음. 외부 안내(트립모노 2026-12)에서 711번 40분 안팎·700번 50~57분으로 소개","cautions":["700번은 하루 운행이 매우 적다(첫차 07:50·막차 14:50, 최대 배차 300분).","711번은 보문단지를 지나지 않고 통일전·국립경주박물관 쪽으로 간다.","1100번은 \"불국파출소\" 정류장에만 정차한다(불국사 정류장 미정차)."],"transferAlternative":"경주역에서 아무 노선 → 고속버스.시외버스터미널(01045) 하차 → 터미널에서 10·11번 → 불국사 하차. 경주문화관광 10번 안내: 터미널↔불국사 약 35~45분(10번 배차 약 20분).","sourceUrls":["https://search.gyeongju.go.kr/tour/page.do?mnu_uid=4748","https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":6,"id":"gyeongju-arts-center","name":"경주예술의전당","summary":"가까운 정류장은 \"황성주공2차.계림고\"(경주문화재단 공식 안내). 경주역에서 바로 가면 51번(32번째 정류장) 또는 50번(46번째 정류장), 더 빠르게 가려면 터미널·시내에서 230·231·31·210·216·232·200번으로 환승해 황성주공2차.계림고(터미널 출발 13~14번째)에서 내린다.","buses":["51","50"],"alightStop":"황성주공2차.계림고 (01386 / 01385)","address":"경상북도 경주시 알천북로 1 (경주문화재단)","walkMetersFromStop":409,"byBus":[{"number":"51","alightStop":"황성주공2차.계림고","alightStopCode":"01386","stopSeq":32,"stopsAfterBoard":31,"note":"경주역→터미널→시내→성건동→동국대병원·동국대학교→금장→현곡면→황성주공2차.계림고(32번째). 상행 정류장(01386)"},{"number":"50","alightStop":"황성주공2차.계림고","alightStopCode":"01385","stopSeq":46,"stopsAfterBoard":45,"note":"경주역→터미널→시내→용강동을 한 바퀴 돌아 황성주공2차.계림고(46번째). 하행 정류장(01385)"}],"transferOptions":[{"label":"터미널에서 환승 (시외버스터미널 정류장에서 230·231·31 등)","from":"경주역(KTX) → 아무 노선(50·51·70·331·700·710·711·60·61) → 고속버스.시외버스터미널(01045) 하차","transferStop":"시외버스터미널 (01224, 고속버스.시외버스터미널 정류장에서 약 355m)","toRoutes":["230","231","31","210","216","232","200"],"alightStop":"황성주공2차.계림고 (01385)","stopsFromTerminal":14,"note":"230·231·210·216·232·200은 시외버스터미널 출발 후 14번째 정류장이 황성주공2차.계림고(01385), 31번은 15번째."},{"label":"같은 정류장 환승 (성동시장 동편·세무서.큰마디병원·경주교.신라중학교)","from":"경주역(KTX) → 50·70·60·61 → 성동시장 동편(01028) 또는 세무서.큰마디병원(01211) 하차 (같은 정류장 환승)","transferStop":"성동시장 동편(01028) / 세무서.큰마디병원(01211) — 도보 이동 없음","toRoutes":["230","231","31","234"],"alightStop":"황성주공2차.계림고 (01385)","stopsFromTransfer":"성동시장 동편(230번 7번째) → 황성주공2차.계림고(14번째)","note":"230·31·231·234번은 같은 정류장(정류소번호 01028/01211)에 선다. 단, 50·70번은 성동시장 동편 24번째, 60·61번은 32번째 정류장에서 내린다."}],"estimatedMinutes":"약 30~40분 (추정 — 51번 기준 31개 정류장 이동). 터미널 환승 경로는 터미널까지 약 20분 + 환승 + 13개 정류장","timeBasis":"공식 소요시간 안내 없음(추정)","cautions":["경주문화재단 홈페이지 버스 안내에는 30·31·40·41·50·51·60·61·210·216·230·231·232번이 적혀 있다. 그러나 2026-12-29 BIS 정류장 순서상 경주역에서 출발하는 노선 중 \"황성주공2차.계림고\"에 서는 노선은 50·51번뿐이다.","60·61번은 \"황성주공2차.계림고\"가 아니라 계림중학교(약 722m)·황성주공1차(약 1031m)에 선다. 이 정류장에서 내리면 걸어야 한다.","51번은 중앙시장·성건동·동국대 쪽으로 도는 순환이라 계림고까지 31개 정류장이 걸린다. 50번은 용강동을 한 바퀴 돌아 45개 정류장. 환승이 더 빠를 수 있다."],"transferAlternative":"위 transferOptions 참고: 터미널(시외버스터미널 정류장, 도보 약 355m) 또는 성동시장 동편·세무서.큰마디병원 같은 정류장에서 230·231·31 등으로 환승 → 황성주공2차.계림고 하차.","sourceUrls":["https://garts.kr/index.do?menuId=00000106","https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":7,"id":"hyeongok-purgio","name":"현곡푸르지오","summary":"경주역(KTX)에서 현곡푸르지오로 바로 가는 노선은 없다. 시내(성동시장 동편·세무서.큰마디병원 등) 또는 시외버스터미널에서 230·31(현곡 푸르지오 정류장) / 231(현곡 푸르지오 입구 정류장) / 234번으로 갈아탄다.","buses":[],"requiresTransfer":true,"alightStop":"현곡 푸르지오 (05492) — 231번은 현곡 푸르지오 입구 (05493)","transferOptions":[{"label":"A. 같은 정류장 환승 (걸어갈 필요 없음) — 추천","steps":["경주역(KTX) 정류장(03142)에서 50·70·60·61번 탑승","성동시장 동편(01028, 50·70번 24번째 / 60·61번 32번째) 또는 세무서.큰마디병원(01211, 25번째 / 33번째) 또는 경주교.신라중학교(01013, 26번째 / 34번째)에서 하차 — 교통카드로 하차 태그","같은 정류장에서 230·31·231·234번(현곡 방면) 탑승","현곡 푸르지오(05492) 하차 (230·31·234번) / 231번은 현곡 푸르지오 입구(05493) 하차"],"boardFrom":["50","70","60","61"],"alightFirst":["성동시장 동편 (01028)","세무서.큰마디병원 (01211)","경주교.신라중학교 (01013)"],"transferStopCodes":["01028","01211","01013"],"transferRoutes":["230","31","231","234"],"transferRouteDetail":[{"number":"230","fromTransferStop":"성동시장 동편(01028) 7번째 정류장 → 현곡 푸르지오(23번째, 16개 정류장 이동)","firstBus":"06:10","lastBus":"22:00","interval":"최대 40분"},{"number":"31","fromTransferStop":"성동시장 동편(01028) 8번째 정류장 → 현곡 푸르지오(23번째)","firstBus":"06:55","lastBus":"20:10","interval":"최대 140분"},{"number":"231","fromTransferStop":"성동시장 동편(01028) 7번째 정류장 → 현곡 푸르지오 입구(35번째)","firstBus":"06:25","lastBus":"19:20","interval":"최대 160분"},{"number":"234","fromTransferStop":"성동시장 동편(01028) 7번째 정류장 → 현곡 푸르지오(23번째)","firstBus":"06:15","lastBus":"17:20","interval":"최대 240분"}],"note":"230·31·231·234번이 실제로 정차하는 정류장(정류소번호 01028·01211·01013)과 50·70·60·61번이 내리는 정류장의 번호가 같아 같은 자리에서 환승한다."},{"label":"B. 터미널에서 환승 (터미널 쪽이 목적지와 가깝다면)","steps":["경주역(KTX)에서 50·51·70·331·700·710·711·60·61번 중 아무 노선 탑승 → 고속버스.시외버스터미널(01045) 하차","시외버스터미널 정류장(01224)까지 도보 약 355m","시외버스터미널(01224)에서 230·31·231·234번 탑승 (시외버스터미널이 기점 — 230번 1번째 정류장)","현곡 푸르지오(05492) 하차 (230 23번째·31 23번째·234 23번째) / 231번은 현곡 푸르지오 입구(05493, 35번째)"],"boardFrom":["50","51","70","331","700","710","711","60","61"],"alightFirst":["고속버스.시외버스터미널 (01045)"],"transferStopCodes":["01224"],"transferRoutes":["230","31","231","234"],"walkBetweenStopsMeters":355,"note":"고속버스.시외버스터미널 정류장(01045)과 시외버스터미널 정류장(01224)은 좌표 기준 약 355m 떨어져 있다. 230번 등은 시외버스터미널(01224)에서 출발한다."}],"estimatedMinutes":"약 50~60분 (추정: 경주역→시내 약 25분 + 환승 대기 + 230번 16개 정류장)","timeBasis":"공식 소요시간 안내 없음(추정)","cautions":["51번이 경주역에서 \"현곡면행정복지센터\"를 지나지만, 이 정류장은 현곡 푸르지오 정류장에서 좌표 기준 약 3582m 떨어져 있어 걸어갈 거리가 아니다. 51번을 타고 현곡에서 내리지 말 것.","231번은 \"현곡 푸르지오\" 정류장이 아니라 \"현곡 푸르지오 입구\"(05493)에 선다 — 현곡 푸르지오 정류장(05492)과 좌표 기준 약 223m 차이.","환승은 교통카드로 하차 태그 후 30분 이내 다른 노선 1회 무료(현금·동일 노선 제외). 환승 대기가 30분을 넘기면 요금이 다시 붙는다.","현곡 푸르지오 정류장을 지나는 노선은 230·30·31·231·234번뿐이며, 이 중 경주역(KTX)을 지나는 노선은 없다(2026-12-29 BIS 기준)."],"transferAlternative":"위 A/B 중 하나. A는 같은 정류장 환승이라 걷지 않아도 되고, B는 터미널에서 시외버스터미널 정류장까지 약 355m 걸어야 한다.","sourceUrls":["https://its.gyeongju.go.kr/busLineInfo.do","https://www.gyeongju.go.kr/area/page.do?mnu_uid=4491"]},{"order":8,"id":"seokguram","name":"석굴암 (추가)","summary":"석굴암으로 직접 가는 시내버스는 불국사↔석굴암 셔틀 12번뿐이다. 먼저 불국사로 간 뒤 12번으로 갈아탄다.","buses":["12"],"alightStop":"석굴암주차장 (01199)","transferOptions":[{"label":"경주역 → (711·700·1150번 또는 터미널에서 10·11번 환승) → 불국사(01160/01161) → 12번 → 석굴암주차장(01199)","steps":["경주역(KTX)에서 711·700·1150번으로 불국사 하차 (또는 터미널에서 10·11번으로 불국사 하차)","불국사 정류장에서 12번 탑승 (불국사→불국사매표소→석굴암주차장)","석굴암주차장(01199) 하차"],"boardFrom":["711","700","1150"],"transferRoutes":["12"],"note":"12번: 불국사 출발 첫차 08:40·막차 16:40, 최대 배차 80분, 5개 정류장."}],"estimatedMinutes":"불국사→석굴암 12번 약 20분(추정, 2개 정류장 이동)","timeBasis":"공식 소요시간 안내 없음(추정)","cautions":["12번 막차가 16:40으로 이르다."],"sourceUrls":["https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":9,"id":"dongguk-hospital","name":"동국대학교경주병원 (추가)","summary":"정류장 이름은 \"동국대병원\". 경주역에서는 51번이 27번째 정류장으로 바로 서고, 50번은 용강동을 돌아 50번째 정류장에 선다. 터미널에서는 210 동국대경유 변형(터미널→동국대병원 10번째)을 이용할 수 있다.","buses":["51","50"],"alightStop":"동국대병원 (01103 / 01102)","byBus":[{"number":"51","alightStop":"동국대병원","alightStopCode":"01102","stopSeq":27,"stopsAfterBoard":26,"note":"경주역→터미널→시내→성건동→동국대병원(27번째). 다음 정류장이 동국대학교(28번째)"},{"number":"50","alightStop":"동국대병원","alightStopCode":"01103","stopSeq":50,"stopsAfterBoard":49,"note":"경주역→시내→용강·황성→계림고→동국대학교(49번째)→동국대병원(50번째). 오래 걸림"}],"transferOptions":[{"label":"터미널에서 210 동국대경유 변형으로 환승","steps":["경주역에서 아무 노선 → 고속버스.시외버스터미널(01045) 하차 → 시외버스터미널(01224, 도보 약 355m)에서 210 동국대경유 탑승 → 동국대병원(10번째) 하차"],"transferRoutes":["210"],"note":"210 동국대경유 변형(routeId 352000052)만 터미널 출발 직후 동국대병원을 지난다. 일반 210(352000151)은 황성·나원·안강 방향으로 돈 뒤 복귀 때 동국대병원을 지난다. 40·41번도 동국대병원을 지나지만 문화중고등학교 출발 순환이다."}],"estimatedMinutes":"51번 약 30분(추정) / 50번은 그보다 오래 걸림","timeBasis":"공식 소요시간 안내 없음(추정)","cautions":["50번은 동국대병원까지 50번째 정류장이라 오래 걸린다. 51번 또는 터미널에서 210 동국대경유 변형을 이용."],"sourceUrls":["https://its.gyeongju.go.kr/busLineInfo.do"]},{"order":10,"id":"yangdong-village","name":"양동마을 (추가)","summary":"경주역에서는 1200번 급행이 \"양동마을입구\" 정류장(5번째)을 지난다. 마을 안 양동민속마을 정류장까지 가려면 터미널에서 203번 양동마을경유 변형으로 갈아탄다.","buses":["1200"],"alightStop":"양동마을입구 (05223) — 203 양동마을경유는 양동민속마을 (05217)","byBus":[{"number":"1200","alightStop":"양동마을입구","alightStopCode":"05223","stopSeq":5,"stopsAfterBoard":4,"note":"경주역→시외버스터미널→금장삼성아파트→강동→양동마을입구(5번째). 첫차 07:35·막차 19:40, 최대 배차 180분. \"양동민속마을\" 정류장은 지나지 않음"}],"transferOptions":[{"label":"터미널에서 203번(양동마을경유) 환승","steps":["경주역에서 아무 노선 → 고속버스.시외버스터미널(01045) 하차 → 시외버스터미널(01224, 도보 약 355m)에서 203번 양동마을경유 탑승 → 양동민속마을(32번째) 하차"],"transferRoutes":["203"],"note":"203번 양동마을경유 변형(352000193·352000150 하행)만 양동민속마을에 선다. 일반 203번(352000192)은 양동마을입구에만 선다. 경주문화관광 203번 안내: 양동마을 하차 정류장은 \"양동민속마을\"(도보 3분)이고 \"양동마을 입구\"와 혼동 주의."}],"estimatedMinutes":"1200번 약 25~35분(추정 — 4개 정류장 이동). 203번은 터미널→양동민속마을 31개 정류장","timeBasis":"공식 소요시간 안내 없음(추정)","cautions":["1200번은 양동마을입구 정류장만 지나므로 마을 안까지 들어가려면 터미널에서 203번 양동마을경유로 환승.","경주문화관광 안내: 양동마을은 \"양동민속마을\" 정류장이 마을 앞이다."],"sourceUrls":["https://gyeongju.go.kr/tour/page.do?mnu_uid=4751","https://its.gyeongju.go.kr/busLineInfo.do"]}]},"routes":[{"number":"10","type":"일반형/간선","origin":"황리단길공영주차장","destination":"황리단길공영주차장(하차)","via":["고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","월성동행정복지센터","분황사","북군동펜션마을.동궁원","경주월드.캘리포니아비치","경주세계문화엑스포공원","불국사","동궁과월지"],"firstBus":"06:00","lastBus":"21:40","interval":"최대 50분","stopCount":66,"highlights":["황리단길","대릉원","첨성대","동궁과월지","분황사","동궁원","보문관광단지","경주월드","경주세계문화엑스포공원","불국사","통일전"],"isKtx":false,"notes":"황리단길공영주차장 출발 순환(터미널→시내→첨성대·동궁과월지 방향→분황사→보문단지→경주월드→엑스포→불국사→통일전→국립경주박물관→동궁과월지→시내→터미널→황리단길공영주차장). 경주문화관광 10번 안내: 터미널↔불국사 약 35~45분. BIS 설명에 2026-01-05 노선 수정(출발·도착지 변경)."},{"number":"11","type":"일반형/간선","origin":"황리단길공영주차장","destination":"황리단길공영주차장(하차)","via":["고속버스.시외버스터미널","서라벌사거리.황리단길","월성동행정복지센터","동궁과월지","국립경주박물관","통일전","불국사","경주월드.캘리포니아비치","북군동펜션마을.동궁원","분황사"],"firstBus":"06:15","lastBus":"22:00","interval":"최대 40분","stopCount":65,"highlights":["황리단길","동궁과월지","국립경주박물관","통일전","불국사","보문관광단지","경주월드","분황사"],"isKtx":false,"notes":"10번의 반대 방향(반시계) 순환. 시내에서 보문단지 쪽은 10번, 통일전·불국사 쪽은 11번이 빠르다는 설명이 있음(나무위키). BIS 설명에 2026-01-05 노선 수정(출발·도착지 변경)."},{"number":"12","type":"일반형/간선","origin":"불국사","destination":"불국사","via":["불국사매표소","석굴암주차장"],"firstBus":"08:40","lastBus":"16:40","interval":"최대 80분","stopCount":5,"highlights":["불국사","석굴암"],"isKtx":false,"notes":"불국사↔석굴암 셔틀(불국사→불국사매표소→석굴암주차장→불국사매표소→불국사, 전체 정류장 5개라 via에는 중간 정류장만 적음). 석굴암 정류장은 이 노선만 경유. 첫차 08:40·막차 16:40, 최대 80분."},{"number":"30","type":"일반형/간선","origin":"성동시장","destination":"터미널 종점(하차전용)","via":["서라벌사거리.황리단길","고속버스.시외버스터미널","문화중고등학교입구","상구1리","현곡 푸르지오","서경주역","현곡면행정복지센터","황성주공2차.계림고"],"firstBus":"07:25","lastBus":"20:27","interval":"최대 130분","stopCount":36,"highlights":["성동시장","황리단길","고속버스터미널","현곡푸르지오","서경주역","황성공원"],"isKtx":false,"notes":"성동시장 출발 순환(시내→터미널→충효→현곡 푸르지오→서경주역→현곡면→황성→시내→터미널). 현곡 푸르지오 정류장 경유. 최대 배차 130분."},{"number":"31","type":"일반형/간선","origin":"시외버스터미널","destination":"터미널 종점(하차전용)","via":["중앙시장","황성주공2차.계림고","서경주역","현곡 푸르지오","문화중고등학교입구","고속버스.시외버스터미널","서라벌사거리.황리단길"],"firstBus":"06:55","lastBus":"20:10","interval":"최대 140분","stopCount":41,"highlights":["시외버스터미널","현곡푸르지오","서경주역","황리단길"],"isKtx":false,"notes":"시외버스터미널 출발 순환(시내→황성→금장→서경주역→현곡 푸르지오→충효→터미널→시내→터미널). 현곡 푸르지오 정류장 경유. 최대 배차 140분."},{"number":"50","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["공영주차장건너","신경주대학교","고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","성동시장 동편","황성공원.시립도서관","황성주공2차.계림고","동국대학교","동국대병원"],"firstBus":"05:00","lastBus":"22:55","interval":"최대 30분","stopCount":76,"highlights":["경주역(KTX)","고속버스터미널","황리단길","중앙시장","성동시장","황성공원","황성주공2차.계림고","동국대학교","동국대병원"],"isKtx":true,"notes":"경주역(KTX) 출발 순환(충효·신경주대→터미널→시내→성동시장→용강→황성→계림고→동국대·동국대병원→시내→터미널→충효→경주역). 2026-07-15 개편으로 광명~화천 도로 경유(경주시 보도)."},{"number":"51","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["공영주차장건너","신경주대학교","고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","동국대병원","동국대학교","현곡면행정복지센터","황성주공2차.계림고","성동시장"],"firstBus":"05:10","lastBus":"23:00","interval":"최대 30분","stopCount":78,"highlights":["경주역(KTX)","고속버스터미널","황리단길","동국대병원","동국대학교","황성주공2차.계림고","성동시장"],"isKtx":true,"notes":"50번의 반대 방향 순환(터미널→시내→성건동→동국대병원·동국대학교→금장→현곡면→계림고→용강→성동시장→시내→터미널→경주역). 2026-07-15 개편으로 광명~화천 도로 경유(경주시 보도)."},{"number":"60","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["서악.무열왕릉","고속버스.시외버스터미널","서라벌문화회관.황리단길","천마총후문.황리단길","첨성대","천마총","서라벌사거리.황리단길","시청","용강동대성주유소","황성공원.시립도서관"],"firstBus":"06:00","lastBus":"19:40","interval":"최대 120분","stopCount":84,"highlights":["경주역(KTX)","무열왕릉","황리단길","대릉원","첨성대","천마총","시청","용강","황성"],"isKtx":true,"notes":"경주역(KTX) 출발 순환(서악·무열왕릉→터미널→황리단길·첨성대·천마총→시내→시청→용강·황성→시내→터미널→서악→경주역). 최대 배차 120분. 고란경유(352000434)·천마총미경유(352000433) 변형 있음."},{"number":"61","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["서악.무열왕릉","고속버스.시외버스터미널","서라벌문화회관.황리단길","천마총후문.황리단길","첨성대","천마총","서라벌사거리.황리단길","황성공원.시립도서관","용강동대성주유소","시청.한전건너"],"firstBus":"06:35","lastBus":"19:20","interval":"최대 120분","stopCount":82,"highlights":["경주역(KTX)","무열왕릉","황리단길","대릉원","첨성대","천마총","황성","용강","시청"],"isKtx":true,"notes":"60번의 반대 방향 순환. 최대 배차 120분. 선덕여고경유(352000436)·천마총미경유(352000394) 변형 있음."},{"number":"70","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["공영주차장건너","신경주대학교","고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","성동시장 동편","알천교","시청","굿모닝병원.서라벌여중"],"firstBus":"05:00","lastBus":"22:55","interval":"최대 25분","stopCount":69,"highlights":["경주역(KTX)","고속버스터미널","황리단길","중앙시장","동천동","시청"],"isKtx":true,"notes":"경주역(KTX) 출발 순환(충효→터미널→시내→동천동·시청→시내→터미널→충효→경주역). 최대 배차 25분으로 경주역 노선 중 배차가 짧은 편. 2026-07-15 개편으로 광명~화천 도로 경유(경주시 보도). 문고경유(352000172) 변형 있음."},{"number":"100","type":"일반형/간선","origin":"시외버스.고속버스터미널","destination":"감포종점","via":["고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","월성동행정복지센터","분황사","보문단지.경주월드","경주세계문화엑스포공원","장항,한수원본사","어일정류소","감포종점"],"firstBus":"06:20","lastBus":"22:00","interval":"최대 45분","stopCount":53,"highlights":["시외버스터미널","황리단길","분황사","보문관광단지","경주월드","경주세계문화엑스포공원","감포"],"isKtx":false,"notes":"터미널 출발 감포행(100 하행). 반대 방향은 '100 상행'(352000026, 감포→터미널). 오류경유 변형 있음. 경주역(KTX) 미경유."},{"number":"100-1","type":"일반형/간선","origin":"시외버스.고속버스터미널","destination":"감포종점","via":["고속버스.시외버스터미널","서라벌사거리.황리단길","분황사","북군동펜션마을.동궁원","켄싱턴리조트.한화콘도","소노캄.일성콘도","경주월드.캘리포니아비치","경주세계문화엑스포공원","어일정류소","감포종점"],"firstBus":"06:20","lastBus":"22:00","interval":"최대 45분","stopCount":60,"highlights":["시외버스터미널","황리단길","분황사","동궁원","보문관광단지(호텔 경유)","경주월드","감포"],"isKtx":false,"notes":"100번과 달리 보문단지 호텔·리조트를 경유(100-1 하행, 352000057). 상행 352000100. 경주역(KTX) 미경유."},{"number":"150","type":"일반형/간선","origin":"시외버스.고속버스터미널","destination":"양남종점","via":["고속버스.시외버스터미널","서라벌사거리.황리단길","분황사","보문단지.경주월드","경주세계문화엑스포공원","장항,한수원본사","어일정류소","탑마을.감은사지","주상절리","양남종점"],"firstBus":"06:30","lastBus":"21:00","interval":"최대 60분","stopCount":64,"highlights":["시외버스터미널","분황사","보문관광단지","경주월드","엑스포","감은사지","주상절리","양남"],"isKtx":false,"notes":"터미널 출발 양남행(150 하행, 352000031). 상행 352000271·270, 양북미경유 등 변형 다수. 150-1(352000345 하행)은 보문단지 호텔권 경유. 경주역(KTX) 미경유."},{"number":"200","type":"일반형/간선","origin":"시외버스터미널","destination":"기계","via":["중앙시장","황성주공2차.계림고","모아","강동","양동마을입구","안강동부정류장","경주안전체험관","달성","기계"],"firstBus":"06:35","lastBus":"19:50","interval":"최대 130분","stopCount":52,"highlights":["시외버스터미널","안강","양동마을입구","기계"],"isKtx":false,"notes":"터미널 출발 기계행(200 하행, 352000187). 상행 352000383, 안강LH경유 352000038. 양동마을은 입구 정류장만 경유. 경주역(KTX) 미경유."},{"number":"203","type":"일반형/간선","origin":"시외버스터미널","destination":"옥산1리.독락당","via":["중앙시장","황성공원.시립도서관","용강사거리","모아","강동","양동마을입구","안강시외버스정류장입구","옥산2리.옥산서원","옥산1리.독락당"],"firstBus":"06:20","lastBus":"20:15","interval":"최대 105분","stopCount":48,"highlights":["시외버스터미널","용강","강동","양동마을","안강","옥산서원","독락당"],"isKtx":false,"notes":"시외버스터미널 출발 옥산1리·독락당행(203 (입)하행, 352000192). '양동마을경유' 변형(352000193·352000150 하행)은 '양동민속마을' 정류장 정차 — 양동마을 하차는 '양동민속마을'(경주문화관광 203번 안내). 일반 203은 '양동마을입구' 정차. 경주역(KTX) 미경유."},{"number":"210","type":"일반형/간선","origin":"시외버스터미널","destination":"터미널 종점(하차전용)","via":["중앙시장","황성주공2차.계림고","나원초등학교","사방역","안강사거리","안강LH아파트","한동화성타운","안강시외버스정류장입구"],"firstBus":"05:30","lastBus":"21:40","interval":"최대 35분","stopCount":114,"highlights":["시외버스터미널","황성주공2차.계림고","안강","한동"],"isKtx":false,"notes":"터미널 출발 순환(안강·한동 경유). 최대 배차 35분. 동국대경유 변형(352000052: 터미널→동국대병원→동국대학교→금장...)이 따로 있음. 경주역(KTX) 미경유."},{"number":"230","type":"일반형/간선","origin":"시외버스터미널","destination":"터미널 종점(하차전용)","via":["중앙시장","IM뱅크건너","성동시장 동편","세무서.큰마디병원","황성주공2차.계림고","금장삼성아파트","서경주역","현곡 푸르지오","남사2리","현곡면행정복지센터"],"firstBus":"06:10","lastBus":"22:00","interval":"최대 40분","stopCount":61,"highlights":["시외버스터미널","성동시장","황성주공2차.계림고","서경주역","현곡푸르지오","현곡농협"],"isKtx":false,"notes":"시외버스터미널 출발 순환(시내→성동시장→황성→금장→서경주역→현곡농협→현곡 푸르지오→남사→현곡면→시내→터미널). 서경주역경유 변형(352000411) 있음. 최대 배차 40분으로 현곡 노선 중 잦음. 경주역(KTX) 미경유."},{"number":"231","type":"일반형/간선","origin":"시외버스터미널","destination":"터미널 종점(하차전용)","via":["중앙시장","성동시장 동편","황성주공2차.계림고","서경주역","현곡 푸르지오 입구","내태1리(종점)","서경주역","현곡면행정복지센터","고속버스.시외버스터미널"],"firstBus":"06:25","lastBus":"19:20","interval":"최대 160분","stopCount":56,"highlights":["시외버스터미널","현곡푸르지오입구","서경주역","내태"],"isKtx":false,"notes":"현곡 푸르지오 '정류장'이 아닌 '현곡 푸르지오 입구' 정류장에 정차(좌표상 약 400m 차이). 최대 배차 160분. 소현경유 변형 다수. 경주역(KTX) 미경유."},{"number":"331","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["공영주차장건너","데시앙 정문 건너","신경주대학교","고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","경고지하도","팔우정","천마총후문.황리단길"],"firstBus":"06:00","lastBus":"20:30","interval":"최대 50분","stopCount":48,"highlights":["경주역(KTX)","고속버스터미널","황리단길","중앙시장","경주우체국","천마총"],"isKtx":true,"notes":"경주역(KTX) 출발 순환(경주역→데시앙 정문→충효→터미널→시내→천마총후문.황리단길→터미널→충효→경주역). 2026-07-15 개편으로 운행 확대(하루 9→18회) 및 경주역세권 아파트 단지 경유로 변경(경주시 보도)."},{"number":"500","type":"일반형/간선","origin":"시외버스터미널","destination":"터미널 종점(하차전용)","via":["중앙시장","천마총후문.황리단길","오릉.숭덕전","포석정","삼릉","경주교도소","내남면행정복지센터","봉계정류장"],"firstBus":"06:00","lastBus":"21:30","interval":"최대 40분","stopCount":83,"highlights":["시외버스터미널","황리단길","오릉","포석정","삼릉","내남","봉계"],"isKtx":false,"notes":"터미널 출발 내남·봉계 순환. 최대 배차 40분. 경주역(KTX) 미경유."},{"number":"600","type":"일반형/간선","origin":"시외버스.고속버스터미널","destination":"터미널 종점(하차전용)","via":["고속버스.시외버스터미널","서라벌사거리.황리단길","동궁과월지","국립경주박물관","불국로타리","괘릉입구","입실","모화초등학교 앞","부영2단지"],"firstBus":"06:00","lastBus":"22:20","interval":"최대 25분","stopCount":90,"highlights":["시외버스터미널","동궁과월지","불국로타리","괘릉","입실","모화","외동"],"isKtx":false,"notes":"터미널 출발 동궁과월지→불국로타리→입실→모화→부영2단지 순환. 최대 배차 25분. 경주역(KTX) 미경유."},{"number":"700","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["공영주차장건너","고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","동궁과월지","분황사","북군동펜션마을.동궁원","경주세계문화엑스포공원","불국사","감포종점"],"firstBus":"07:50","lastBus":"14:50","interval":"최대 300분","stopCount":182,"highlights":["경주역(KTX)","고속버스터미널","황리단길","동궁과월지","분황사","동궁원","보문관광단지","엑스포","불국사","감은사지","감포"],"isKtx":true,"notes":"경주역(KTX) 출발 감포행 순환. 보문단지는 호텔권 경유(경주월드.캘리포니아비치 정류장은 감포 회차 후 복귀 방향). 첫차 07:50·막차 14:50, 최대 배차 300분. 2026-07-15 개편으로 광명~화천 도로 경유(경주시 보도)."},{"number":"710","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["율동","효현","서악.무열왕릉","고속버스.시외버스터미널","서라벌문화회관.황리단길","천마총후문.황리단길","동궁과월지","분황사","북군동펜션마을.동궁원","경주월드.캘리포니아비치"],"firstBus":"06:30","lastBus":"20:46","interval":"최대 60분","stopCount":64,"highlights":["경주역(KTX)","무열왕릉","황리단길","동궁과월지","분황사","동궁원","보문관광단지","경주월드"],"isKtx":true,"notes":"경주역(KTX) 출발 보문단지·경주월드 순환(서악·무열왕릉→터미널→황리단길·동궁과월지→분황사→보문단지→경주월드→보문단지→동궁과월지→터미널→서악→경주역). BIS 설명: 260715 무열왕릉 노선으로 수정."},{"number":"711","type":"일반형/간선","origin":"경주역(KTX)","destination":"경주역(KTX)종점","via":["율동","효현","서악.무열왕릉","고속버스.시외버스터미널","서라벌문화회관.황리단길","천마총후문.황리단길","동궁과월지","국립경주박물관","통일전","불국사"],"firstBus":"07:07","lastBus":"20:23","interval":"최대 70분","stopCount":76,"highlights":["경주역(KTX)","무열왕릉","황리단길","동궁과월지","국립경주박물관","통일전","불국사"],"isKtx":true,"notes":"경주역(KTX) 출발 불국사 순환(서악·무열왕릉→터미널→황리단길·동궁과월지→국립경주박물관→통일전→불국사→불국로타리→동궁과월지→터미널→서악→경주역). 보문단지 미경유."},{"number":"1100","type":"일반형/급행","origin":"경주역(KTX)","destination":"감포종점","via":["고속버스.시외버스터미널","불국파출소","어일정류소","나정삼거리","전촌삼거리","감포시장.감포항","감포종점"],"firstBus":"07:15","lastBus":"18:15","interval":"최대 220분","stopCount":16,"highlights":["경주역(KTX)","고속버스터미널","불국파출소","감포"],"isKtx":true,"notes":"경주역(KTX)→감포 급행(1100 하행, 16개 정류장). 첫차 07:15·막차 18:15, 최대 배차 220분. 불국사 정류장이 아니라 \"불국파출소\" 정류장에 정차."},{"number":"1150","type":"일반형/급행","origin":"경주역(KTX)","destination":"양남종점","via":["고속버스.시외버스터미널","힐튼호텔.KT수련원.화백컨벤션센터","경주월드.캘리포니아비치","불국사","어일시장앞","대종교입구","주상절리","양남종점"],"firstBus":"08:00","lastBus":"17:50","interval":"최대 240분","stopCount":21,"highlights":["경주역(KTX)","경주월드","불국사","문무왕릉","주상절리","양남"],"isKtx":true,"notes":"경주역(KTX)→양남 급행(1150 하행). 보문단지(경주월드)·불국사 경유 후 양남. 첫차 08:00·막차 17:50, 최대 배차 240분."},{"number":"1200","type":"일반형/급행","origin":"경주역(KTX)","destination":"한동화성타운","via":["시외버스터미널","금장삼성아파트","강동","양동마을입구","안강파출소","안강LH아파트","한신.청실아파트","한동화성타운"],"firstBus":"07:35","lastBus":"19:40","interval":"최대 180분","stopCount":9,"highlights":["경주역(KTX)","양동마을입구","안강","강동","한동"],"isKtx":true,"notes":"경주역(KTX)→한동화성타운 급행(1200 하행). 양동마을입구 정류장 경유(마을 안 양동민속마을 정류장은 미경유). 첫차 07:35·막차 19:40, 최대 배차 180분. 우방경유 변형(352000442) 있음."},{"number":"1600","type":"일반형/급행","origin":"경주역(KTX)","destination":"부영2단지 하차","via":["이조","입실","(구)모화역,울산방면"],"firstBus":"06:15","lastBus":"18:35","interval":"최대 180분","stopCount":5,"highlights":["경주역(KTX)","내남","입실","외동"],"isKtx":true,"notes":"경주역(KTX)→부영2단지 급행(1600 하행, 전체 정류장 5개: 경주역(KTX)→이조→입실→(구)모화역,울산방면→부영2단지 하차). 첫차 06:15·막차 18:35, 최대 배차 180분."},{"number":"1000","type":"일반형/급행","origin":"황리단길공영주차장","destination":"경주월드.캘리포니아비치","via":["고속버스.시외버스터미널","천마총후문.황리단길","북군동펜션마을.동궁원","켄싱턴리조트.한화콘도","서라벌광장.키녹호텔","라한셀렉트,테디베어박물관","소노캄.일성콘도","코모도.콩코드호텔","경상북도 문화관광공사","힐튼호텔.KT수련원.화백컨벤션센터","경주월드.캘리포니아비치"],"firstBus":"08:45","lastBus":"15:20","interval":"최대 210분","stopCount":12,"highlights":["황리단길","보문관광단지","경주월드"],"isKtx":false,"notes":"급행. 황리단길공영주차장→경주월드.캘리포니아비치(1000 경주월드행, 352000453). 반대 방향 352000452, 순환 352000402. 첫차 08:45·막차 15:20, 최대 배차 210분."},{"number":"월정1","type":"일반형/간선","origin":"황리단길공영주차장","destination":"황리단길공영주차장(하차)","via":["황남공영주차장","교촌한옥마을","월정교","반달마을","국립경주박물관","동궁과월지","월성동행정복지센터","팔우정","성동시장","서라벌사거리.황리단길"],"firstBus":"08:30","lastBus":"22:00","interval":"최대 90분","stopCount":17,"highlights":["황리단길","교촌한옥마을","월정교","국립경주박물관","동궁과월지"],"isKtx":false,"notes":"황리단길공영주차장 출발 순환. BIS 설명 20260105 신규노선. 첫차 08:30·막차 22:00, 최대 배차 90분."},{"number":"월정2","type":"일반형/간선","origin":"황리단길공영주차장","destination":"황리단길공영주차장(하차)","via":["신라초등학교","고속버스.시외버스터미널","서라벌사거리.황리단길","중앙시장","월성동행정복지센터","동궁과월지","국립경주박물관","월정교","교촌한옥마을","황남사거리"],"firstBus":"08:10","lastBus":"21:30","interval":"최대 90분","stopCount":20,"highlights":["황리단길","동궁과월지","국립경주박물관","월정교","교촌한옥마을"],"isKtx":false,"notes":"황리단길공영주차장 출발 순환(반대 방향). BIS 설명 20260105 신규노선. 첫차 08:10·막차 21:30, 최대 배차 90분."},{"number":"월정3","type":"일반형/간선","origin":"황리단길공영주차장","destination":"황리단길공영주차장(하차)","via":["황남공영주차장","교촌한옥마을","월정교","국립경주박물관","동궁과월지","첨성대","천마총","황남사거리"],"firstBus":"10:00","lastBus":"20:30","interval":"최대 90분","stopCount":12,"highlights":["황리단길","교촌한옥마을","월정교","동궁과월지","첨성대","천마총"],"isKtx":false,"notes":"황리단길공영주차장 출발 순환. BIS 설명 20260105 신규노선. 첫차 10:00·막차 20:30, 최대 배차 90분."}]}</script>
 <script>
 (function () {
   var DATA = JSON.parse(document.getElementById('busData').textContent);
+  var QR_URL = 'https://vivida2026.github.io/jeongwon-apps/gyeongju-routes/';
 
   var UI = {
     ko: {
@@ -379,7 +513,14 @@ header.top h1 {
       bisLink: '경주시 교통정보센터 (공식 BIS)',
       openLabel: '열기',
       telLink: '새천년미소 (경주 시내버스 문의)',
-      disclaimer: '출처: 경주시 교통정보센터(its.gyeongju.go.kr) · 경주시 스마트관광 · 경주문화관광 (2026-12-29 조회). 도로 사정에 따라 배차·소요시간이 달라질 수 있습니다.'
+      disclaimer: '출처: 경주시 교통정보센터(its.gyeongju.go.kr) · 경주시 스마트관광 · 경주문화관광 (2026-12-29 조회). 도로 사정에 따라 배차·소요시간이 달라질 수 있습니다.',
+      qrOpenLabel: 'QR 코드 보기',
+      qrCardTitle: '이 페이지 공유하기',
+      qrCardDesc: '다른 폰으로 스캔해 공유하세요',
+      qrModalTitle: 'QR 코드로 공유',
+      qrModalDesc: '다른 폰 카메라로 스캔하면 이 페이지가 바로 열려요.',
+      qrImgAlt: '경주 시내버스 노선 페이지 QR 코드',
+      qrClose: '닫기',
     },
     en: {
       appTitle: 'Gyeongju Bus Guide',
@@ -428,7 +569,14 @@ header.top h1 {
       bisLink: 'Gyeongju Official BIS (Korean)',
       openLabel: 'Open',
       telLink: 'Gyeongju Bus Inquiry (Saecheonnyeon Miso)',
-      disclaimer: 'Source: Gyeongju ITS (its.gyeongju.go.kr), checked 2026-12-29. Always match the Korean stop name on the bus display.'
+      disclaimer: 'Source: Gyeongju ITS (its.gyeongju.go.kr), checked 2026-12-29. Always match the Korean stop name on the bus display.',
+      qrOpenLabel: 'Show QR code',
+      qrCardTitle: 'Share this page',
+      qrCardDesc: 'Scan to open on another phone',
+      qrModalTitle: 'Share via QR Code',
+      qrModalDesc: 'Scan with the camera on another phone to open this page.',
+      qrImgAlt: 'QR code for the Gyeongju bus guide page',
+      qrClose: 'Close',
     },
     ja: {
       appTitle: '慶州（キョンジュ）バス案内',
@@ -477,7 +625,14 @@ header.top h1 {
       bisLink: '慶州市 交通情報センター（公式BIS）',
       openLabel: '開く',
       telLink: 'バスお問い合わせ（セチョンニョンミソ）',
-      disclaimer: '出典: 慶州市交通情報センター（its.gyeongju.go.kr・2026-12-29確認）。降車時は車内の韓国語表示をご確認ください。'
+      disclaimer: '出典: 慶州市交通情報センター（its.gyeongju.go.kr・2026-12-29確認）。降車時は車内の韓国語表示をご確認ください。',
+      qrOpenLabel: 'QRコードを表示',
+      qrCardTitle: 'このページを共有',
+      qrCardDesc: 'スマホでスキャンして共有',
+      qrModalTitle: 'QRコードで共有',
+      qrModalDesc: '別のスマホのカメラでスキャンすると、このページがすぐに開きます。',
+      qrImgAlt: '慶州バス案内ページのQRコード',
+      qrClose: '閉じる',
     },
     zh: {
       appTitle: '庆州（경주）公交指南',
@@ -526,7 +681,14 @@ header.top h1 {
       bisLink: '庆州市交通信息中心（官方BIS）',
       openLabel: '打开',
       telLink: '公交咨询（새천년미소）',
-      disclaimer: '来源：庆州市交通信息中心（its.gyeongju.go.kr，2026-12-29查询）。下车请留意车内韩文站名播报。'
+      disclaimer: '来源：庆州市交通信息中心（its.gyeongju.go.kr，2026-12-29查询）。下车请留意车内韩文站名播报。',
+      qrOpenLabel: '显示二维码',
+      qrCardTitle: '分享此页面',
+      qrCardDesc: '扫码分享到手机',
+      qrModalTitle: '用二维码分享',
+      qrModalDesc: '用另一部手机的相机扫码，即可打开此页面。',
+      qrImgAlt: '庆州公交指南页面二维码',
+      qrClose: '关闭',
     }
   };
 
@@ -784,6 +946,18 @@ header.top h1 {
     document.getElementById('tabFare').textContent = u.tabs[2];
     document.getElementById('routeSearch').placeholder = u.searchPh;
     document.getElementById('disclaimer').textContent = u.disclaimer;
+    document.getElementById('qrOpen').setAttribute('aria-label', u.qrOpenLabel);
+    document.getElementById('qrCardOpen').setAttribute('aria-label', u.qrOpenLabel);
+    document.getElementById('qrCardTitle').textContent = u.qrCardTitle;
+    document.getElementById('qrCardDesc').textContent = u.qrCardDesc;
+    document.getElementById('qrCardImg').alt = u.qrImgAlt;
+    document.getElementById('qrCardUrl').textContent = QR_URL;
+    document.getElementById('qrCardUrl').href = QR_URL;
+    document.getElementById('qrModalTitle').textContent = u.qrModalTitle;
+    document.getElementById('qrModalDesc').textContent = u.qrModalDesc;
+    document.getElementById('qrModalImg').alt = u.qrImgAlt;
+    document.getElementById('qrModalUrl').textContent = QR_URL;
+    document.getElementById('qrClose').textContent = u.qrClose;
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       b.classList.toggle('active', b.dataset.lang === lang);
     });
@@ -1057,6 +1231,29 @@ header.top h1 {
     a2.appendChild(el('span', 'sub', '054-742-2690'));
     lc.appendChild(a2);
   }
+
+  var qrModal = document.getElementById('qrModal');
+  var qrLastFocus = null;
+  function openQrModal(opener) {
+    qrLastFocus = opener || document.activeElement;
+    qrModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('qrClose').focus();
+  }
+  function closeQrModal() {
+    if (qrModal.hidden) return;
+    qrModal.hidden = true;
+    document.body.style.overflow = '';
+    if (qrLastFocus && qrLastFocus.focus) qrLastFocus.focus();
+  }
+  document.getElementById('qrOpen').addEventListener('click', function () { openQrModal(this); });
+  document.getElementById('qrCardOpen').addEventListener('click', function () { openQrModal(this); });
+  document.getElementById('qrClose').addEventListener('click', closeQrModal);
+  document.getElementById('qrBackdrop').addEventListener('click', closeQrModal);
+  qrModal.addEventListener('click', function (e) { if (e.target === qrModal) closeQrModal(); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && !qrModal.hidden) closeQrModal();
+  });
 
   function renderAll() {
     applyChrome();
