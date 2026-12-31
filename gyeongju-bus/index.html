@@ -76,15 +76,12 @@ document.currentScript.remove();
     --ink: #0F172A;
     --ink-2: #475569;
     --ink-3: #94A3B8;
-    --line: rgba(15, 23, 42, .06);
     --brand: #1D4ED8;
     --brand-soft: #EFF6FF;
     --live: #10B981;
-    --live-soft: #ECFDF5;
     --warn: #EA580C;
     --warn-soft: #FFF7ED;
     --danger: #E11D48;
-    --danger-soft: #FFF1F2;
 
     --c-230: #2563EB;
     --c-231: #0D9488;
@@ -107,15 +104,12 @@ document.currentScript.remove();
       --ink: #F8FAFC;
       --ink-2: #94A3B8;
       --ink-3: #64748B;
-      --line: rgba(255, 255, 255, .07);
       --brand: #60A5FA;
       --brand-soft: rgba(96, 165, 250, .13);
       --live: #34D399;
-      --live-soft: rgba(52, 211, 153, .12);
       --warn: #FB923C;
       --warn-soft: rgba(251, 146, 60, .12);
       --danger: #FB7185;
-      --danger-soft: rgba(251, 113, 133, .13);
       --hero-bg: #111827;
     }
   }
@@ -137,7 +131,7 @@ document.currentScript.remove();
     width: 100%;
     max-width: 720px;
     margin: 0 auto;
-    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    padding: 16px 16px calc(38px + env(safe-area-inset-bottom));
   }
 
   /* Header */
@@ -178,50 +172,67 @@ document.currentScript.remove();
     white-space: nowrap;
   }
 
-  /* Clean Underline Tabs */
+  /* Tabs */
   .tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 2px 0 12px;
-    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 4px;
+    background: var(--surface);
+    border-radius: 16px;
+    margin-bottom: 14px;
   }
-  .tabs::-webkit-scrollbar { display: none; }
   .tab {
     appearance: none;
     border: 0;
     background: transparent;
     color: var(--ink-3);
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 11.8px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     min-height: 44px;
-    padding: 8px 12px;
+    padding: 6px 2px;
     border-radius: 12px;
     cursor: pointer;
     white-space: nowrap;
-    flex-shrink: 0;
     position: relative;
     transition: color 150ms ease, background 150ms ease, transform 120ms ease;
   }
   .tab:active { transform: scale(.97); }
   .tab.active {
     color: var(--ink);
-    background: var(--surface);
+    background: var(--brand-soft);
+  }
+  .tab {
+    background: transparent;
+    color: var(--ink-3);
+    opacity: 1;
+  }
+  .tab.active {
+    background: var(--surface-2);
+    color: var(--ink);
+    opacity: 1;
+    box-shadow: none;
   }
   .tab.active::after {
     content: "";
     position: absolute;
     left: 16px;
     right: 16px;
-    bottom: 6px;
+    bottom: 5px;
     height: 2.5px;
     border-radius: 99px;
     background: var(--brand);
   }
-  .tab .live-pip {
+  /* Unified sleek hero card (no muddy brown!) */
+  .hero.theme-prugio,
+  .hero.theme-city {
+    background: radial-gradient(circle at 88% 12%, rgba(96, 165, 250, .42), transparent 46%),
+                radial-gradient(circle at 12% 96%, rgba(56, 189, 248, .26), transparent 44%),
+                #0F2958;
+  }
+  .live-pip {
     display: inline-block;
     width: 6px;
     height: 6px;
@@ -236,27 +247,31 @@ document.currentScript.remove();
     50% { opacity: .45; transform: scale(.82); }
   }
 
-  /* Sleek Dark Hero */
+  /* Hero */
   .hero {
-    background: radial-gradient(circle at 88% 12%, rgba(59, 130, 246, .35), transparent 46%),
-                radial-gradient(circle at 12% 96%, rgba(16, 185, 129, .22), transparent 42%),
-                var(--hero-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: radial-gradient(circle at 88% 12%, rgba(96, 165, 250, .42), transparent 46%),
+                radial-gradient(circle at 12% 96%, rgba(56, 189, 248, .26), transparent 44%),
+                #0F2958;
     color: var(--hero-fg);
     border-radius: 24px;
     padding: 20px 20px 18px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
   }
   .hero-top {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
   }
   .hero-eyebrow {
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--hero-sub);
+    line-height: 1.3;
   }
   .last-chip {
     display: inline-flex;
@@ -264,11 +279,12 @@ document.currentScript.remove();
     gap: 5px;
     font-size: 12px;
     font-weight: 700;
-    padding: 5px 10px;
+    padding: 5px 11px;
     border-radius: 999px;
     background: var(--hero-chip);
     color: #E2E8F0;
     white-space: nowrap;
+    line-height: 1.2;
   }
   .last-chip.urgent {
     background: rgba(244, 63, 94, .28);
@@ -276,66 +292,68 @@ document.currentScript.remove();
   }
   .hero-mid {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
-    flex-wrap: wrap;
+    margin-top: 2px;
   }
   .hero-big {
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 800;
     letter-spacing: -0.04em;
-    line-height: 1;
+    line-height: 1.15;
+    white-space: nowrap;
   }
   .hero-big .u {
     font-size: 18px;
     font-weight: 600;
     color: var(--hero-sub);
     margin-left: 3px;
-    letter-spacing: -0.01em;
   }
   .hero-route {
     display: inline-flex;
     align-items: center;
-    padding: 7px 14px;
+    padding: 8px 15px;
     border-radius: 999px;
     font-size: 15px;
     font-weight: 800;
     color: #FFFFFF;
     background: var(--c-230);
-    letter-spacing: -0.01em;
+    line-height: 1.2;
+    flex-shrink: 0;
   }
   .hero-desc {
-    margin: 12px 0 0;
-    font-size: 13px;
-    color: var(--hero-sub);
-    line-height: 1.45;
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .9);
+    line-height: 1.4;
   }
   .hero-actions {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, .1);
-    flex-wrap: wrap;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
   }
   .hero-next {
     font-size: 12.5px;
     color: rgba(255, 255, 255, .82);
     font-weight: 500;
+    line-height: 1.35;
   }
   .alarm-group {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 10px;
+    flex-wrap: nowrap;
   }
   .alarm-hint {
     font-size: 11.5px;
-    color: rgba(255, 255, 255, .66);
-    line-height: 1.3;
+    color: rgba(255, 255, 255, .72);
+    line-height: 1.35;
   }
   .alarm-link {
     display: inline-flex;
@@ -353,6 +371,40 @@ document.currentScript.remove();
     white-space: nowrap;
   }
   .alarm-link:active { transform: scale(.96); }
+
+  /* Boarding stop switcher */
+  .boarding-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    min-width: 0;
+  }
+  .boarding-bar::-webkit-scrollbar { display: none; }
+  .b-chip {
+    appearance: none;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 120ms ease, background 150ms ease, color 150ms ease;
+  }
+  .b-chip:active { transform: scale(.96); }
+  .b-chip.active {
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
 
   /* Filter Pills */
   .filters {
@@ -388,7 +440,7 @@ document.currentScript.remove();
     color: var(--surface);
   }
 
-  /* Surface Card */
+  /* Cards */
   .card {
     background: var(--surface);
     border-radius: 22px;
@@ -433,8 +485,11 @@ document.currentScript.remove();
     background: var(--ink);
     color: var(--surface);
   }
+  .mini-btn.danger {
+    color: var(--danger);
+  }
 
-  /* Bus Rows */
+  /* List rows */
   .list {
     display: flex;
     flex-direction: column;
@@ -449,14 +504,14 @@ document.currentScript.remove();
     border-radius: 14px;
     background: var(--surface-2);
     min-height: 54px;
-    transition: background 150ms ease;
+    cursor: pointer;
+    transition: transform 120ms ease;
   }
-  .row.next {
-    background: var(--brand-soft);
-  }
-  .row.past {
-    opacity: .38;
-  }
+  .row:active { transform: scale(.985); }
+  .row.next { background: var(--brand-soft); }
+  .row.past { opacity: .38; }
+  .row.fav  { background: var(--warn-soft); }
+
   .badge {
     display: inline-flex;
     align-items: center;
@@ -468,7 +523,6 @@ document.currentScript.remove();
     font-size: 13px;
     font-weight: 800;
     color: #FFFFFF;
-    letter-spacing: -0.01em;
     background: var(--brand);
   }
   .b-230 { background: var(--c-230); }
@@ -480,14 +534,23 @@ document.currentScript.remove();
   .b-273 { background: var(--c-273); }
   .b-opp { background: #64748B; }
 
-  .mid {
-    min-width: 0;
-  }
+  .mid { min-width: 0; }
   .time-main {
     font-size: 16px;
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.2;
+  }
+  .est-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-left: 5px;
+    vertical-align: middle;
   }
   .meta {
     font-size: 12px;
@@ -502,27 +565,18 @@ document.currentScript.remove();
     gap: 2px;
     white-space: nowrap;
   }
-  .eta {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--ink);
-  }
+  .eta { font-size: 13.5px; font-weight: 800; color: var(--ink); }
   .eta.soon { color: var(--brand); }
   .eta.hot  { color: var(--danger); }
   .eta.mid  { color: var(--warn); }
   .eta.done { color: var(--ink-3); font-weight: 600; }
-
-  .stops-away {
-    font-size: 11.5px;
-    color: var(--ink-2);
-  }
 
   /* Live Toolbar */
   .live-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 12px;
     flex-wrap: wrap;
   }
@@ -541,15 +595,21 @@ document.currentScript.remove();
     background: var(--live);
     animation: pulse 1.8s infinite;
   }
+  .live-tag .dot.paused {
+    background: var(--ink-3);
+    animation: none;
+  }
   .live-btns {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .glyph { width: 14px; height: 14px; flex-shrink: 0; }
   .spin { animation: spin .85s linear infinite; }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
+  /* Stop grid */
   .stop-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -574,31 +634,192 @@ document.currentScript.remove();
     border-radius: 8px;
   }
   .fav-btn.on { color: #F59E0B; }
+  .arr-left { display: flex; align-items: center; gap: 7px; }
+  .sub-div { margin: 14px 0 8px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
 
-  .arr-left {
+  /* Map Card (single persistent iframe!) */
+  .map-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .map-frame-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface-2);
+    height: 220px;
+  }
+  .map-frame-wrap iframe {
+    width: 100%;
+    height: 220px;
+    border: 0;
+    display: block;
+  }
+  .map-footer {
+    margin-top: 8px;
     display: flex;
     align-items: center;
-    gap: 7px;
-  }
-  .row.fav {
-    background: var(--warn-soft);
-  }
-
-  .sub-div {
-    margin: 14px 0 8px;
+    justify-content: space-between;
+    gap: 8px;
     font-size: 12px;
-    font-weight: 700;
     color: var(--ink-2);
   }
+  .map-footer a {
+    color: var(--brand);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
 
+  /* Interactive Mini Route Map (약도) */
+  .yakdo-wrap {
+    background: var(--surface-2);
+    border-radius: 16px;
+    padding: 12px 10px 10px;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .yakdo-grid {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 580px;
+    padding: 8px 6px 4px;
+    position: relative;
+  }
+  .yakdo-line {
+    flex: 1;
+    height: 4px;
+    background: linear-gradient(90deg, #EA580C, #2563EB, #059669);
+    border-radius: 99px;
+    min-width: 22px;
+    margin: 0 -2px 24px;
+  }
+  .yakdo-node {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    min-width: 58px;
+    font-family: inherit;
+    transition: transform 120ms ease;
+  }
+  .yakdo-node:active { transform: scale(.94); }
+  .yakdo-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3.5px solid var(--brand);
+    transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+  }
+  .yakdo-node.active .yakdo-dot {
+    background: var(--brand);
+    transform: scale(1.25);
+    box-shadow: 0 0 0 5px var(--brand-soft);
+  }
+  .yakdo-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+    text-align: center;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .yakdo-node.active .yakdo-name {
+    color: var(--brand);
+    font-weight: 800;
+  }
+  .yakdo-preview {
+    margin-top: 12px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    padding: 12px;
+  }
+  .yakdo-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .yakdo-preview-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  .yakdo-preview-sub {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .yakdo-preview-map {
+    border-radius: 12px;
+    overflow: hidden;
+    height: 200px;
+    background: var(--surface);
+  }
+  .yakdo-preview-map iframe {
+    width: 100%;
+    height: 200px;
+    border: 0;
+    display: block;
+  }
+  .yakdo-preview-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Custom Stop Search */
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 0 14px;
+    outline: none;
+  }
+  .search-input:focus {
+    box-shadow: 0 0 0 2px var(--brand);
+  }
+  .search-res-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
   .empty {
-    padding: 20px 10px;
+    padding: 18px 10px;
     text-align: center;
     font-size: 13px;
     color: var(--ink-2);
     line-height: 1.5;
   }
-
   .note {
     text-align: center;
     font-size: 11.5px;
@@ -606,6 +827,104 @@ document.currentScript.remove();
     line-height: 1.6;
     margin-top: 8px;
     padding: 0 6px;
+  }
+  /* Route Bottom Sheet Modal */
+  .modal-back {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .48);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 90;
+    padding: 0;
+  }
+  .modal-sheet {
+    width: 100%;
+    max-width: 720px;
+    max-height: 78vh;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--surface-2);
+  }
+  .modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+  .modal-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .route-scroll {
+    overflow-y: auto;
+    padding: 14px 4px 6px;
+  }
+  .stop-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 6px;
+    position: relative;
+  }
+  .stop-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 24px;
+    bottom: -10px;
+    width: 2.5px;
+    background: var(--surface-2);
+  }
+  .stop-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--ink-3);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .stop-item.key .stop-dot {
+    border-color: var(--brand);
+    background: var(--brand);
+    box-shadow: 0 0 0 4px var(--brand-soft);
+  }
+  .stop-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .stop-item.key .stop-name {
+    font-weight: 800;
+    color: var(--brand);
+  }
+  .stop-key-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
   }
 
   .hidden { display: none !important; }
@@ -634,7 +953,7 @@ document.currentScript.remove();
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: inset 0 0 0 1px var(--line);
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08);
     transition: transform 120ms ease;
   }
   .qr-btn:active { transform: scale(.96); }
@@ -658,7 +977,7 @@ document.currentScript.remove();
     line-height: 0;
     flex-shrink: 0;
     cursor: pointer;
-    box-shadow: inset 0 0 0 1px var(--line);
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .08);
     transition: transform 120ms ease;
   }
   .qr-thumb-btn:active { transform: scale(.97); }
@@ -770,6 +1089,9 @@ document.currentScript.remove();
     transition: transform 120ms ease;
   }
   .qr-close:active { transform: scale(.97); }
+  @media (prefers-color-scheme: dark) {
+    .qr-btn, .qr-thumb-btn { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); }
+  }
   /* 좁은 화면에서 긴 제목과 QR 버튼이 한 줄에 들어가도록 */
   @media (max-width: 420px) {
     .header { gap: 10px; }
@@ -795,14 +1117,15 @@ document.currentScript.remove();
   </div>
 
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="prugio" role="tab">푸르지오행</button>
-    <button class="tab" data-tab="city" role="tab">시내행</button>
+    <button class="tab active" data-tab="prugio" role="tab">푸르지오행(집)</button>
+    <button class="tab" data-tab="city" role="tab">시내행(외출)</button>
     <button class="tab" data-tab="live" role="tab">내 정류장<span class="live-pip"></span></button>
+    <button class="tab" data-tab="search" role="tab">정류장 검색</button>
   </nav>
 
   <!-- TIMETABLE PANE -->
   <section id="pane-tt">
-    <div class="hero">
+    <div class="hero theme-prugio" id="heroCard">
       <div class="hero-top">
         <span class="hero-eyebrow" id="heroEyebrow">다음 출발</span>
         <span class="last-chip" id="lastChip">막차 확인 중</span>
@@ -815,15 +1138,16 @@ document.currentScript.remove();
       <div class="hero-actions">
         <span class="hero-next" id="heroNext"></span>
         <div class="alarm-group" id="alarmGroup">
-          <a class="alarm-link" id="alarmBtn" href="prompt:경주 버스 시간표 앱에서 다음 버스 출발 5분 전에 알려 줘">
+          <a class="alarm-link" id="alarmBtn" href="prompt:현곡 전용 버스 시간표 앱에서 내가 선택한 다음 버스 출발 5분 전에 알려 줘">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
             5분 전 알림
           </a>
-          <span class="alarm-hint">누르면 출발 5분 전에<br>봉구가 메시지로 알려 드려요</span>
+          <span class="alarm-hint">피클 앱 전용 · 누르면 출발 5분 전에<br>봉구가 메시지로 알려 드려요</span>
         </div>
       </div>
     </div>
 
+    <div class="boarding-bar" id="boardingBar"></div>
     <div class="filters" id="filterBar"></div>
 
     <div class="card">
@@ -841,8 +1165,10 @@ document.currentScript.remove();
   <!-- LIVE STOPS PANE -->
   <section id="pane-live" class="hidden">
     <div class="live-bar">
-      <div class="live-tag"><span class="dot"></span><span id="liveStatus">실시간 조회 중...</span></div>
+      <div class="live-tag"><span class="dot" id="liveDot"></span><span id="liveStatus">실시간 조회 중...</span></div>
       <div class="live-btns">
+        <button class="mini-btn solid" id="prugioOnlyBtn">푸르지오행만</button>
+        <button class="mini-btn" id="autoBtn">자동 30초</button>
         <button class="mini-btn" id="oppBtn">맞은편 보기</button>
         <button class="mini-btn solid" id="refreshBtn" style="display:inline-flex;align-items:center;gap:5px;">
           <svg class="glyph" id="refreshIcon" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
@@ -850,7 +1176,62 @@ document.currentScript.remove();
         </button>
       </div>
     </div>
+
     <div class="stop-grid" id="stopGrid"></div>
+
+    <!-- Persistent Single-Iframe Map Card (never rebuilt on arrival refresh!) -->
+    <div class="card" style="margin-top:14px;">
+      <div class="card-head" style="margin-bottom:8px;">
+        <div>
+          <h2 class="card-title">정류장 위치 지도</h2>
+          <p class="card-sub" id="mapSub">계림중학교 (01041 · 황성주공2차.계림고 방면)</p>
+        </div>
+      </div>
+      <div class="map-pills" id="mapPills"></div>
+      <div class="map-frame-wrap">
+        <iframe id="stopMap" src="embed/googlemap/35.863267,129.213900,16" loading="lazy" title="정류장 지도"></iframe>
+      </div>
+      <div class="map-footer">
+        <span id="mapCoordText">두 손가락으로 이동·확대할 수 있어요</span>
+        <a id="mapOpenLink" href="https://map.kakao.com/link/map/계림중학교,35.863267,129.213900">지도 앱 열기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED SEARCH TAB -->
+  <section id="pane-search" class="hidden">
+    <div class="card">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <h2 class="card-title">주변 건물로 정류장 찾기</h2>
+          <p class="card-sub">정류장 이름을 몰라도 주변 건물·가게·학교 이름으로 검색하면 가까운 버스 정류장을 바로 찾아 드려요</p>
+        </div>
+      </div>
+      <form class="search-row" id="searchForm">
+        <input class="search-input" id="searchInput" type="text" placeholder="건물·장소·정류장 입력 (예: 동국대병원, 경주시청)" autocomplete="off">
+        <button class="mini-btn solid" type="submit" style="min-height:44px;padding:0 18px;font-size:13.5px;">검색</button>
+      </form>
+      <div class="filters" style="margin-bottom:12px;">
+        <button class="chip" type="button" data-quick="경주시청">경주시청</button>
+        <button class="chip" type="button" data-quick="동국대병원">동국대병원</button>
+        <button class="chip" type="button" data-quick="홈플러스 경주점">홈플러스</button>
+        <button class="chip" type="button" data-quick="중앙시장">중앙시장</button>
+        <button class="chip" type="button" data-quick="서경주역">서경주역</button>
+      </div>
+      <div class="list" id="searchResults">
+        <div class="empty">주변 건물이나 장소 이름을 입력하면<br>가장 가까운 버스 정류장과 도착 버스를 알려 드려요.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px;">
+        <div>
+          <h2 class="card-title">내가 추가한 정류장</h2>
+          <p class="card-sub">여기서 바로 삭제하거나 관리할 수 있어요</p>
+        </div>
+      </div>
+      <div class="list" id="savedCustomList"></div>
+    </div>
   </section>
 
   <section class="qr-card" id="qrCard" aria-labelledby="qrCardTitle">
@@ -867,10 +1248,28 @@ document.currentScript.remove();
   <p class="note">
     청소년(만 6~18세) 교통카드 생년월일 등록 시 경주 시내버스 무료<br>
     출처: 경주시 공식 시간표(2026-07 기준) · 국토교통부 TAGO 실시간<br>
-    도로 사정 및 운행 변경에 따라 실제 시각과 다를 수 있어요.
+    버스 줄을 누르면 주요 노선(경유지)을 볼 수 있어요.
   </p>
 </div>
 
+<!-- ROUTE DETAIL BOTTOM SHEET -->
+<div class="modal-back hidden" id="routeModal">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <span class="badge" id="rmBadge">--번</span>
+        <div>
+          <h2 class="modal-title" id="rmTitle">노선 정보</h2>
+          <p class="modal-sub" id="rmSub"></p>
+        </div>
+      </div>
+      <button class="mini-btn" type="button" id="rmCloseBtn">닫기</button>
+    </div>
+    <div class="route-scroll" id="rmStops"></div>
+  </div>
+</div>
+
+<script>window.initialData = {"source": "경주시 · 국토교통부 TAGO", "stops": [{"key": "gyerim", "lat": 35.863267, "lng": 129.2139, "name": "계림중학교", "opposite_id": "KUB352000869", "opposite_label": "맞은편 · 황성주공1차/시내 방면", "primary_id": "KUB352000899", "primary_label": "01041 · 황성주공2차.계림고 방면"}, {"key": "shinhan", "lat": 35.844668, "lng": 129.212914, "name": "신한은행사거리", "opposite_id": "KUB352001285", "opposite_label": "맞은편 · 법원.동산병원 방면", "primary_id": "KUB352001238", "primary_label": "01232 · 성동시장 동편 방면"}], "title": "현곡 전용 버스 시간표"};</script>
 <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
   <div class="qr-backdrop" id="qrBackdrop"></div>
   <div class="qr-dialog" role="document">
@@ -882,10 +1281,9 @@ document.currentScript.remove();
   </div>
 </div>
 
-<script>window.initialData = {"source": "경주시 · 국토교통부 TAGO", "stops": [{"key": "gyerim", "name": "계림중학교", "opposite_id": "KUB352000869", "opposite_label": "맞은편 · 황성주공1차/시내 방면", "primary_id": "KUB352000899", "primary_label": "01041 · 황성주공2차.계림고 방면"}, {"key": "shinhan", "name": "신한은행사거리", "opposite_id": "KUB352001285", "opposite_label": "맞은편 · 법원.동산병원 방면", "primary_id": "KUB352001238", "primary_label": "01232 · 성동시장 동편 방면"}]};</script>
 <script>
 (function() {
-  // ===== Official Gyeongju Bus Timetables (BusWhen / 경주시) =====
+  // ===== Official Gyeongju Bus Timetables =====
   const DATA_PRUGIO = [
     ...([
       ["06:05", "서경주역 미경유 · 남사행", "푸르지오 06:46"],
@@ -917,7 +1315,6 @@ document.currentScript.remove();
       ["21:10", "서경주역 21:37", "푸르지오 22:03"],
       ["22:00", "푸르지오 직행", "도착 22:30(종료)"],
     ].map(([dep, a, b]) => ({ route: "230", dep, origin: "터미널", via: `${a} · ${b}` }))),
-
     ...([
       ["05:55", "금장 06:10 · 입구 06:15"],
       ["07:20", "금장 07:35 · 입구 07:40 (소현)"],
@@ -927,7 +1324,6 @@ document.currentScript.remove();
       ["16:30", "금장 16:45 · 입구 16:50 (소현)"],
       ["18:25", "금장 18:40 · 입구 18:45"],
     ].map(([dep, via]) => ({ route: "231", dep, origin: "터미널", via }))),
-
     ...([
       ["06:45", "금장 07:00 · 푸르지오 07:05"],
       ["07:25", "금장 07:43 · 푸르지오 07:48"],
@@ -948,7 +1344,6 @@ document.currentScript.remove();
       "16:16","16:56","17:36","18:06","18:36","18:56","19:16","19:46",
       "20:25","21:01","22:03"
     ].map(dep => ({ route: "230", dep, origin: "현곡 푸르지오", via: "서경주역 · 금장 · 계림중 · 시내" }))),
-
     ...([
       ["06:37", "입구 출발 · 서경주역 06:41"],
       ["08:10", "현푸1차 · 금장초/화랑중 08:15"],
@@ -958,7 +1353,6 @@ document.currentScript.remove();
       ["17:17", "입구 출발 · 서경주역 17:21"],
       ["19:07", "입구 출발 · 서경주역 19:11"],
     ].map(([dep, via]) => ({ route: "231", dep, origin: "푸르지오입구", via: `${via} · 시내` }))),
-
     ...([
       ["07:37", "서경주역입구 07:41 · 금장 07:45"],
       ["08:32", "서경주역입구 08:36 · 금장 08:40"],
@@ -971,85 +1365,44 @@ document.currentScript.remove();
     ].map(([dep, via]) => ({ route: "30", dep, origin: "현곡 푸르지오", via: `${via} · 계림중 · 시내` }))),
   ].sort((a, b) => toMin(a.dep) - toMin(b.dep));
 
-  // Extra favorite routes requested by user (from her 2 photos!)
-  const MORE_ROUTES = {
-    "210-out": {
-      label: "210 안강행",
-      title: "210번 · 터미널 → 안강(한동A)",
-      sub: "시외터미널 → 신한은행 → 계림중 → 나원 → 안강역",
-      badge: "210",
-      origin: "터미널",
-      items: [
-        "05:15","05:55","06:20","06:45","07:10","07:35","08:00","08:30",
-        "09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30",
-        "13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30",
-        "17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:05"
-      ].map(dep => ({ route: "210", dep, origin: "터미널", via: dep === "12:00" ? "동국대병원 경유 · 신한은행·계림중" : "신한은행 · 계림중 · 안강역 방면" }))
-    },
-    "210-in": {
-      label: "210 시내행",
-      title: "210번 · 안강(한동A) → 터미널",
-      sub: "한동화성타운 → 안강역 → 계림중 → 신한은행 → 터미널",
-      badge: "210",
-      origin: "한동A",
-      items: [
-        "06:15","07:00","07:25","07:50","08:15","08:40","09:05","09:35",
-        "10:05","10:35","11:05","11:35","12:05","12:35","13:05","13:35",
-        "14:05","14:35","15:05","15:35","16:05","16:35","17:05","17:35",
-        "18:05","18:35","19:05","19:35","20:05","20:35","21:05","21:35","22:05"
-      ].map(dep => ({ route: "210", dep, origin: "한동A", via: dep === "09:05" ? "동국대병원 경유 · 계림중·신한은행" : "안강역 · 계림중 · 신한은행 · 터미널" }))
-    },
-    "41": {
-      label: "41 순환",
-      title: "41번 · 문화고 ↔ 문화고 순환",
-      sub: "터미널 → 신한은행 → 계림중 → 동국대 → 화랑마을 → 시내",
-      badge: "41",
-      origin: "문화고",
-      items: [
-        ["06:50","07:25"],["07:40","08:15"],["08:20","08:55"],["09:45","10:20"],
-        ["10:20","10:55"],["11:30","12:05"],["12:20","12:55"],["13:30","14:05"],
-        ["14:20","14:55"],["15:15","15:50"],["16:05","16:40"],["16:50","17:25"],
-        ["17:50","18:25"],["18:40","19:15"],["19:55","20:30"],["20:35","21:00"],["21:55","22:25"]
-      ].map(([dep, h]) => ({ route: "41", dep, origin: "문화고", via: `신한은행 · 계림중 · 화랑마을 ${h}` }))
-    },
-    "273": {
-      label: "273 신당",
-      title: "273번 · 터미널 → 신당1리",
-      sub: "시외터미널 → 신한은행 → 계림중 → 럭키A → 현진에버빌 → 신당",
-      badge: "273",
-      origin: "터미널",
-      items: [
-        ["06:40", "성동동편 06:48 · 신당 07:10 (평일 문화고)"],
-        ["08:10", "성동동편 08:18 · 신당 08:45 (사정동 경유)"],
-        ["09:45", "성동동편 09:53 · 신당 10:20"],
-        ["11:45", "성동동편 11:53 · 신당 12:20 (사정동 경유)"],
-        ["14:00", "성동동편 14:08 · 신당 14:35"],
-        ["16:00", "성동동편 16:08 · 신당 16:35"],
-        ["17:50", "성동동편 17:58 · 신당 18:25"],
-        ["20:00", "성동동편 20:08 · 신당 20:30"],
-      ].map(([dep, via]) => ({ route: "273", dep, origin: "터미널", via }))
-    },
+  // Boarding stop offset options (estimated minutes from terminus)
+  const BOARDING_OPTS = {
+    prugio: [
+      { id: "origin", label: "터미널 출발 (공식)", add: 0, est: false },
+      { id: "shinhan", label: "신한은행사거리 (+약 8분)", add: 8, est: true },
+      { id: "gyerim", label: "계림중학교 (+약 14분)", add: 14, est: true },
+    ],
+    city: [
+      { id: "origin", label: "푸르지오 출발 (공식)", add: 0, est: false },
+      { id: "gyerim", label: "계림중학교 (+약 16분)", add: 16, est: true },
+      { id: "shinhan", label: "신한은행사거리 (+약 22분)", add: 22, est: true },
+    ],
   };
+
+  // Verified Map Pins (embed/googlemap/lat,lng,zoom exact format!)
+  const MAP_PINS = [
+    { key: "gyerim", label: "계림중학교", sub: "계림중학교 (01041 · 황성주공2차.계림고 방면)", lat: 35.863267, lng: 129.213900, url: "https://map.kakao.com/link/map/%EA%B3%84%EB%A6%BC%EC%A4%91%ED%95%99%EA%B5%90,35.863267,129.213900" },
+    { key: "shinhan", label: "신한은행사거리", sub: "신한은행사거리 (01232 · 성동시장 동편 방면)", lat: 35.844668, lng: 129.212914, url: "https://map.kakao.com/link/map/%EC%8B%A0%ED%95%9C%EC%9D%80%ED%96%89%EC%82%AC%EA%B1%B0%EB%A6%AC,35.844668,129.212914" },
+    { key: "prugio", label: "현곡 푸르지오", sub: "경주현곡푸르지오아파트 (경북 경주시 현곡면 새안현로 23)", lat: 35.890611, lng: 129.176540, url: "http://place.map.kakao.com/27444942" },
+  ];
 
   const ROUTE_COLORS = {
-    "230": "var(--c-230)",
-    "231": "var(--c-231)",
-    "30":  "var(--c-30)",
-    "31":  "var(--c-31)",
-    "210": "var(--c-210)",
-    "41":  "var(--c-41)",
-    "273": "var(--c-273)",
+    "230": "var(--c-230)", "231": "var(--c-231)", "30": "var(--c-30)",
+    "31": "var(--c-31)", "210": "var(--c-210)", "41": "var(--c-41)", "273": "var(--c-273)"
   };
 
-  function toMin(hhmm) {
-    const [h, m] = hhmm.split(":").map(Number);
-    return h * 60 + m;
+  function toMin(hhmm) { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; }
+  function addMinStr(hhmm, add) {
+    const t = toMin(hhmm) + add;
+    const h = Math.floor(t / 60) % 24, m = t % 60;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
   }
   function nowInfo() {
     const d = new Date();
-    const h = String(d.getHours()).padStart(2, "0");
-    const m = String(d.getMinutes()).padStart(2, "0");
-    return { text: `${h}:${m}`, min: d.getHours() * 60 + d.getMinutes() };
+    return {
+      text: `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,
+      min: d.getHours() * 60 + d.getMinutes()
+    };
   }
   function fmtDiff(diff) {
     if (diff <= 0) return "곧 출발";
@@ -1066,6 +1419,64 @@ document.currentScript.remove();
     return s > 0 ? `${m}분 ${s}초` : `${m}분`;
   }
 
+  // Verified Gyeongju route stop lists (TAGO / Gyeongju official public data)
+  const ROUTE_INFO = {
+    "230": {
+      sub: "시외버스터미널 ↔ 현곡 푸르지오 ↔ 남사",
+      stops: ["시외버스터미널", "중앙시장", "신한은행사거리", "성동시장 동편", "황성공원.시립도서관", "계림중학교", "황성주공2차.계림고", "금장2리", "소현2리", "서경주역", "현곡농협", "현곡 푸르지오", "남사(종점)"],
+    },
+    "231": {
+      sub: "시외버스터미널 ↔ 현곡 푸르지오 ↔ 내태",
+      stops: ["시외버스터미널", "중앙시장", "신한은행사거리", "성동시장 동편", "황성공원.시립도서관", "계림중학교", "황성주공2차.계림고", "금장2리", "소현2리", "서경주역", "현곡농협", "현곡 푸르지오 입구", "소현1리", "내태1리(종점)", "현곡 푸르지오", "서경주역", "계림중학교", "신한은행사거리", "시외버스터미널"],
+    },
+    "30": {
+      sub: "야척·현곡 푸르지오 → 계림중 → 시내 → 터미널",
+      stops: ["야척", "상구2리·1리", "하구1리", "현곡 푸르지오", "현곡농협", "서경주역", "금장2리", "황성주공2차.계림고", "계림중학교", "황성공원.시립도서관", "성동시장", "신한은행사거리", "중앙시장", "시외버스터미널", "문화중고등학교입구"],
+    },
+    "31": {
+      sub: "터미널 → 시내 → 계림중 → 현곡 푸르지오 → 야척",
+      stops: ["시외버스터미널", "중앙시장", "신한은행사거리", "성동시장 동편", "황성공원.시립도서관", "계림중학교", "황성주공2차.계림고", "금장2리", "서경주역", "현곡농협", "현곡 푸르지오", "하구1리", "상구1리·2리", "야척"],
+    },
+    "301": {
+      sub: "성동시장·터미널 ↔ 건천·아화 ↔ 가정2리 (일부 현곡 경유)",
+      stops: ["성동시장", "신한은행사거리", "중앙시장", "시외버스터미널", "경주초등학교", "모량역", "건천역", "아화회차지", "건천역", "시외버스터미널", "신한은행사거리", "성동시장 동편", "계림중학교", "서경주역", "현곡 푸르지오", "가정2리.디자인고"],
+    },
+    "306": {
+      sub: "성동시장·터미널 ↔ 건천·아화 ↔ 계림중 ↔ 현곡 푸르지오",
+      stops: ["성동시장", "신한은행사거리", "중앙시장", "시외버스터미널", "모량역", "건천역", "아화회차지", "건천역", "시외버스터미널", "신한은행사거리", "성동시장 동편", "황성공원.시립도서관", "계림중학교", "황성주공2차.계림고", "금장2리", "서경주역", "현곡농협", "현곡 푸르지오", "하구2리", "가정2리.디자인고"],
+    },
+  };
+  const KEY_STOPS = ["계림중학교", "신한은행사거리", "현곡 푸르지오", "현곡 푸르지오 입구"];
+
+  function openRouteModal(routeNum) {
+    const key = String(routeNum).replace(/번$/, "");
+    const info = ROUTE_INFO[key];
+    const badge = document.getElementById("rmBadge");
+    badge.textContent = `${key}번`;
+    badge.className = "badge " + (["230","231","30","31","210","41","273"].includes(key) ? `b-${key}` : "");
+    document.getElementById("rmTitle").textContent = `경주 ${key}번 노선도`;
+    const box = document.getElementById("rmStops");
+    box.innerHTML = "";
+    if (!info) {
+      document.getElementById("rmSub").textContent = "상세 경유지 준비 중";
+      box.innerHTML = `<div class="empty">${key}번 상세 경유지는 아직 등록되지 않았어요.<br>현곡 푸르지오 주요 노선(30·31·230·231·301·306번)은 바로 확인할 수 있어요.</div>`;
+    } else {
+      document.getElementById("rmSub").textContent = info.sub;
+      info.stops.forEach(nm => {
+        const isKey = KEY_STOPS.some(k => nm.includes(k));
+        const div = document.createElement("div");
+        div.className = "stop-item" + (isKey ? " key" : "");
+        div.innerHTML = `<span class="stop-dot"></span><span class="stop-name">${nm}${isKey ? `<span class="stop-key-tag">주요</span>` : ""}</span>`;
+        box.appendChild(div);
+      });
+    }
+    document.getElementById("routeModal").classList.remove("hidden");
+  }
+  document.getElementById("rmCloseBtn").onclick = () => document.getElementById("routeModal").classList.add("hidden");
+  document.getElementById("routeModal").addEventListener("click", (e) => {
+    if (e.target.id === "routeModal") document.getElementById("routeModal").classList.add("hidden");
+  });
+
   function isFav(stopKey, line) { return localStorage.getItem(`fav_${stopKey}_${line}`) === "1"; }
   function toggleFav(stopKey, line) {
     const k = `fav_${stopKey}_${line}`;
@@ -1074,14 +1485,50 @@ document.currentScript.remove();
     renderLive();
   }
 
+  // Custom added stops stored individually in localStorage (cstop_{id})
+  function getCustomStops() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("cstop_")) {
+        try { out.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+      }
+    }
+    return out;
+  }
+  function addCustomStop(s) {
+    localStorage.setItem(`cstop_${s.stop_id}`, JSON.stringify({
+      stop_id: s.stop_id,
+      name: s.name,
+      query: s.query || s.name,
+      lat: s.lat,
+      lng: s.lng,
+    }));
+    refreshCustomStop(s.stop_id, s.name);
+    renderLive();
+  }
+  function removeCustomStop(sid) {
+    localStorage.removeItem(`cstop_${sid}`);
+    delete customLive[sid];
+    renderLive();
+  }
+
+  // Verified routes serving 현곡 푸르지오 (TAGO public data: 30, 31, 230, 231, 301, 306)
+  const PRUGIO_LINES = new Set(["230", "231", "30", "31", "301", "306"]);
+
   // ===== State =====
-  let activeTab = sessionStorage.getItem("gj_tab_v3") || "prugio";
-  if (activeTab === "more") activeTab = "prugio";
+  let activeTab = sessionStorage.getItem("gj_tab_v4") || "prugio";
+  let boardingId = { prugio: "origin", city: "origin" };
   let filterKey = "all";
   let showPast = false;
   let showOpp = sessionStorage.getItem("gj_opp") === "1";
+  let prugioOnly = sessionStorage.getItem("gj_prugio_only") !== "0";
+  let autoOn = sessionStorage.getItem("gj_auto") !== "0";
+  let autoCountdown = 30;
   let liveData = null;
+  let customLive = {};
   let fetching = false;
+  let activeMapKey = "gyerim";
 
   const stopDefs = (window.initialData && window.initialData.stops) || [
     { key: "gyerim", name: "계림중학교", primary_label: "01041 · 황성주공2차.계림고 방면", opposite_label: "맞은편 · 황성주공1차/시내 방면" },
@@ -1093,53 +1540,61 @@ document.currentScript.remove();
   }
 
   function renderTimetable() {
+    const isPrugio = activeTab === "prugio";
     const { min: nowMin } = nowInfo();
+    const bOpts = BOARDING_OPTS[activeTab];
+    const bSel = bOpts.find(x => x.id === boardingId[activeTab]) || bOpts[0];
+
+    // Boarding selector
+    const bBar = document.getElementById("boardingBar");
+    bBar.innerHTML = "";
+    bOpts.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "b-chip" + (opt.id === bSel.id ? " active" : "");
+      btn.textContent = opt.label;
+      btn.onclick = () => { boardingId[activeTab] = opt.id; renderTimetable(); };
+      bBar.appendChild(btn);
+    });
+
+    // Route filter pills
     const filterBar = document.getElementById("filterBar");
     filterBar.innerHTML = "";
+    const routes = isPrugio ? ["all","230","231","31"] : ["all","230","231","30"];
+    routes.forEach(k => {
+      const b = document.createElement("button");
+      b.className = "chip" + (filterKey === k ? " active" : "");
+      b.textContent = k === "all" ? "전체" : `${k}번`;
+      b.onclick = () => { filterKey = k; renderTimetable(); };
+      filterBar.appendChild(b);
+    });
 
-    let items = [], eyebrow = "", title = "", sub = "";
+    const baseList = (isPrugio ? DATA_PRUGIO : DATA_CITY)
+      .filter(x => filterKey === "all" || x.route === filterKey)
+      .map(x => ({
+        ...x,
+        showDep: bSel.add ? addMinStr(x.dep, bSel.add) : x.dep,
+        showMin: toMin(x.dep) + bSel.add,
+        isEst: bSel.est,
+        stopName: bSel.est ? bSel.label.split(" ")[0] : x.origin,
+      }));
 
-    if (activeTab === "prugio") {
-      eyebrow = "터미널 → 현곡 푸르지오행";
-      title = "현곡 푸르지오행 시간표";
-      sub = "시외버스터미널 기점 출발 시각 (230·231·31번)";
-      ["all","230","231","31"].forEach(k => {
-        const b = document.createElement("button");
-        b.className = "chip" + (filterKey === k ? " active" : "");
-        b.textContent = k === "all" ? "전체" : `${k}번`;
-        b.onclick = () => { filterKey = k; renderTimetable(); };
-        filterBar.appendChild(b);
-      });
-      items = DATA_PRUGIO.filter(x => filterKey === "all" || x.route === filterKey);
-    } else {
-      eyebrow = "현곡 푸르지오 → 경주시내행";
-      title = "경주시내행 시간표";
-      sub = "현곡 푸르지오 회차·출발 시각 (230·231·30번)";
-      ["all","230","231","30"].forEach(k => {
-        const b = document.createElement("button");
-        b.className = "chip" + (filterKey === k ? " active" : "");
-        b.textContent = k === "all" ? "전체" : `${k}번`;
-        b.onclick = () => { filterKey = k; renderTimetable(); };
-        filterBar.appendChild(b);
-      });
-      items = DATA_CITY.filter(x => filterKey === "all" || x.route === filterKey);
-    }
-
-    const upcoming = items.filter(x => toMin(x.dep) >= nowMin);
+    const upcoming = baseList.filter(x => x.showMin >= nowMin);
     const nextBus = upcoming[0] || null;
-    const lastBus = items[items.length - 1] || null;
+    const lastBus = baseList[baseList.length - 1] || null;
 
-    // Hero
-    document.getElementById("heroEyebrow").textContent = eyebrow;
+    document.getElementById("heroCard").className = "hero " + (isPrugio ? "theme-prugio" : "theme-city");
+    document.getElementById("heroEyebrow").textContent =
+      (isPrugio ? "현곡 푸르지오행" : "경주시내행") + (bSel.est ? ` · ${bSel.stopName} 예상` : " · 기점 출발");
+
     const lastChip = document.getElementById("lastChip");
     if (lastBus) {
-      const lastDiff = toMin(lastBus.dep) - nowMin;
-      if (lastDiff < 0) {
-        lastChip.textContent = `막차 ${lastBus.dep} 종료`;
+      const ld = lastBus.showMin - nowMin;
+      if (ld < 0) {
+        lastChip.textContent = `막차 ${lastBus.showDep} 종료`;
         lastChip.className = "last-chip urgent";
       } else {
-        lastChip.textContent = `막차 ${lastBus.dep} · ${fmtDiff(lastDiff)} 남음`;
-        lastChip.className = "last-chip" + (lastDiff <= 60 ? " urgent" : "");
+        lastChip.textContent = `막차 ${lastBus.showDep} · ${fmtDiff(ld)} 남음`;
+        lastChip.className = "last-chip" + (ld <= 60 ? " urgent" : "");
       }
     }
 
@@ -1151,54 +1606,57 @@ document.currentScript.remove();
     const alarmBtn = document.getElementById("alarmBtn");
 
     if (nextBus) {
-      const diff = toMin(nextBus.dep) - nowMin;
-      if (diff === 0) {
-        heroBig.textContent = "곧 출발";
-      } else if (diff >= 60) {
+      const diff = nextBus.showMin - nowMin;
+      if (diff === 0) heroBig.textContent = "곧 출발";
+      else if (diff >= 60) {
         const h = Math.floor(diff / 60), m = diff % 60;
         heroBig.innerHTML = `${h}<span class="u">시간</span> ${m}<span class="u">분 후</span>`;
-      } else {
-        heroBig.innerHTML = `${diff}<span class="u">분 후</span>`;
-      }
+      } else heroBig.innerHTML = `${diff}<span class="u">분 후</span>`;
+
       heroRoute.textContent = `${nextBus.route}번`;
       heroRoute.style.background = ROUTE_COLORS[nextBus.route] || "var(--brand)";
-      heroDesc.textContent = `${nextBus.dep} ${nextBus.origin} 출발 · ${nextBus.via}`;
+      heroDesc.textContent = nextBus.isEst
+        ? `${nextBus.showDep} ${nextBus.stopName} 통과 예상`
+        : `${nextBus.dep} ${nextBus.origin} 출발`;
       heroNext.textContent = upcoming[1]
-        ? `그다음 ${upcoming[1].route}번 · ${upcoming[1].dep} (${fmtDiff(toMin(upcoming[1].dep) - nowMin)} 후)`
+        ? `그다음 ${upcoming[1].route}번 · ${upcoming[1].showDep} (${fmtDiff(upcoming[1].showMin - nowMin)} 후)`
         : "오늘 마지막 배차예요";
-
-      const msg = `경주 버스 시간표 앱에서 ${nextBus.dep} ${nextBus.origin} 출발 ${nextBus.route}번 버스 5분 전에 알려 줘`;
-      alarmBtn.href = `prompt:${msg}`;
+      alarmBtn.onclick = () => {
+        localStorage.setItem("selected_alarm_bus", JSON.stringify({
+          route: nextBus.route,
+          dep: nextBus.showDep,
+          stop: nextBus.stopName,
+          direction: isPrugio ? "현곡 푸르지오행" : "경주시내행",
+        }));
+      };
       alarmGroup.classList.remove("hidden");
     } else {
       heroBig.textContent = "운행 종료";
       heroRoute.textContent = "첫차 대기";
       heroRoute.style.background = "#475569";
-      const first = items[0];
-      heroDesc.textContent = first ? `내일 첫차 ${first.dep} (${first.route}번) ${first.origin} 출발` : "";
+      const first = baseList[0];
+      heroDesc.textContent = first ? `내일 첫차 ${first.showDep} (${first.route}번)` : "";
       heroNext.textContent = "오늘 모든 배차가 끝났어요";
       alarmGroup.classList.add("hidden");
     }
 
-    // List
-    document.getElementById("listTitle").textContent = title;
-    document.getElementById("listSub").textContent = sub;
+    document.getElementById("listTitle").textContent = isPrugio ? "현곡 푸르지오행 시간표" : "경주시내행 시간표";
+    document.getElementById("listSub").textContent = bSel.est
+      ? `${bSel.stopName} 예상 통과 시각 (기점 출발 + 약 ${bSel.add}분)`
+      : (isPrugio ? "시외버스터미널 기점 공식 출발 시각 (230·231·31번)" : "현곡 푸르지오 기점 공식 출발 시각 (230·231·30번)");
     document.getElementById("pastBtn").textContent = showPast ? "지난 버스 숨기기" : "지난 버스 보기";
 
     const listEl = document.getElementById("ttList");
     listEl.innerHTML = "";
-    const rows = showPast ? items : upcoming;
-
+    const rows = showPast ? baseList : upcoming;
     if (!rows.length) {
       listEl.innerHTML = `<div class="empty">오늘 남은 버스가 없어요.<br>‘지난 버스 보기’를 눌러 전체 시간표를 볼 수 있어요.</div>`;
       return;
     }
-
     rows.forEach(item => {
-      const diff = toMin(item.dep) - nowMin;
+      const diff = item.showMin - nowMin;
       const isPast = diff < 0;
       const isNext = nextBus && item === nextBus;
-
       const row = document.createElement("div");
       row.className = "row" + (isPast ? " past" : "") + (isNext ? " next" : "");
 
@@ -1210,10 +1668,16 @@ document.currentScript.remove();
       mid.className = "mid";
       const t = document.createElement("div");
       t.className = "time-main";
-      t.textContent = item.dep;
+      t.textContent = item.showDep;
+      if (item.isEst) {
+        const tag = document.createElement("span");
+        tag.className = "est-tag";
+        tag.textContent = "예상";
+        t.appendChild(tag);
+      }
       const meta = document.createElement("div");
       meta.className = "meta";
-      meta.textContent = item.via;
+      meta.textContent = item.isEst ? `기점 ${item.dep} · ${item.via}` : item.via;
       mid.append(t, meta);
 
       const right = document.createElement("div");
@@ -1224,6 +1688,7 @@ document.currentScript.remove();
       right.appendChild(eta);
 
       row.append(badge, mid, right);
+      row.onclick = () => openRouteModal(item.route);
       listEl.appendChild(row);
     });
   }
@@ -1244,18 +1709,16 @@ document.currentScript.remove();
 
     const left = document.createElement("div");
     left.className = "arr-left";
-
     const fb = document.createElement("button");
     fb.className = "fav-btn" + (fav ? " on" : "");
     fb.setAttribute("aria-label", `${r.line}번 즐겨찾기`);
     fb.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>`;
-    fb.onclick = () => toggleFav(stopKey, r.line);
+    fb.onclick = (e) => { e.stopPropagation(); toggleFav(stopKey, r.line); };
 
     const badge = document.createElement("span");
     const knownColor = ["230","231","30","31","210","41","273"].includes(r.line) ? `b-${r.line}` : "";
     badge.className = "badge " + (isOpp ? "b-opp" : knownColor);
     badge.textContent = `${r.line}번`;
-
     left.append(fb, badge);
 
     const mid = document.createElement("div");
@@ -1277,6 +1740,7 @@ document.currentScript.remove();
     right.appendChild(eta);
 
     row.append(left, mid, right);
+    row.onclick = () => openRouteModal(r.line);
     return row;
   }
 
@@ -1284,16 +1748,29 @@ document.currentScript.remove();
     const grid = document.getElementById("stopGrid");
     grid.innerHTML = "";
     const status = document.getElementById("liveStatus");
+    const dot = document.getElementById("liveDot");
+    dot.classList.toggle("paused", !autoOn);
+    const pBtn = document.getElementById("prugioOnlyBtn");
+    pBtn.textContent = prugioOnly ? "푸르지오행만 ✓" : "전체 노선";
+    pBtn.classList.toggle("solid", prugioOnly);
+    document.getElementById("autoBtn").textContent = autoOn ? `자동 ${autoCountdown}초` : "자동 꺼짐";
     document.getElementById("oppBtn").textContent = showOpp ? "맞은편 숨기기" : "맞은편 보기";
 
-    if (fetching && !liveData) status.textContent = "실시간 도착 정보 불러오는 중...";
-    else if (liveData && liveData.fetched_at_kst) status.textContent = `${liveData.fetched_at_kst} 기준 실시간`;
+    if (fetching && !liveData) status.textContent = "실시간 조회 중...";
+    else if (liveData && liveData.fetched_at_kst) status.textContent = `${liveData.fetched_at_kst} 기준` + (prugioOnly ? " · 30·31·230·231·301·306" : "");
     else status.textContent = "새로고침을 눌러 주세요";
 
+    const filterLines = (arr) => {
+      const list = arr || [];
+      return prugioOnly ? list.filter(r => PRUGIO_LINES.has(String(r.line))) : list;
+    };
+
+    // Fixed 2 stops from user's photos
     stopDefs.forEach(def => {
       const data = liveData && liveData.stops ? liveData.stops[def.key] : null;
       const card = document.createElement("div");
       card.className = "card";
+      card.style.marginBottom = "0";
 
       const head = document.createElement("div");
       head.className = "card-head";
@@ -1303,18 +1780,17 @@ document.currentScript.remove();
       h.textContent = def.name;
       const p = document.createElement("p");
       p.className = "card-sub";
-      p.textContent = def.primary_label;
+      p.textContent = `푸르지오행(집) · ${def.primary_label}`;
       wrap.append(h, p);
       head.appendChild(wrap);
       card.appendChild(head);
 
       const list = document.createElement("div");
       list.className = "list";
-      if (!data) {
-        list.innerHTML = `<div class="empty">${fetching ? "도착 정보 확인 중..." : "아직 불러오지 못했어요."}</div>`;
-      } else {
-        const rows = sortFav(def.key, data.primary);
-        if (!rows.length) list.innerHTML = `<div class="empty">지금 곧 도착 예정인 버스가 없어요.</div>`;
+      if (!data) list.innerHTML = `<div class="empty">${fetching ? "확인 중..." : "불러오지 못했어요."}</div>`;
+      else {
+        const rows = sortFav(def.key, filterLines(data.primary));
+        if (!rows.length) list.innerHTML = `<div class="empty">${prugioOnly ? "곧 도착하는 현곡 푸르지오행 버스가 없어요.<br>‘푸르지오행만 ✓’을 끄면 전체 노선을 볼 수 있어요." : "곧 도착 예정인 버스가 없어요."}</div>`;
         else rows.forEach(r => list.appendChild(makeLiveRow(def.key, r, false)));
       }
       card.appendChild(list);
@@ -1322,30 +1798,77 @@ document.currentScript.remove();
       if (showOpp) {
         const sd = document.createElement("div");
         sd.className = "sub-div";
-        sd.textContent = def.opposite_label;
+        sd.textContent = `시내행(외출) · ${def.opposite_label}`;
         card.appendChild(sd);
-
         const oppList = document.createElement("div");
         oppList.className = "list";
-        const oppRows = data ? sortFav(def.key + "_opp", data.opposite) : [];
+        const oppRows = data ? sortFav(def.key + "_opp", filterLines(data.opposite)) : [];
         if (!oppRows.length) oppList.innerHTML = `<div class="empty">맞은편 도착 정보 없음</div>`;
         else oppRows.forEach(r => oppList.appendChild(makeLiveRow(def.key + "_opp", r, true)));
         card.appendChild(oppList);
       }
+      grid.appendChild(card);
+    });
 
+    // User-added custom stops
+    getCustomStops().forEach(cs => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.marginBottom = "0";
+
+      const head = document.createElement("div");
+      head.className = "card-head";
+      const wrap = document.createElement("div");
+      const h = document.createElement("h2");
+      h.className = "card-title";
+      h.textContent = cs.name;
+      const p = document.createElement("p");
+      p.className = "card-sub";
+      p.textContent = `추가한 정류장 · ${cs.stop_id}`;
+      wrap.append(h, p);
+      const del = document.createElement("button");
+      del.className = "mini-btn danger";
+      del.textContent = "삭제";
+      del.onclick = () => removeCustomStop(cs.stop_id);
+      head.append(wrap, del);
+      card.appendChild(head);
+
+      const list = document.createElement("div");
+      list.className = "list";
+      const rawRows = customLive[cs.stop_id];
+      const rows = rawRows ? filterLines(rawRows) : null;
+      if (!rows) list.innerHTML = `<div class="empty">새로고침 중...</div>`;
+      else if (!rows.length) list.innerHTML = `<div class="empty">${prugioOnly ? "곧 도착하는 현곡 푸르지오행 버스가 없어요." : "곧 도착 예정인 버스가 없어요."}</div>`;
+      else sortFav(cs.stop_id, rows).forEach(r => list.appendChild(makeLiveRow(cs.stop_id, r, false)));
+      card.appendChild(list);
       grid.appendChild(card);
     });
   }
 
-  async function loadLive() {
+  async function refreshCustomStop(stopId, name) {
+    try {
+      const res = await fetch(`api/search?q=${encodeURIComponent(name)}`);
+      if (!res.ok) return;
+      const j = await res.json();
+      if (j.ok && Array.isArray(j.stops)) {
+        const hit = j.stops.find(s => s.stop_id === stopId);
+        customLive[stopId] = hit ? hit.arrivals : [];
+      }
+    } catch (e) {}
+  }
+
+  async function loadLive(force) {
     if (fetching) return;
     fetching = true;
     document.getElementById("refreshIcon").classList.add("spin");
     renderLive();
     try {
-      const res = await fetch("api/arrivals");
+      const res = await fetch(force ? "api/arrivals?force=1" : "api/arrivals");
       if (!res.ok) throw new Error(res.status);
       liveData = await res.json();
+      const customs = getCustomStops();
+      await Promise.all(customs.map(cs => refreshCustomStop(cs.stop_id, cs.name)));
+      autoCountdown = 30;
     } catch (e) {
       document.getElementById("liveStatus").textContent = "조회에 실패했어요. 다시 눌러 주세요.";
     } finally {
@@ -1355,36 +1878,170 @@ document.currentScript.remove();
     }
   }
 
+  // Persistent single-iframe map controls
+  function renderMapPills() {
+    const bar = document.getElementById("mapPills");
+    bar.innerHTML = "";
+    MAP_PINS.forEach(pin => {
+      const b = document.createElement("button");
+      b.className = "chip" + (activeMapKey === pin.key ? " active" : "");
+      b.textContent = pin.label;
+      b.onclick = () => {
+        activeMapKey = pin.key;
+        const src = `embed/googlemap/${pin.lat.toFixed(6)},${pin.lng.toFixed(6)},16`;
+        document.getElementById("stopMap").src = src;
+        document.getElementById("mapSub").textContent = pin.sub;
+        document.getElementById("mapOpenLink").href = pin.url;
+        renderMapPills();
+      };
+      bar.appendChild(b);
+    });
+  }
+
+  function renderSavedCustomList() {
+    const el = document.getElementById("savedCustomList");
+    if (!el) return;
+    const customs = getCustomStops();
+    el.innerHTML = "";
+    if (!customs.length) {
+      el.innerHTML = `<div class="empty">아직 추가한 정류장이 없어요.<br>위에서 검색해 추가하면 ‘내 정류장’ 탭에 표시돼요.</div>`;
+      return;
+    }
+    customs.forEach(cs => {
+      const row = document.createElement("div");
+      row.className = "search-res-item";
+      const info = document.createElement("div");
+      const nm = document.createElement("div");
+      nm.style.fontWeight = "700";
+      nm.style.fontSize = "14px";
+      nm.textContent = cs.name;
+      const sb = document.createElement("div");
+      sb.className = "meta";
+      sb.textContent = `정류장 ID: ${cs.stop_id}`;
+      info.append(nm, sb);
+      const del = document.createElement("button");
+      del.className = "mini-btn danger";
+      del.textContent = "삭제";
+      del.onclick = () => { removeCustomStop(cs.stop_id); renderSavedCustomList(); };
+      row.append(info, del);
+      el.appendChild(row);
+    });
+  }
+
+  async function runStopSearch(q) {
+    const box = document.getElementById("searchResults");
+    if (!q) return;
+    document.getElementById("searchInput").value = q;
+    box.innerHTML = `<div class="empty">‘${q}’ 검색 중...</div>`;
+    try {
+      const res = await fetch(`api/search?q=${encodeURIComponent(q)}`);
+      const j = await res.json();
+      box.innerHTML = "";
+      if (!j.ok || !j.stops || !j.stops.length) {
+        box.innerHTML = `<div class="empty">일치하는 정류장을 찾지 못했어요.<br>다른 이름이나 짧은 단어로 다시 검색해 보세요.</div>`;
+        return;
+      }
+      j.stops.forEach(s => {
+        const el = document.createElement("div");
+        el.className = "search-res-item";
+        const info = document.createElement("div");
+        const nm = document.createElement("div");
+        nm.style.fontWeight = "700";
+        nm.style.fontSize = "14px";
+        nm.textContent = s.name;
+        const sb = document.createElement("div");
+        sb.className = "meta";
+        sb.textContent = s.arrivals.length
+          ? `${s.arrivals.slice(0, 4).map(a => a.line + "번").join(" · ")} 등 (${s.stop_id})`
+          : `정류장 ID: ${s.stop_id}`;
+        info.append(nm, sb);
+
+        const add = document.createElement("button");
+        add.className = "mini-btn solid";
+        const exists = !!localStorage.getItem(`cstop_${s.stop_id}`);
+        add.textContent = exists ? "추가됨" : "추가";
+        add.disabled = exists;
+        add.onclick = () => {
+          addCustomStop({ stop_id: s.stop_id, name: s.name, query: q, lat: s.lat, lng: s.lng });
+          add.textContent = "추가됨";
+          add.disabled = true;
+          renderSavedCustomList();
+        };
+        el.append(info, add);
+        box.appendChild(el);
+      });
+    } catch (err) {
+      box.innerHTML = `<div class="empty">검색에 실패했어요. 잠시 후 다시 시도해 주세요.</div>`;
+    }
+  }
+
+  // Search form & quick chips
+  document.getElementById("searchForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    runStopSearch(document.getElementById("searchInput").value.trim());
+  });
+  document.querySelectorAll("[data-quick]").forEach(btn => {
+    btn.addEventListener("click", () => runStopSearch(btn.dataset.quick));
+  });
+
   function switchTab(tab) {
     activeTab = tab;
     filterKey = "all";
-    sessionStorage.setItem("gj_tab_v3", tab);
+    sessionStorage.setItem("gj_tab_v4", tab);
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
     const isLive = tab === "live";
-    document.getElementById("pane-tt").classList.toggle("hidden", isLive);
+    const isSearch = tab === "search";
+    document.getElementById("pane-tt").classList.toggle("hidden", isLive || isSearch);
     document.getElementById("pane-live").classList.toggle("hidden", !isLive);
-    if (isLive) { renderLive(); loadLive(); }
+    document.getElementById("pane-search").classList.toggle("hidden", !isSearch);
+    if (isLive) { renderLive(); loadLive(false); }
+    else if (isSearch) { renderSavedCustomList(); }
     else renderTimetable();
   }
 
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
   document.getElementById("pastBtn").onclick = () => { showPast = !showPast; renderTimetable(); };
   document.getElementById("oppBtn").onclick = () => { showOpp = !showOpp; sessionStorage.setItem("gj_opp", showOpp ? "1" : "0"); renderLive(); };
-  document.getElementById("refreshBtn").onclick = () => loadLive();
+  document.getElementById("prugioOnlyBtn").onclick = () => {
+    prugioOnly = !prugioOnly;
+    sessionStorage.setItem("gj_prugio_only", prugioOnly ? "1" : "0");
+    renderLive();
+  };
+  document.getElementById("refreshBtn").onclick = () => loadLive(true);
+  document.getElementById("autoBtn").onclick = () => {
+    autoOn = !autoOn;
+    autoCountdown = 30;
+    sessionStorage.setItem("gj_auto", autoOn ? "1" : "0");
+    renderLive();
+  };
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       renderClock();
-      if (activeTab === "live") loadLive();
+      if (activeTab === "live") loadLive(true);
       else renderTimetable();
     }
   });
 
+  // Boot & 1-second tick for live auto-refresh countdown
   renderClock();
+  renderMapPills();
   switchTab(activeTab);
   setInterval(() => {
     renderClock();
-    if (activeTab !== "live") renderTimetable();
-  }, 30000);
+    if (activeTab === "live") {
+      if (autoOn && !fetching && document.visibilityState === "visible") {
+        autoCountdown--;
+        if (autoCountdown <= 0) {
+          autoCountdown = 30;
+          loadLive(true);
+        } else {
+          document.getElementById("autoBtn").textContent = `자동 ${autoCountdown}초`;
+        }
+      }
+    } else if (new Date().getSeconds() === 0) {
+      renderTimetable();
+    }
+  }, 1000);
 })();
 </script>
 <script>
