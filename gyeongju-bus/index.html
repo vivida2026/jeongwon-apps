@@ -1544,6 +1544,7 @@ document.currentScript.remove();
     const { min: nowMin } = nowInfo();
     const bOpts = BOARDING_OPTS[activeTab];
     const bSel = bOpts.find(x => x.id === boardingId[activeTab]) || bOpts[0];
+    if (bSel.est && !bSel.stopName) bSel.stopName = bSel.label.split(" ")[0];
 
     // Boarding selector
     const bBar = document.getElementById("boardingBar");
