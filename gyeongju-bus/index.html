@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8"><style data-line-icons>
+/*
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+:where(svg.glyph,svg:has(>use[href^="#glyph-"])){flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:where(svg.glyph:not([width]),svg:not([width]):has(>use[href^="#glyph-"])){width:20px}
+:where(svg.glyph:not([height]),svg:not([height]):has(>use[href^="#glyph-"])){height:20px}
+</style><script data-line-icons>(function (shapes) {
+var root = document.documentElement;
+var sheet = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+sheet.setAttribute("data-line-icons", "");
+sheet.setAttribute("aria-hidden", "true");
+sheet.style.display = "none";
+sheet.innerHTML = Object.keys(shapes).map(function (name) {
+return "\u003csymbol id='glyph-" + name + "' viewBox='0 0 24 24' fill='none'>" +
+shapes[name] + "\u003c/symbol>";
+}).join("");
+var watch = new MutationObserver(place);
+function place() {
+if (!document.body) return;
+watch.disconnect();
+root.appendChild(sheet);
+}
+watch.observe(root, { childList: true });
+place();
+document.currentScript.remove();
+})({"alert-circle":"\u003ccircle cx='12' cy='12' r='10'/>\u003cline x1='12' x2='12' y1='8' y2='12'/>\u003cline x1='12' x2='12.01' y1='16' y2='16'/>","arrow-left":"\u003cpath d='m12 19-7-7 7-7'/>\u003cpath d='M19 12H5'/>","arrow-right":"\u003cpath d='M5 12h14'/>\u003cpath d='m12 5 7 7-7 7'/>","bed":"\u003cpath d='M2 4v16'/>\u003cpath d='M2 8h18a2 2 0 0 1 2 2v10'/>\u003cpath d='M2 17h20'/>\u003cpath d='M6 8v9'/>","bell":"\u003cpath d='M10.268 21a2 2 0 0 0 3.464 0'/>\u003cpath d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/>","book":"\u003cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/>","bookmark":"\u003cpath d='m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z'/>","briefcase":"\u003cpath d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/>\u003crect width='20' height='14' x='2' y='6' rx='2'/>","calendar":"\u003cpath d='M8 2v4'/>\u003cpath d='M16 2v4'/>\u003crect width='18' height='18' x='3' y='4' rx='2'/>\u003cpath d='M3 10h18'/>","camera":"\u003cpath d='M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z'/>\u003ccircle cx='12' cy='13' r='3'/>","car":"\u003cpath d='M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2'/>\u003ccircle cx='7' cy='17' r='2'/>\u003cpath d='M9 17h6'/>\u003ccircle cx='17' cy='17' r='2'/>","chart-bar":"\u003cpath d='M5 21v-6'/>\u003cpath d='M12 21V3'/>\u003cpath d='M19 21V9'/>","check-circle":"\u003ccircle cx='12' cy='12' r='10'/>\u003cpath d='m9 12 2 2 4-4'/>","check":"\u003cpath d='M20 6 9 17l-5-5'/>","chevron-down":"\u003cpath d='m6 9 6 6 6-6'/>","chevron-left":"\u003cpath d='m15 18-6-6 6-6'/>","chevron-right":"\u003cpath d='m9 18 6-6-6-6'/>","chevron-up":"\u003cpath d='m18 15-6-6-6 6'/>","circle":"\u003ccircle cx='12' cy='12' r='10'/>","clock":"\u003cpath d='M12 6v6l4 2'/>\u003ccircle cx='12' cy='12' r='10'/>","cloud":"\u003cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/>","coffee":"\u003cpath d='M10 2v2'/>\u003cpath d='M14 2v2'/>\u003cpath d='M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1'/>\u003cpath d='M6 2v2'/>","download":"\u003cpath d='M12 15V3'/>\u003cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/>\u003cpath d='m7 10 5 5 5-5'/>","droplet":"\u003cpath d='M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'/>","dumbbell":"\u003cpath d='M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z'/>\u003cpath d='m2.5 21.5 1.4-1.4'/>\u003cpath d='m20.1 3.9 1.4-1.4'/>\u003cpath d='M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z'/>\u003cpath d='m9.6 14.4 4.8-4.8'/>","ellipsis":"\u003ccircle cx='12' cy='12' r='1'/>\u003ccircle cx='19' cy='12' r='1'/>\u003ccircle cx='5' cy='12' r='1'/>","eye":"\u003cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/>\u003ccircle cx='12' cy='12' r='3'/>","filter":"\u003cpath d='M2 5h20'/>\u003cpath d='M6 12h12'/>\u003cpath d='M9 19h6'/>","flag":"\u003cpath d='M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528'/>","flame":"\u003cpath d='M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4'/>","gift":"\u003crect x='3' y='8' width='18' height='4' rx='1'/>\u003cpath d='M12 8v13'/>\u003cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/>\u003cpath d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/>","glass":"\u003cpath d='M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z'/>\u003cpath d='M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0'/>","grid":"\u003crect width='7' height='7' x='3' y='3' rx='1'/>\u003crect width='7' height='7' x='14' y='3' rx='1'/>\u003crect width='7' height='7' x='14' y='14' rx='1'/>\u003crect width='7' height='7' x='3' y='14' rx='1'/>","heart":"\u003cpath d='M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5'/>","home":"\u003cpath d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/>\u003cpath d='M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>","image":"\u003crect width='18' height='18' x='3' y='3' rx='2' ry='2'/>\u003ccircle cx='9' cy='9' r='2'/>\u003cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/>","info":"\u003ccircle cx='12' cy='12' r='10'/>\u003cpath d='M12 16v-4'/>\u003cpath d='M12 8h.01'/>","leaf":"\u003cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/>\u003cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/>","link":"\u003cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/>\u003cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/>","list":"\u003cpath d='M3 5h.01'/>\u003cpath d='M3 12h.01'/>\u003cpath d='M3 19h.01'/>\u003cpath d='M8 5h13'/>\u003cpath d='M8 12h13'/>\u003cpath d='M8 19h13'/>","lock":"\u003crect width='18' height='11' x='3' y='11' rx='2' ry='2'/>\u003cpath d='M7 11V7a5 5 0 0 1 10 0v4'/>","mail":"\u003cpath d='m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'/>\u003crect x='2' y='4' width='20' height='16' rx='2'/>","map-pin":"\u003cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/>\u003ccircle cx='12' cy='10' r='3'/>","megaphone":"\u003cpath d='M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'/>\u003cpath d='M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14'/>\u003cpath d='M8 6v8'/>","minus":"\u003cpath d='M5 12h14'/>","moon":"\u003cpath d='M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401'/>","music":"\u003cpath d='M9 18V5l12-2v13'/>\u003ccircle cx='6' cy='18' r='3'/>\u003ccircle cx='18' cy='16' r='3'/>","pause":"\u003crect x='14' y='3' width='5' height='18' rx='1'/>\u003crect x='5' y='3' width='5' height='18' rx='1'/>","pencil":"\u003cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/>\u003cpath d='m15 5 4 4'/>","phone":"\u003cpath d='M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384'/>","plane":"\u003cpath d='M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'/>","play":"\u003cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/>","plus":"\u003cpath d='M5 12h14'/>\u003cpath d='M12 5v14'/>","receipt":"\u003cpath d='M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z'/>\u003cpath d='M14 8H8'/>\u003cpath d='M16 12H8'/>\u003cpath d='M13 16H8'/>","repeat":"\u003cpath d='m17 2 4 4-4 4'/>\u003cpath d='M3 11v-1a4 4 0 0 1 4-4h14'/>\u003cpath d='m7 22-4-4 4-4'/>\u003cpath d='M21 13v1a4 4 0 0 1-4 4H3'/>","rotate-ccw":"\u003cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/>\u003cpath d='M3 3v5h5'/>","search":"\u003cpath d='m21 21-4.34-4.34'/>\u003ccircle cx='11' cy='11' r='8'/>","settings":"\u003cpath d='M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915'/>\u003ccircle cx='12' cy='12' r='3'/>","share":"\u003cpath d='M12 2v13'/>\u003cpath d='m16 6-4-4-4 4'/>\u003cpath d='M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8'/>","shopping-bag":"\u003cpath d='M16 10a4 4 0 0 1-8 0'/>\u003cpath d='M3.103 6.034h17.794'/>\u003cpath d='M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z'/>","star":"\u003cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/>","sun":"\u003ccircle cx='12' cy='12' r='4'/>\u003cpath d='M12 2v2'/>\u003cpath d='M12 20v2'/>\u003cpath d='m4.93 4.93 1.41 1.41'/>\u003cpath d='m17.66 17.66 1.41 1.41'/>\u003cpath d='M2 12h2'/>\u003cpath d='M20 12h2'/>\u003cpath d='m6.34 17.66-1.41 1.41'/>\u003cpath d='m19.07 4.93-1.41 1.41'/>","tag":"\u003cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/>\u003ccircle cx='7.5' cy='7.5' r='.5' fill='currentColor'/>","target":"\u003ccircle cx='12' cy='12' r='10'/>\u003ccircle cx='12' cy='12' r='6'/>\u003ccircle cx='12' cy='12' r='2'/>","timer":"\u003cline x1='10' x2='14' y1='2' y2='2'/>\u003cline x1='12' x2='15' y1='14' y2='11'/>\u003ccircle cx='12' cy='14' r='8'/>","trash":"\u003cpath d='M10 11v6'/>\u003cpath d='M14 11v6'/>\u003cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6'/>\u003cpath d='M3 6h18'/>\u003cpath d='M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/>","trending-down":"\u003cpath d='M16 17h6v-6'/>\u003cpath d='m22 17-8.5-8.5-5 5L2 7'/>","trending-up":"\u003cpath d='M16 7h6v6'/>\u003cpath d='m22 7-8.5 8.5-5-5L2 17'/>","upload":"\u003cpath d='M12 3v12'/>\u003cpath d='m17 8-5-5-5 5'/>\u003cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/>","user":"\u003cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/>\u003ccircle cx='12' cy='7' r='4'/>","utensils":"\u003cpath d='M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2'/>\u003cpath d='M7 2v20'/>\u003cpath d='M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7'/>","wallet":"\u003cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/>\u003cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/>","x":"\u003cpath d='M18 6 6 18'/>\u003cpath d='m6 6 12 12'/>"});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>경주 버스 시간표</title>
+<style>
+  :root {
+    --bg: #F2F4F7;
+    --surface: #FFFFFF;
+    --surface-2: #F7F8FA;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --line: rgba(15, 23, 42, .06);
+    --brand: #1D4ED8;
+    --brand-soft: #EFF6FF;
+    --live: #10B981;
+    --live-soft: #ECFDF5;
+    --warn: #EA580C;
+    --warn-soft: #FFF7ED;
+    --danger: #E11D48;
+    --danger-soft: #FFF1F2;
+
+    --c-230: #2563EB;
+    --c-231: #0D9488;
+    --c-30:  #EA580C;
+    --c-31:  #7C3AED;
+    --c-210: #4F46E5;
+    --c-41:  #059669;
+    --c-273: #DB2777;
+
+    --hero-bg: #0B1220;
+    --hero-fg: #FFFFFF;
+    --hero-sub: rgba(255, 255, 255, .68);
+    --hero-chip: rgba(255, 255, 255, .11);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0A0B0F;
+      --surface: #14161D;
+      --surface-2: #1C1F28;
+      --ink: #F8FAFC;
+      --ink-2: #94A3B8;
+      --ink-3: #64748B;
+      --line: rgba(255, 255, 255, .07);
+      --brand: #60A5FA;
+      --brand-soft: rgba(96, 165, 250, .13);
+      --live: #34D399;
+      --live-soft: rgba(52, 211, 153, .12);
+      --warn: #FB923C;
+      --warn-soft: rgba(251, 146, 60, .12);
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, .13);
+      --hero-bg: #111827;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 4px var(--brand-soft);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .clock-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--surface);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Clean Underline Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0 12px;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    transition: color 150ms ease, background 150ms ease, transform 120ms ease;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab.active {
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .tab.active::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 6px;
+    height: 2.5px;
+    border-radius: 99px;
+    background: var(--brand);
+  }
+  .tab .live-pip {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--live);
+    margin-left: 5px;
+    vertical-align: middle;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.82); }
+  }
+
+  /* Sleek Dark Hero */
+  .hero {
+    background: radial-gradient(circle at 88% 12%, rgba(59, 130, 246, .35), transparent 46%),
+                radial-gradient(circle at 12% 96%, rgba(16, 185, 129, .22), transparent 42%),
+                var(--hero-bg);
+    color: var(--hero-fg);
+    border-radius: 24px;
+    padding: 20px 20px 18px;
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .hero-eyebrow {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--hero-sub);
+  }
+  .last-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--hero-chip);
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
+  .last-chip.urgent {
+    background: rgba(244, 63, 94, .28);
+    color: #FFE4E6;
+  }
+  .hero-mid {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-big {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .hero-big .u {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--hero-sub);
+    margin-left: 3px;
+    letter-spacing: -0.01em;
+  }
+  .hero-route {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--c-230);
+    letter-spacing: -0.01em;
+  }
+  .hero-desc {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--hero-sub);
+    line-height: 1.45;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    flex-wrap: wrap;
+  }
+  .hero-next {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, .82);
+    font-weight: 500;
+  }
+  .alarm-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .alarm-hint {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, .66);
+    line-height: 1.3;
+  }
+  .alarm-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 999px;
+    min-height: 38px;
+    transition: transform 120ms ease;
+    white-space: nowrap;
+  }
+  .alarm-link:active { transform: scale(.96); }
+
+  /* Filter Pills */
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 120ms ease, background 150ms ease, color 150ms ease;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip.active {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  /* Surface Card */
+  .card {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .card-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .mini-btn {
+    appearance: none;
+    border: 0;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease;
+  }
+  .mini-btn:active { transform: scale(.96); }
+  .mini-btn.solid {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  /* Bus Rows */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    min-height: 54px;
+    transition: background 150ms ease;
+  }
+  .row.next {
+    background: var(--brand-soft);
+  }
+  .row.past {
+    opacity: .38;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    background: var(--brand);
+  }
+  .b-230 { background: var(--c-230); }
+  .b-231 { background: var(--c-231); }
+  .b-30  { background: var(--c-30); }
+  .b-31  { background: var(--c-31); }
+  .b-210 { background: var(--c-210); }
+  .b-41  { background: var(--c-41); }
+  .b-273 { background: var(--c-273); }
+  .b-opp { background: #64748B; }
+
+  .mid {
+    min-width: 0;
+  }
+  .time-main {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .eta {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .eta.soon { color: var(--brand); }
+  .eta.hot  { color: var(--danger); }
+  .eta.mid  { color: var(--warn); }
+  .eta.done { color: var(--ink-3); font-weight: 600; }
+
+  .stops-away {
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+
+  /* Live Toolbar */
+  .live-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .live-tag .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live);
+    animation: pulse 1.8s infinite;
+  }
+  .live-btns {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .glyph { width: 14px; height: 14px; flex-shrink: 0; }
+  .spin { animation: spin .85s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .stop-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .stop-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .fav-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    padding: 4px;
+    min-width: 28px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .fav-btn.on { color: #F59E0B; }
+
+  .arr-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .row.fav {
+    background: var(--warn-soft);
+  }
+
+  .sub-div {
+    margin: 14px 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .empty {
+    padding: 20px 10px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.6;
+    margin-top: 8px;
+    padding: 0 6px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>경주 버스 시간표</h1>
+    </div>
+    <div class="clock-pill" id="clockPill">--:--</div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="prugio" role="tab">푸르지오행</button>
+    <button class="tab" data-tab="city" role="tab">시내행</button>
+    <button class="tab" data-tab="live" role="tab">내 정류장<span class="live-pip"></span></button>
+  </nav>
+
+  <!-- TIMETABLE PANE -->
+  <section id="pane-tt">
+    <div class="hero">
+      <div class="hero-top">
+        <span class="hero-eyebrow" id="heroEyebrow">다음 출발</span>
+        <span class="last-chip" id="lastChip">막차 확인 중</span>
+      </div>
+      <div class="hero-mid">
+        <div class="hero-big" id="heroBig">--<span class="u">분 후</span></div>
+        <span class="hero-route" id="heroRoute">--번</span>
+      </div>
+      <p class="hero-desc" id="heroDesc"></p>
+      <div class="hero-actions">
+        <span class="hero-next" id="heroNext"></span>
+        <div class="alarm-group" id="alarmGroup">
+          <a class="alarm-link" id="alarmBtn" href="prompt:경주 버스 시간표 앱에서 다음 버스 출발 5분 전에 알려 줘">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
+            5분 전 알림
+          </a>
+          <span class="alarm-hint">누르면 출발 5분 전에<br>봉구가 메시지로 알려 드려요</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters" id="filterBar"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" id="listTitle">시간표</h2>
+          <p class="card-sub" id="listSub"></p>
+        </div>
+        <button class="mini-btn" id="pastBtn">지난 버스 보기</button>
+      </div>
+      <div class="list" id="ttList"></div>
+    </div>
+  </section>
+
+  <!-- LIVE STOPS PANE -->
+  <section id="pane-live" class="hidden">
+    <div class="live-bar">
+      <div class="live-tag"><span class="dot"></span><span id="liveStatus">실시간 조회 중...</span></div>
+      <div class="live-btns">
+        <button class="mini-btn" id="oppBtn">맞은편 보기</button>
+        <button class="mini-btn solid" id="refreshBtn" style="display:inline-flex;align-items:center;gap:5px;">
+          <svg class="glyph" id="refreshIcon" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+          새로고침
+        </button>
+      </div>
+    </div>
+    <div class="stop-grid" id="stopGrid"></div>
+  </section>
+
+  <p class="note">
+    청소년(만 6~18세) 교통카드 생년월일 등록 시 경주 시내버스 무료<br>
+    출처: 경주시 공식 시간표(2026-07 기준) · 국토교통부 TAGO 실시간<br>
+    도로 사정 및 운행 변경에 따라 실제 시각과 다를 수 있어요.
+  </p>
+</div>
+
+<script>window.initialData = {"source": "경주시 · 국토교통부 TAGO", "stops": [{"key": "gyerim", "name": "계림중학교", "opposite_id": "KUB352000869", "opposite_label": "맞은편 · 황성주공1차/시내 방면", "primary_id": "KUB352000899", "primary_label": "01041 · 황성주공2차.계림고 방면"}, {"key": "shinhan", "name": "신한은행사거리", "opposite_id": "KUB352001285", "opposite_label": "맞은편 · 법원.동산병원 방면", "primary_id": "KUB352001238", "primary_label": "01232 · 성동시장 동편 방면"}]};</script>
+<script>
+(function() {
+  // ===== Official Gyeongju Bus Timetables (BusWhen / 경주시) =====
+  const DATA_PRUGIO = [
+    ...([
+      ["06:05", "서경주역 미경유 · 남사행", "푸르지오 06:46"],
+      ["06:25", "서경주역 06:50", "푸르지오 07:16"],
+      ["06:50", "서경주역 07:17", "푸르지오 07:46"],
+      ["07:05", "서경주역 07:32", "푸르지오 08:01"],
+      ["07:35", "서경주역 08:02", "푸르지오 08:31"],
+      ["08:00", "서경주역 08:27", "푸르지오 08:56"],
+      ["08:40", "서경주역 09:07", "푸르지오 09:36"],
+      ["09:20", "서경주역 09:47", "푸르지오 10:16"],
+      ["10:00", "서경주역 10:27", "푸르지오 10:56"],
+      ["10:40", "서경주역 11:07", "푸르지오 11:36"],
+      ["11:20", "서경주역 11:47", "푸르지오 12:16"],
+      ["12:00", "서경주역 12:27", "푸르지오 12:56"],
+      ["12:40", "서경주역 13:07", "푸르지오 13:36"],
+      ["13:20", "서경주역 13:47", "푸르지오 14:16"],
+      ["14:00", "서경주역 14:27", "푸르지오 14:56"],
+      ["14:40", "서경주역 15:07", "푸르지오 15:36"],
+      ["15:20", "서경주역 15:47", "푸르지오 16:16"],
+      ["16:00", "서경주역 16:27", "푸르지오 16:56"],
+      ["16:40", "서경주역 17:07", "푸르지오 17:36"],
+      ["17:10", "서경주역 17:37", "푸르지오 18:06"],
+      ["17:40", "서경주역 18:07", "푸르지오 18:36"],
+      ["18:00", "서경주역 18:27", "푸르지오 18:56"],
+      ["18:20", "서경주역 18:47", "푸르지오 19:16"],
+      ["18:50", "서경주역 19:17", "푸르지오 19:46"],
+      ["19:30", "서경주역 19:57", "푸르지오 20:25"],
+      ["20:10", "서경주역 20:37", "푸르지오 21:01"],
+      ["21:10", "서경주역 21:37", "푸르지오 22:03"],
+      ["22:00", "푸르지오 직행", "도착 22:30(종료)"],
+    ].map(([dep, a, b]) => ({ route: "230", dep, origin: "터미널", via: `${a} · ${b}` }))),
+
+    ...([
+      ["05:55", "금장 06:10 · 입구 06:15"],
+      ["07:20", "금장 07:35 · 입구 07:40 (소현)"],
+      ["09:55", "금장 10:10 · 입구 10:15"],
+      ["12:10", "금장 12:25 · 입구 12:30 (소현)"],
+      ["14:15", "금장 14:30 · 입구 14:35"],
+      ["16:30", "금장 16:45 · 입구 16:50 (소현)"],
+      ["18:25", "금장 18:40 · 입구 18:45"],
+    ].map(([dep, via]) => ({ route: "231", dep, origin: "터미널", via }))),
+
+    ...([
+      ["06:45", "금장 07:00 · 푸르지오 07:05"],
+      ["07:25", "금장 07:43 · 푸르지오 07:48"],
+      ["09:30", "금장 09:48 · 푸르지오 09:53 (요양병원)"],
+      ["11:10", "금장 11:28 · 푸르지오 11:33"],
+      ["12:50", "금장 13:08 · 푸르지오 13:13"],
+      ["14:55", "금장 15:13 · 푸르지오 15:18"],
+      ["16:20", "금장 16:38 · 푸르지오 16:43"],
+      ["18:30", "금장 18:48 · 푸르지오 18:53"],
+      ["19:50", "금장 20:08 · 푸르지오 20:13"],
+    ].map(([dep, via]) => ({ route: "31", dep, origin: "터미널", via }))),
+  ].sort((a, b) => toMin(a.dep) - toMin(b.dep));
+
+  const DATA_CITY = [
+    ...([
+      "06:46","07:16","07:46","08:01","08:31","08:56","09:36","10:16",
+      "10:56","11:36","12:16","12:56","13:36","14:16","14:56","15:36",
+      "16:16","16:56","17:36","18:06","18:36","18:56","19:16","19:46",
+      "20:25","21:01","22:03"
+    ].map(dep => ({ route: "230", dep, origin: "현곡 푸르지오", via: "서경주역 · 금장 · 계림중 · 시내" }))),
+
+    ...([
+      ["06:37", "입구 출발 · 서경주역 06:41"],
+      ["08:10", "현푸1차 · 금장초/화랑중 08:15"],
+      ["10:37", "입구 출발 · 서경주역 10:41"],
+      ["13:08", "입구 출발 · 서경주역 13:12"],
+      ["15:02", "입구 출발 · 서경주역 15:06"],
+      ["17:17", "입구 출발 · 서경주역 17:21"],
+      ["19:07", "입구 출발 · 서경주역 19:11"],
+    ].map(([dep, via]) => ({ route: "231", dep, origin: "푸르지오입구", via: `${via} · 시내` }))),
+
+    ...([
+      ["07:37", "서경주역입구 07:41 · 금장 07:45"],
+      ["08:32", "서경주역입구 08:36 · 금장 08:40"],
+      ["10:42", "서경주역입구 10:46 · 금장 10:50"],
+      ["12:34", "서경주역입구 12:38 · 금장 12:42"],
+      ["14:20", "서경주역입구 14:24 · 금장 14:28"],
+      ["16:00", "서경주역입구 16:04 · 금장 16:08"],
+      ["18:13", "서경주역입구 18:17 · 금장 18:21"],
+      ["19:35", "서경주역입구 19:39 · 금장 19:43"],
+    ].map(([dep, via]) => ({ route: "30", dep, origin: "현곡 푸르지오", via: `${via} · 계림중 · 시내` }))),
+  ].sort((a, b) => toMin(a.dep) - toMin(b.dep));
+
+  // Extra favorite routes requested by user (from her 2 photos!)
+  const MORE_ROUTES = {
+    "210-out": {
+      label: "210 안강행",
+      title: "210번 · 터미널 → 안강(한동A)",
+      sub: "시외터미널 → 신한은행 → 계림중 → 나원 → 안강역",
+      badge: "210",
+      origin: "터미널",
+      items: [
+        "05:15","05:55","06:20","06:45","07:10","07:35","08:00","08:30",
+        "09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30",
+        "13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30",
+        "17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:05"
+      ].map(dep => ({ route: "210", dep, origin: "터미널", via: dep === "12:00" ? "동국대병원 경유 · 신한은행·계림중" : "신한은행 · 계림중 · 안강역 방면" }))
+    },
+    "210-in": {
+      label: "210 시내행",
+      title: "210번 · 안강(한동A) → 터미널",
+      sub: "한동화성타운 → 안강역 → 계림중 → 신한은행 → 터미널",
+      badge: "210",
+      origin: "한동A",
+      items: [
+        "06:15","07:00","07:25","07:50","08:15","08:40","09:05","09:35",
+        "10:05","10:35","11:05","11:35","12:05","12:35","13:05","13:35",
+        "14:05","14:35","15:05","15:35","16:05","16:35","17:05","17:35",
+        "18:05","18:35","19:05","19:35","20:05","20:35","21:05","21:35","22:05"
+      ].map(dep => ({ route: "210", dep, origin: "한동A", via: dep === "09:05" ? "동국대병원 경유 · 계림중·신한은행" : "안강역 · 계림중 · 신한은행 · 터미널" }))
+    },
+    "41": {
+      label: "41 순환",
+      title: "41번 · 문화고 ↔ 문화고 순환",
+      sub: "터미널 → 신한은행 → 계림중 → 동국대 → 화랑마을 → 시내",
+      badge: "41",
+      origin: "문화고",
+      items: [
+        ["06:50","07:25"],["07:40","08:15"],["08:20","08:55"],["09:45","10:20"],
+        ["10:20","10:55"],["11:30","12:05"],["12:20","12:55"],["13:30","14:05"],
+        ["14:20","14:55"],["15:15","15:50"],["16:05","16:40"],["16:50","17:25"],
+        ["17:50","18:25"],["18:40","19:15"],["19:55","20:30"],["20:35","21:00"],["21:55","22:25"]
+      ].map(([dep, h]) => ({ route: "41", dep, origin: "문화고", via: `신한은행 · 계림중 · 화랑마을 ${h}` }))
+    },
+    "273": {
+      label: "273 신당",
+      title: "273번 · 터미널 → 신당1리",
+      sub: "시외터미널 → 신한은행 → 계림중 → 럭키A → 현진에버빌 → 신당",
+      badge: "273",
+      origin: "터미널",
+      items: [
+        ["06:40", "성동동편 06:48 · 신당 07:10 (평일 문화고)"],
+        ["08:10", "성동동편 08:18 · 신당 08:45 (사정동 경유)"],
+        ["09:45", "성동동편 09:53 · 신당 10:20"],
+        ["11:45", "성동동편 11:53 · 신당 12:20 (사정동 경유)"],
+        ["14:00", "성동동편 14:08 · 신당 14:35"],
+        ["16:00", "성동동편 16:08 · 신당 16:35"],
+        ["17:50", "성동동편 17:58 · 신당 18:25"],
+        ["20:00", "성동동편 20:08 · 신당 20:30"],
+      ].map(([dep, via]) => ({ route: "273", dep, origin: "터미널", via }))
+    },
+  };
+
+  const ROUTE_COLORS = {
+    "230": "var(--c-230)",
+    "231": "var(--c-231)",
+    "30":  "var(--c-30)",
+    "31":  "var(--c-31)",
+    "210": "var(--c-210)",
+    "41":  "var(--c-41)",
+    "273": "var(--c-273)",
+  };
+
+  function toMin(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  }
+  function nowInfo() {
+    const d = new Date();
+    const h = String(d.getHours()).padStart(2, "0");
+    const m = String(d.getMinutes()).padStart(2, "0");
+    return { text: `${h}:${m}`, min: d.getHours() * 60 + d.getMinutes() };
+  }
+  function fmtDiff(diff) {
+    if (diff <= 0) return "곧 출발";
+    if (diff >= 60) {
+      const h = Math.floor(diff / 60), m = diff % 60;
+      return m ? `${h}시간 ${m}분` : `${h}시간`;
+    }
+    return `${diff}분`;
+  }
+  function fmtSec(sec) {
+    if (sec === null || sec === undefined) return "정보 없음";
+    if (sec <= 60) return "곧 도착";
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return s > 0 ? `${m}분 ${s}초` : `${m}분`;
+  }
+
+  function isFav(stopKey, line) { return localStorage.getItem(`fav_${stopKey}_${line}`) === "1"; }
+  function toggleFav(stopKey, line) {
+    const k = `fav_${stopKey}_${line}`;
+    if (localStorage.getItem(k) === "1") localStorage.removeItem(k);
+    else localStorage.setItem(k, "1");
+    renderLive();
+  }
+
+  // ===== State =====
+  let activeTab = sessionStorage.getItem("gj_tab_v3") || "prugio";
+  if (activeTab === "more") activeTab = "prugio";
+  let filterKey = "all";
+  let showPast = false;
+  let showOpp = sessionStorage.getItem("gj_opp") === "1";
+  let liveData = null;
+  let fetching = false;
+
+  const stopDefs = (window.initialData && window.initialData.stops) || [
+    { key: "gyerim", name: "계림중학교", primary_label: "01041 · 황성주공2차.계림고 방면", opposite_label: "맞은편 · 황성주공1차/시내 방면" },
+    { key: "shinhan", name: "신한은행사거리", primary_label: "01232 · 성동시장 동편 방면", opposite_label: "맞은편 · 법원.동산병원 방면" },
+  ];
+
+  function renderClock() {
+    document.getElementById("clockPill").textContent = nowInfo().text;
+  }
+
+  function renderTimetable() {
+    const { min: nowMin } = nowInfo();
+    const filterBar = document.getElementById("filterBar");
+    filterBar.innerHTML = "";
+
+    let items = [], eyebrow = "", title = "", sub = "";
+
+    if (activeTab === "prugio") {
+      eyebrow = "터미널 → 현곡 푸르지오행";
+      title = "현곡 푸르지오행 시간표";
+      sub = "시외버스터미널 기점 출발 시각 (230·231·31번)";
+      ["all","230","231","31"].forEach(k => {
+        const b = document.createElement("button");
+        b.className = "chip" + (filterKey === k ? " active" : "");
+        b.textContent = k === "all" ? "전체" : `${k}번`;
+        b.onclick = () => { filterKey = k; renderTimetable(); };
+        filterBar.appendChild(b);
+      });
+      items = DATA_PRUGIO.filter(x => filterKey === "all" || x.route === filterKey);
+    } else {
+      eyebrow = "현곡 푸르지오 → 경주시내행";
+      title = "경주시내행 시간표";
+      sub = "현곡 푸르지오 회차·출발 시각 (230·231·30번)";
+      ["all","230","231","30"].forEach(k => {
+        const b = document.createElement("button");
+        b.className = "chip" + (filterKey === k ? " active" : "");
+        b.textContent = k === "all" ? "전체" : `${k}번`;
+        b.onclick = () => { filterKey = k; renderTimetable(); };
+        filterBar.appendChild(b);
+      });
+      items = DATA_CITY.filter(x => filterKey === "all" || x.route === filterKey);
+    }
+
+    const upcoming = items.filter(x => toMin(x.dep) >= nowMin);
+    const nextBus = upcoming[0] || null;
+    const lastBus = items[items.length - 1] || null;
+
+    // Hero
+    document.getElementById("heroEyebrow").textContent = eyebrow;
+    const lastChip = document.getElementById("lastChip");
+    if (lastBus) {
+      const lastDiff = toMin(lastBus.dep) - nowMin;
+      if (lastDiff < 0) {
+        lastChip.textContent = `막차 ${lastBus.dep} 종료`;
+        lastChip.className = "last-chip urgent";
+      } else {
+        lastChip.textContent = `막차 ${lastBus.dep} · ${fmtDiff(lastDiff)} 남음`;
+        lastChip.className = "last-chip" + (lastDiff <= 60 ? " urgent" : "");
+      }
+    }
+
+    const heroBig = document.getElementById("heroBig");
+    const heroRoute = document.getElementById("heroRoute");
+    const heroDesc = document.getElementById("heroDesc");
+    const heroNext = document.getElementById("heroNext");
+    const alarmGroup = document.getElementById("alarmGroup");
+    const alarmBtn = document.getElementById("alarmBtn");
+
+    if (nextBus) {
+      const diff = toMin(nextBus.dep) - nowMin;
+      if (diff === 0) {
+        heroBig.textContent = "곧 출발";
+      } else if (diff >= 60) {
+        const h = Math.floor(diff / 60), m = diff % 60;
+        heroBig.innerHTML = `${h}<span class="u">시간</span> ${m}<span class="u">분 후</span>`;
+      } else {
+        heroBig.innerHTML = `${diff}<span class="u">분 후</span>`;
+      }
+      heroRoute.textContent = `${nextBus.route}번`;
+      heroRoute.style.background = ROUTE_COLORS[nextBus.route] || "var(--brand)";
+      heroDesc.textContent = `${nextBus.dep} ${nextBus.origin} 출발 · ${nextBus.via}`;
+      heroNext.textContent = upcoming[1]
+        ? `그다음 ${upcoming[1].route}번 · ${upcoming[1].dep} (${fmtDiff(toMin(upcoming[1].dep) - nowMin)} 후)`
+        : "오늘 마지막 배차예요";
+
+      const msg = `경주 버스 시간표 앱에서 ${nextBus.dep} ${nextBus.origin} 출발 ${nextBus.route}번 버스 5분 전에 알려 줘`;
+      alarmBtn.href = `prompt:${msg}`;
+      alarmGroup.classList.remove("hidden");
+    } else {
+      heroBig.textContent = "운행 종료";
+      heroRoute.textContent = "첫차 대기";
+      heroRoute.style.background = "#475569";
+      const first = items[0];
+      heroDesc.textContent = first ? `내일 첫차 ${first.dep} (${first.route}번) ${first.origin} 출발` : "";
+      heroNext.textContent = "오늘 모든 배차가 끝났어요";
+      alarmGroup.classList.add("hidden");
+    }
+
+    // List
+    document.getElementById("listTitle").textContent = title;
+    document.getElementById("listSub").textContent = sub;
+    document.getElementById("pastBtn").textContent = showPast ? "지난 버스 숨기기" : "지난 버스 보기";
+
+    const listEl = document.getElementById("ttList");
+    listEl.innerHTML = "";
+    const rows = showPast ? items : upcoming;
+
+    if (!rows.length) {
+      listEl.innerHTML = `<div class="empty">오늘 남은 버스가 없어요.<br>‘지난 버스 보기’를 눌러 전체 시간표를 볼 수 있어요.</div>`;
+      return;
+    }
+
+    rows.forEach(item => {
+      const diff = toMin(item.dep) - nowMin;
+      const isPast = diff < 0;
+      const isNext = nextBus && item === nextBus;
+
+      const row = document.createElement("div");
+      row.className = "row" + (isPast ? " past" : "") + (isNext ? " next" : "");
+
+      const badge = document.createElement("span");
+      badge.className = `badge b-${item.route}`;
+      badge.textContent = `${item.route}번`;
+
+      const mid = document.createElement("div");
+      mid.className = "mid";
+      const t = document.createElement("div");
+      t.className = "time-main";
+      t.textContent = item.dep;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = item.via;
+      mid.append(t, meta);
+
+      const right = document.createElement("div");
+      right.className = "right";
+      const eta = document.createElement("div");
+      eta.className = "eta" + (isPast ? " done" : isNext ? " soon" : "");
+      eta.textContent = isPast ? "출발함" : diff === 0 ? "곧 출발" : `${fmtDiff(diff)} 후`;
+      right.appendChild(eta);
+
+      row.append(badge, mid, right);
+      listEl.appendChild(row);
+    });
+  }
+
+  function sortFav(stopKey, rows) {
+    return [...(rows || [])].sort((a, b) => {
+      const fa = isFav(stopKey, a.line) ? 0 : 1;
+      const fb = isFav(stopKey, b.line) ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      return (a.seconds ?? 99999) - (b.seconds ?? 99999);
+    });
+  }
+
+  function makeLiveRow(stopKey, r, isOpp) {
+    const fav = isFav(stopKey, r.line);
+    const row = document.createElement("div");
+    row.className = "row" + (fav ? " fav" : "");
+
+    const left = document.createElement("div");
+    left.className = "arr-left";
+
+    const fb = document.createElement("button");
+    fb.className = "fav-btn" + (fav ? " on" : "");
+    fb.setAttribute("aria-label", `${r.line}번 즐겨찾기`);
+    fb.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>`;
+    fb.onclick = () => toggleFav(stopKey, r.line);
+
+    const badge = document.createElement("span");
+    const knownColor = ["230","231","30","31","210","41","273"].includes(r.line) ? `b-${r.line}` : "";
+    badge.className = "badge " + (isOpp ? "b-opp" : knownColor);
+    badge.textContent = `${r.line}번`;
+
+    left.append(fb, badge);
+
+    const mid = document.createElement("div");
+    mid.className = "mid";
+    const m = document.createElement("div");
+    m.className = "meta";
+    m.style.marginTop = "0";
+    m.textContent = r.stops_away !== null ? `${r.stops_away}개 정류장 전` : "위치 정보 없음";
+    mid.appendChild(m);
+
+    const right = document.createElement("div");
+    right.className = "right";
+    const eta = document.createElement("div");
+    let cls = "eta";
+    if (r.seconds !== null && r.seconds <= 240) cls += " hot";
+    else if (r.seconds !== null && r.seconds <= 600) cls += " mid";
+    eta.className = cls;
+    eta.textContent = fmtSec(r.seconds);
+    right.appendChild(eta);
+
+    row.append(left, mid, right);
+    return row;
+  }
+
+  function renderLive() {
+    const grid = document.getElementById("stopGrid");
+    grid.innerHTML = "";
+    const status = document.getElementById("liveStatus");
+    document.getElementById("oppBtn").textContent = showOpp ? "맞은편 숨기기" : "맞은편 보기";
+
+    if (fetching && !liveData) status.textContent = "실시간 도착 정보 불러오는 중...";
+    else if (liveData && liveData.fetched_at_kst) status.textContent = `${liveData.fetched_at_kst} 기준 실시간`;
+    else status.textContent = "새로고침을 눌러 주세요";
+
+    stopDefs.forEach(def => {
+      const data = liveData && liveData.stops ? liveData.stops[def.key] : null;
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const head = document.createElement("div");
+      head.className = "card-head";
+      const wrap = document.createElement("div");
+      const h = document.createElement("h2");
+      h.className = "card-title";
+      h.textContent = def.name;
+      const p = document.createElement("p");
+      p.className = "card-sub";
+      p.textContent = def.primary_label;
+      wrap.append(h, p);
+      head.appendChild(wrap);
+      card.appendChild(head);
+
+      const list = document.createElement("div");
+      list.className = "list";
+      if (!data) {
+        list.innerHTML = `<div class="empty">${fetching ? "도착 정보 확인 중..." : "아직 불러오지 못했어요."}</div>`;
+      } else {
+        const rows = sortFav(def.key, data.primary);
+        if (!rows.length) list.innerHTML = `<div class="empty">지금 곧 도착 예정인 버스가 없어요.</div>`;
+        else rows.forEach(r => list.appendChild(makeLiveRow(def.key, r, false)));
+      }
+      card.appendChild(list);
+
+      if (showOpp) {
+        const sd = document.createElement("div");
+        sd.className = "sub-div";
+        sd.textContent = def.opposite_label;
+        card.appendChild(sd);
+
+        const oppList = document.createElement("div");
+        oppList.className = "list";
+        const oppRows = data ? sortFav(def.key + "_opp", data.opposite) : [];
+        if (!oppRows.length) oppList.innerHTML = `<div class="empty">맞은편 도착 정보 없음</div>`;
+        else oppRows.forEach(r => oppList.appendChild(makeLiveRow(def.key + "_opp", r, true)));
+        card.appendChild(oppList);
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  async function loadLive() {
+    if (fetching) return;
+    fetching = true;
+    document.getElementById("refreshIcon").classList.add("spin");
+    renderLive();
+    try {
+      const res = await fetch("api/arrivals");
+      if (!res.ok) throw new Error(res.status);
+      liveData = await res.json();
+    } catch (e) {
+      document.getElementById("liveStatus").textContent = "조회에 실패했어요. 다시 눌러 주세요.";
+    } finally {
+      fetching = false;
+      document.getElementById("refreshIcon").classList.remove("spin");
+      renderLive();
+    }
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    filterKey = "all";
+    sessionStorage.setItem("gj_tab_v3", tab);
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    const isLive = tab === "live";
+    document.getElementById("pane-tt").classList.toggle("hidden", isLive);
+    document.getElementById("pane-live").classList.toggle("hidden", !isLive);
+    if (isLive) { renderLive(); loadLive(); }
+    else renderTimetable();
+  }
+
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  document.getElementById("pastBtn").onclick = () => { showPast = !showPast; renderTimetable(); };
+  document.getElementById("oppBtn").onclick = () => { showOpp = !showOpp; sessionStorage.setItem("gj_opp", showOpp ? "1" : "0"); renderLive(); };
+  document.getElementById("refreshBtn").onclick = () => loadLive();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      renderClock();
+      if (activeTab === "live") loadLive();
+      else renderTimetable();
+    }
+  });
+
+  renderClock();
+  switchTab(activeTab);
+  setInterval(() => {
+    renderClock();
+    if (activeTab !== "live") renderTimetable();
+  }, 30000);
+})();
+</script>
+<script>
+// GitHub Pages(독립 웹)용 안내: Pickle 앱 전용 prompt: 링크는 브라우저에서 열리지 않아요.
+(function () {
+  var toast = null, timer = null;
+  function showToast() {
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.setAttribute("role", "status");
+      toast.textContent = "이 버튼은 Pickle 앱에서 열었을 때만 동작해요.";
+      toast.style.cssText = "position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);background:#0F172A;color:#FFFFFF;font-size:13px;font-weight:600;line-height:1.4;padding:11px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(15,23,42,.28);z-index:99;text-align:center;pointer-events:none;opacity:0;transition:opacity 180ms ease;";
+      document.body.appendChild(toast);
+      requestAnimationFrame(function () { toast.style.opacity = "1"; });
+    } else {
+      toast.style.opacity = "1";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.style.opacity = "0"; }, 2600);
+  }
+  document.addEventListener("click", function (e) {
+    var node = e.target;
+    while (node && node.nodeType === 1 && node.localName !== "a") node = node.parentNode;
+    if (!node || node.nodeType !== 1) return;
+    var href = node.getAttribute("href") || "";
+    if (href.indexOf("prompt:") !== 0) return;
+    e.preventDefault();
+    showToast();
+  });
+})();
+</script>
+</body>
+</html>
