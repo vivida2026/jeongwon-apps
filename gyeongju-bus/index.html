@@ -609,6 +609,165 @@ document.currentScript.remove();
   }
 
   .hidden { display: none !important; }
+
+  /* QR Share */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .qr-btn {
+    appearance: none;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: transform 120ms ease;
+  }
+  .qr-btn:active { transform: scale(.96); }
+
+  .qr-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    text-align: left;
+  }
+  .qr-thumb-btn {
+    appearance: none;
+    border: 0;
+    background: #FFFFFF;
+    padding: 0;
+    border-radius: 12px;
+    line-height: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: transform 120ms ease;
+  }
+  .qr-thumb-btn:active { transform: scale(.97); }
+  .qr-thumb-btn img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    border-radius: 12px;
+    image-rendering: pixelated;
+  }
+  .qr-card-info { flex: 1; min-width: 0; }
+  .qr-card-title {
+    margin: 0 0 3px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .qr-card-desc {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .qr-card-url {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--brand);
+    line-height: 1.4;
+    word-break: break-all;
+    text-decoration: none;
+  }
+  .qr-card-url:active { opacity: .7; }
+
+  .qr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .qr-modal[hidden] { display: none; }
+  .qr-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .58);
+  }
+  .qr-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    max-height: calc(100% - 8px);
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 22px 20px 18px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .32);
+  }
+  .qr-dialog h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .qr-dialog-desc {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .qr-dialog-img {
+    display: block;
+    width: 225px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    image-rendering: pixelated;
+  }
+  .qr-dialog-url {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--brand);
+    line-height: 1.4;
+    word-break: break-all;
+    margin-bottom: 16px;
+  }
+  .qr-close {
+    appearance: none;
+    border: 0;
+    background: var(--ink);
+    color: var(--surface);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 120ms ease;
+  }
+  .qr-close:active { transform: scale(.97); }
 </style>
 </head>
 <body>
@@ -618,7 +777,10 @@ document.currentScript.remove();
       <span class="brand-dot"></span>
       <h1>경주 버스 시간표</h1>
     </div>
-    <div class="clock-pill" id="clockPill">--:--</div>
+    <div class="header-right">
+      <div class="clock-pill" id="clockPill">--:--</div>
+      <button class="qr-btn" id="qrOpen" type="button" aria-label="QR 코드로 공유" aria-haspopup="dialog" aria-controls="qrModal">QR</button>
+    </div>
   </div>
 
   <nav class="tabs" role="tablist">
@@ -680,11 +842,33 @@ document.currentScript.remove();
     <div class="stop-grid" id="stopGrid"></div>
   </section>
 
+  <section class="qr-card" id="qrCard" aria-labelledby="qrCardTitle">
+    <button class="qr-thumb-btn" id="qrCardOpen" type="button" aria-label="QR 코드 크게 보기" aria-haspopup="dialog" aria-controls="qrModal">
+      <img src="gyeongju-bus-qr.png" alt="경주 버스 시간표 QR 코드" width="90" height="90">
+    </button>
+    <div class="qr-card-info">
+      <h2 class="qr-card-title" id="qrCardTitle">이 페이지 공유하기</h2>
+      <p class="qr-card-desc">다른 폰 카메라로 스캔하면 현곡↔시내 버스 시간표가 바로 열려요</p>
+      <a class="qr-card-url" id="qrCardUrl" href="https://vivida2026.github.io/jeongwon-apps/gyeongju-bus/" target="_blank" rel="noopener noreferrer">https://vivida2026.github.io/jeongwon-apps/gyeongju-bus/</a>
+    </div>
+  </section>
+
   <p class="note">
     청소년(만 6~18세) 교통카드 생년월일 등록 시 경주 시내버스 무료<br>
     출처: 경주시 공식 시간표(2026-07 기준) · 국토교통부 TAGO 실시간<br>
     도로 사정 및 운행 변경에 따라 실제 시각과 다를 수 있어요.
   </p>
+</div>
+
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+  <div class="qr-backdrop" id="qrBackdrop"></div>
+  <div class="qr-dialog" role="document">
+    <h2 id="qrModalTitle">QR 코드로 공유</h2>
+    <p class="qr-dialog-desc">다른 폰 카메라로 스캔하면 현곡↔시내 버스 시간표가 바로 열려요</p>
+    <img class="qr-dialog-img" id="qrModalImg" src="gyeongju-bus-qr.png" alt="경주 버스 시간표 QR 코드" width="225" height="225">
+    <div class="qr-dialog-url">https://vivida2026.github.io/jeongwon-apps/gyeongju-bus/</div>
+    <button class="qr-close" id="qrClose" type="button">닫기</button>
+  </div>
 </div>
 
 <script>window.initialData = {"source": "경주시 · 국토교통부 TAGO", "stops": [{"key": "gyerim", "name": "계림중학교", "opposite_id": "KUB352000869", "opposite_label": "맞은편 · 황성주공1차/시내 방면", "primary_id": "KUB352000899", "primary_label": "01041 · 황성주공2차.계림고 방면"}, {"key": "shinhan", "name": "신한은행사거리", "opposite_id": "KUB352001285", "opposite_label": "맞은편 · 법원.동산병원 방면", "primary_id": "KUB352001238", "primary_label": "01232 · 성동시장 동편 방면"}]};</script>
@@ -1190,6 +1374,34 @@ document.currentScript.remove();
     renderClock();
     if (activeTab !== "live") renderTimetable();
   }, 30000);
+})();
+</script>
+<script>
+// QR 공유: 상단 QR 버튼 · 하단 QR 카드 · QR 모달 (기존 탭/토스트/알림에는 관여하지 않음)
+(function () {
+  var modal = document.getElementById("qrModal");
+  if (!modal) return;
+  var lastFocus = null;
+  function openModal(opener) {
+    lastFocus = opener || document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("qrClose").focus();
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("qrOpen").addEventListener("click", function () { openModal(this); });
+  document.getElementById("qrCardOpen").addEventListener("click", function () { openModal(this); });
+  document.getElementById("qrClose").addEventListener("click", closeModal);
+  document.getElementById("qrBackdrop").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) closeModal();
+  });
 })();
 </script>
 <script>
