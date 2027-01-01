@@ -175,7 +175,7 @@ document.currentScript.remove();
   /* Tabs */
   .tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 5px;
     padding: 4px;
     background: var(--surface);
@@ -804,6 +804,11 @@ document.currentScript.remove();
   .search-input:focus {
     box-shadow: 0 0 0 2px var(--brand);
   }
+  .search-form { display:flex; gap:8px; margin:4px 0 12px; }
+  .search-input { flex:1; min-width:0; padding:12px 14px; border:1.5px solid #dbe2ef; border-radius:14px; font-size:15px; font-weight:600; outline:none; background:#fff; }
+  .search-input:focus { border-color:var(--brand); }
+  .search-btn { padding:0 18px; border:0; border-radius:14px; background:var(--brand); color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
+  .quick-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
   .search-res-item {
     display: flex;
     align-items: center;
@@ -1210,6 +1215,7 @@ document.currentScript.remove();
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="prugio" role="tab">푸르지오행(집)</button>
     <button class="tab" data-tab="city" role="tab">시내행(외출)</button>
+    <button class="tab" data-tab="live" role="tab">내 정류장</button>
     <button class="tab" data-tab="search" role="tab">정류장 검색</button>
   </nav>
 
@@ -1252,25 +1258,40 @@ document.currentScript.remove();
     </div>
   </section>
 
-  <!-- LIVE STOPS PANE (정적 웹: 시간표 전용 안내 카드) -->
+  <!-- MY STOPS PANE -->
   <section id="pane-live" class="hidden">
-    <div class="static-bar"><span class="dot"></span><span>시간표 전용 웹</span></div>
-    <div class="card notice-card">
-      <div class="notice-icon" aria-hidden="true"><svg class="glyph"><use href="#glyph-clock"></use></svg></div>
-      <h2 class="notice-title">실시간 도착 정보는 피클 링크에서 볼 수 있어요</h2>
-      <p class="notice-desc">이 웹페이지는 시간표 전용이라 실시간 버스 위치·도착 조회는 지원되지 않아요. 아래 버튼을 누르면 실시간·내 정류장 추가가 되는 버전으로 열려요.</p>
-      <a class="notice-cta" href="https://pickle.com/m/cQQ7KK-yJpS_6nKuZhz2eg" target="_blank" rel="noopener">실시간 버전 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
-      <p class="notice-foot">푸르지오행·시내행 탭의 고정 시간표와 노선 안내는 여기서 바로 볼 수 있어요.</p>
+    <div class="card">
+      <div class="card-head"><div>
+        <h2 class="card-title">내 정류장</h2>
+        <p class="card-sub">저장한 정류장과 지나는 노선이에요. 실시간 도착 시간은 제공되지 않아요.</p>
+      </div></div>
+      <div id="myStopsList"></div>
     </div>
   </section>
 
-  <!-- DEDICATED SEARCH TAB (정적 웹: 피클 링크 안내 카드) -->
+  <!-- SEARCH TAB -->
   <section id="pane-search" class="hidden">
-    <div class="card notice-card">
-      <div class="notice-icon" aria-hidden="true"><svg class="glyph"><use href="#glyph-search"></use></svg></div>
-      <h2 class="notice-title">정류장 검색·추가는 피클 링크에서 지원돼요</h2>
-      <p class="notice-desc">내 정류장을 직접 검색하고 저장하는 기능은 실시간 서버가 연결된 버전에서 쓸 수 있어요.</p>
-      <a class="notice-cta" href="https://pickle.com/m/cQQ7KK-yJpS_6nKuZhz2eg" target="_blank" rel="noopener">실시간 버전 열기<svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg></a>
+    <div class="card">
+      <div class="card-head"><div>
+        <h2 class="card-title">정류장 검색</h2>
+        <p class="card-sub">현곡 노선(30·31·230·231·301·306번) 경유 정류장 안에서 찾아요.</p>
+      </div></div>
+      <form class="search-form" id="searchForm">
+        <input class="search-input" id="searchInput" type="search" placeholder="정류장 이름 (예: 계림중)" autocomplete="off">
+        <button class="search-btn" type="submit">검색</button>
+      </form>
+      <div class="quick-row">
+        <button class="chip" type="button" data-quick="현곡 푸르지오">현곡 푸르지오</button>
+        <button class="chip" type="button" data-quick="계림중">계림중</button>
+        <button class="chip" type="button" data-quick="신한은행">신한은행</button>
+        <button class="chip" type="button" data-quick="서경주역">서경주역</button>
+        <button class="chip" type="button" data-quick="">전체 보기</button>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2 class="card-title">내 정류장에 저장한 곳</h2></div></div>
+      <div id="savedCustomList"></div>
     </div>
   </section>
 
@@ -1495,6 +1516,38 @@ document.currentScript.remove();
   };
   const KEY_STOPS = ["계림중학교", "신한은행사거리", "현곡 푸르지오", "현곡 푸르지오 입구"];
 
+  // 정적 검색용 정류장 목록: 앱 안 노선 경유지에서 자동 구성
+  const STOP_ROUTES = {};
+  Object.entries(ROUTE_INFO).forEach(([route, info]) => {
+    info.stops.forEach(name => {
+      if (!STOP_ROUTES[name]) STOP_ROUTES[name] = new Set();
+      STOP_ROUTES[name].add(route);
+    });
+  });
+  const ALL_STOPS = Object.keys(STOP_ROUTES).sort((a,b)=>a.localeCompare(b,"ko"));
+  const MY_STOPS_KEY = "gj_my_stops_v1";
+  function getMyStops(){ try{ const v=JSON.parse(localStorage.getItem(MY_STOPS_KEY)||"[]"); return Array.isArray(v)?v.filter(n=>STOP_ROUTES[n]):[]; }catch(e){ return []; } }
+  function setMyStops(list){ localStorage.setItem(MY_STOPS_KEY, JSON.stringify(list)); }
+  function routesText(name){ return [...(STOP_ROUTES[name]||[])].sort((a,b)=>Number(a)-Number(b)).map(r=>r+"번").join(" · "); }
+  function stopRow(name){
+    const saved = getMyStops().includes(name);
+    const el=document.createElement("div"); el.className="search-res-item";
+    const info=document.createElement("div");
+    const nm=document.createElement("div"); nm.style.fontWeight="700"; nm.style.fontSize="14px"; nm.textContent=name;
+    const sb=document.createElement("div"); sb.className="meta"; sb.textContent=routesText(name);
+    info.append(nm,sb);
+    const btn=document.createElement("button"); btn.className="mini-btn"+(saved?" danger":" solid");
+    btn.textContent=saved?"삭제":"내 정류장 추가";
+    btn.onclick=()=>{ const cur=getMyStops(); setMyStops(saved?cur.filter(n=>n!==name):[...cur,name]); renderMyStops(); renderSavedCustomList(); runStopSearch(document.getElementById("searchInput").value.trim(), true); };
+    el.append(info,btn); return el;
+  }
+  function renderMyStops(){
+    const el=document.getElementById("myStopsList"); if(!el) return;
+    const list=getMyStops(); el.innerHTML="";
+    if(!list.length){ el.innerHTML=`<div class="empty">아직 저장한 정류장이 없어요.<br>‘정류장 검색’ 탭에서 찾아 추가해 보세요.</div>`; return; }
+    list.forEach(name=>el.appendChild(stopRow(name)));
+  }
+
   function openRouteModal(routeNum) {
     const key = String(routeNum).replace(/번$/, "");
     const info = ROUTE_INFO[key];
@@ -1565,10 +1618,10 @@ document.currentScript.remove();
 
   // ===== State =====
   // "live"(내 정류장) 탭은 제거됨 → 예전에 저장된 값이어도 "prugio"(푸르지오행(집))로 안전하게 폴백
-  const REMOVED_TABS = { live: "prugio" };
+  const REMOVED_TABS = {};
   let activeTab = sessionStorage.getItem("gj_tab_v4") || "prugio";
   if (REMOVED_TABS[activeTab]) activeTab = REMOVED_TABS[activeTab];
-  if (!["prugio", "city", "search"].includes(activeTab)) activeTab = "prugio";
+  if (!["prugio", "city", "live", "search"].includes(activeTab)) activeTab = "prugio";
   let boardingId = { prugio: "origin", city: "origin" };
   let filterKey = "all";
   let showPast = false;
@@ -1954,86 +2007,26 @@ document.currentScript.remove();
   }
 
   function renderSavedCustomList() {
-    if (IS_STATIC_WEB) return;
     const el = document.getElementById("savedCustomList");
     if (!el) return;
-    const customs = getCustomStops();
-    el.innerHTML = "";
-    if (!customs.length) {
-      el.innerHTML = `<div class="empty">아직 추가한 정류장이 없어요.<br>위에서 검색해 추가하면 ‘내 정류장’ 탭에 표시돼요.</div>`;
-      return;
-    }
-    customs.forEach(cs => {
-      const row = document.createElement("div");
-      row.className = "search-res-item";
-      const info = document.createElement("div");
-      const nm = document.createElement("div");
-      nm.style.fontWeight = "700";
-      nm.style.fontSize = "14px";
-      nm.textContent = cs.name;
-      const sb = document.createElement("div");
-      sb.className = "meta";
-      sb.textContent = `정류장 ID: ${cs.stop_id}`;
-      info.append(nm, sb);
-      const del = document.createElement("button");
-      del.className = "mini-btn danger";
-      del.textContent = "삭제";
-      del.onclick = () => { removeCustomStop(cs.stop_id); renderSavedCustomList(); };
-      row.append(info, del);
-      el.appendChild(row);
-    });
+    const list = getMyStops(); el.innerHTML = "";
+    if (!list.length) { el.innerHTML = `<div class="empty">아직 추가한 정류장이 없어요.<br>위에서 검색해 추가하면 ‘내 정류장’ 탭에 표시돼요.</div>`; return; }
+    list.forEach(name => el.appendChild(stopRow(name)));
   }
 
-  async function runStopSearch(q) {
-    if (IS_STATIC_WEB) return; // 정적 웹: api/search 서버 없음 (검색 입력창도 없음)
+  function runStopSearch(q, keep) {
     const box = document.getElementById("searchResults");
-    if (!q) return;
-    document.getElementById("searchInput").value = q;
-    box.innerHTML = `<div class="empty">‘${q}’ 검색 중...</div>`;
-    try {
-      const res = await fetch(`api/search?q=${encodeURIComponent(q)}`);
-      const j = await res.json();
-      box.innerHTML = "";
-      if (!j.ok || !j.stops || !j.stops.length) {
-        box.innerHTML = `<div class="empty">일치하는 정류장을 찾지 못했어요.<br>다른 이름이나 짧은 단어로 다시 검색해 보세요.</div>`;
-        return;
-      }
-      j.stops.forEach(s => {
-        const el = document.createElement("div");
-        el.className = "search-res-item";
-        const info = document.createElement("div");
-        const nm = document.createElement("div");
-        nm.style.fontWeight = "700";
-        nm.style.fontSize = "14px";
-        nm.textContent = s.name;
-        const sb = document.createElement("div");
-        sb.className = "meta";
-        sb.textContent = s.arrivals.length
-          ? `${s.arrivals.slice(0, 4).map(a => a.line + "번").join(" · ")} 등 (${s.stop_id})`
-          : `정류장 ID: ${s.stop_id}`;
-        info.append(nm, sb);
-
-        const add = document.createElement("button");
-        add.className = "mini-btn solid";
-        const exists = !!localStorage.getItem(`cstop_${s.stop_id}`);
-        add.textContent = exists ? "추가됨" : "추가";
-        add.disabled = exists;
-        add.onclick = () => {
-          addCustomStop({ stop_id: s.stop_id, name: s.name, query: q, lat: s.lat, lng: s.lng });
-          add.textContent = "추가됨";
-          add.disabled = true;
-          renderSavedCustomList();
-        };
-        el.append(info, add);
-        box.appendChild(el);
-      });
-    } catch (err) {
-      box.innerHTML = `<div class="empty">검색에 실패했어요. 잠시 후 다시 시도해 주세요.</div>`;
-    }
+    if (!box) return;
+    if (!keep) document.getElementById("searchInput").value = q;
+    const norm = t => String(t||"").replace(/\s+/g,"");
+    const hits = ALL_STOPS.filter(name => !q || norm(name).includes(norm(q)));
+    box.innerHTML = "";
+    if (!hits.length) { box.innerHTML = `<div class="empty">일치하는 정류장을 찾지 못했어요.<br>다른 이름이나 짧은 단어로 다시 검색해 보세요.</div>`; return; }
+    hits.forEach(name => box.appendChild(stopRow(name)));
   }
 
   // Search form & quick chips (정적 웹에서는 검색 UI 자체가 없어 연결하지 않음)
-  if (!IS_STATIC_WEB) {
+  {
     document.getElementById("searchForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       runStopSearch(document.getElementById("searchInput").value.trim());
@@ -2046,7 +2039,7 @@ document.currentScript.remove();
   function switchTab(tab) {
     // 제거된 "live" 탭으로 진입하면 푸르지오행(집) 탭으로 안전하게 폴백
     if (REMOVED_TABS[tab]) tab = REMOVED_TABS[tab];
-    if (!["prugio", "city", "search"].includes(tab)) tab = "prugio";
+    if (!["prugio", "city", "live", "search"].includes(tab)) tab = "prugio";
     activeTab = tab;
     filterKey = "all";
     sessionStorage.setItem("gj_tab_v4", tab);
@@ -2056,11 +2049,8 @@ document.currentScript.remove();
     document.getElementById("pane-tt").classList.toggle("hidden", isLive || isSearch);
     document.getElementById("pane-live").classList.toggle("hidden", !isLive);
     document.getElementById("pane-search").classList.toggle("hidden", !isSearch);
-    if (isLive) {
-      // 정적 웹에서는 안내 카드만 보이고 네트워크 요청을 하지 않음
-      if (!IS_STATIC_WEB) { renderLive(); loadLive(false); }
-    }
-    else if (isSearch) { if (!IS_STATIC_WEB) renderSavedCustomList(); }
+    if (isLive) { renderMyStops(); }
+    else if (isSearch) { renderSavedCustomList(); runStopSearch(document.getElementById("searchInput").value.trim(), true); }
     else renderTimetable();
   }
 
