@@ -818,6 +818,15 @@ document.currentScript.remove();
     border-radius: 12px;
     background: var(--surface-2);
   }
+  .stop-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .stop-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .live-panel { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 13px; line-height: 1.5; }
+  .live-panel .live-dir { font-weight: 700; margin: 6px 0 2px; }
+  .live-panel .live-dir:first-child { margin-top: 0; }
+  .live-row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .live-row .live-route { font-weight: 700; }
+  .live-note { color: var(--muted, #6b7280); }
+  .live-retry { margin-top: 8px; }
   .empty {
     padding: 18px 10px;
     text-align: center;
@@ -1263,7 +1272,7 @@ document.currentScript.remove();
     <div class="card">
       <div class="card-head"><div>
         <h2 class="card-title">내 정류장</h2>
-        <p class="card-sub">저장한 정류장과 지나는 노선이에요. 실시간 도착 시간은 제공되지 않아요.</p>
+        <p class="card-sub">저장한 정류장과 지나는 노선이에요. ‘실시간’ 버튼으로 도착 예정 시간을 볼 수 있어요.</p>
       </div></div>
       <div id="myStopsList"></div>
     </div>
@@ -1529,17 +1538,89 @@ document.currentScript.remove();
   function getMyStops(){ try{ const v=JSON.parse(localStorage.getItem(MY_STOPS_KEY)||"[]"); return Array.isArray(v)?v.filter(n=>STOP_ROUTES[n]):[]; }catch(e){ return []; } }
   function setMyStops(list){ localStorage.setItem(MY_STOPS_KEY, JSON.stringify(list)); }
   function routesText(name){ return [...(STOP_ROUTES[name]||[])].sort((a,b)=>Number(a)-Number(b)).map(r=>r+"번").join(" · "); }
+
+  // TAGO 실시간 버스 도착 (국토교통부 버스도착정보, 경주 cityCode 37130)
+  const TAGO_KEY = "2afe5fc8f4543b602cd819542344cf82047204b3917c5ffe05a4b2b25bbceadc";
+  const TAGO_CITY = "37130";
+  // nodeId가 확인된 정류장만 실시간 조회 가능 (initialData stops 기준)
+  const NODE_IDS = {};
+  ((window.initialData && window.initialData.stops) || []).forEach(st => {
+    const dirs = [];
+    if (st.primary_id) dirs.push({ id: st.primary_id, label: st.primary_label || st.name });
+    if (st.opposite_id) dirs.push({ id: st.opposite_id, label: st.opposite_label || (st.name + " 맞은편") });
+    if (dirs.length) NODE_IDS[st.name] = dirs;
+  });
+  async function fetchArrivals(nodeId){
+    const url = "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList"
+      + "?serviceKey=" + encodeURIComponent(TAGO_KEY)
+      + "&cityCode=" + TAGO_CITY + "&nodeId=" + encodeURIComponent(nodeId)
+      + "&_type=json&numOfRows=20&pageNo=1";
+    const res = await fetch(url);
+    const data = await res.json().catch(() => null);
+    const err = data && data.OpenAPI_ServiceResponse && data.OpenAPI_ServiceResponse.cmmMsgHeader;
+    if (err) throw new Error(err.errMsg || "API 오류");
+    const header = data && data.response && data.response.header;
+    if (!header || String(header.resultCode) !== "00") throw new Error((header && header.resultMsg) || "API 오류");
+    let items = data.response.body && data.response.body.items && data.response.body.items.item;
+    if (!items) return [];
+    if (!Array.isArray(items)) items = [items];
+    return items.sort((a,b) => (a.arrtime||0) - (b.arrtime||0));
+  }
+  async function renderLivePanel(panel, name){
+    const dirs = NODE_IDS[name];
+    if (!dirs) {
+      panel.innerHTML = `<div class="live-note">이 정류장은 실시간 조회용 코드가 아직 없어서 도착 시간을 볼 수 없어요.<br>지금은 계림중학교·신한은행사거리만 실시간 조회가 돼요.</div>`;
+      return;
+    }
+    panel.innerHTML = `<div class="live-note">실시간 도착 정보를 불러오는 중…</div>`;
+    try {
+      const results = await Promise.all(dirs.map(async d => ({ label: d.label, items: await fetchArrivals(d.id) })));
+      panel.innerHTML = "";
+      results.forEach(({label, items}) => {
+        const h = document.createElement("div"); h.className = "live-dir"; h.textContent = label; panel.appendChild(h);
+        if (!items.length) {
+          const n = document.createElement("div"); n.className = "live-note"; n.textContent = "도착 예정 버스가 없어요."; panel.appendChild(n);
+        }
+        items.forEach(it => {
+          const row = document.createElement("div"); row.className = "live-row";
+          const mins = Math.max(0, Math.round((it.arrtime || 0) / 60));
+          const left = document.createElement("span"); left.className = "live-route"; left.textContent = (it.routeno || "-") + "번";
+          const right = document.createElement("span");
+          right.textContent = (mins <= 0 ? "곧 도착" : mins + "분 후") + (it.arrprevstationcnt != null ? ` · ${it.arrprevstationcnt}개 정류장 전` : "");
+          row.append(left, right); panel.appendChild(row);
+        });
+      });
+      const retry = document.createElement("button"); retry.className = "mini-btn live-retry"; retry.textContent = "새로고침";
+      retry.onclick = () => renderLivePanel(panel, name); panel.appendChild(retry);
+    } catch (e) {
+      panel.innerHTML = `<div class="live-note">실시간 정보를 불러오지 못했어요. 발급 직후에는 열쇠 동기화에 최대 1시간쯤 걸릴 수 있어요. 잠시 뒤 다시 눌러 주세요.</div>`;
+      const retry = document.createElement("button"); retry.className = "mini-btn live-retry"; retry.textContent = "다시 시도";
+      retry.onclick = () => renderLivePanel(panel, name); panel.appendChild(retry);
+    }
+  }
   function stopRow(name){
     const saved = getMyStops().includes(name);
+    const wrap=document.createElement("div"); wrap.className="stop-wrap";
     const el=document.createElement("div"); el.className="search-res-item";
     const info=document.createElement("div");
     const nm=document.createElement("div"); nm.style.fontWeight="700"; nm.style.fontSize="14px"; nm.textContent=name;
     const sb=document.createElement("div"); sb.className="meta"; sb.textContent=routesText(name);
     info.append(nm,sb);
+    const btns=document.createElement("div"); btns.className="stop-btns";
+    const liveBtn=document.createElement("button"); liveBtn.className="mini-btn"; liveBtn.textContent="실시간";
+    const panel=document.createElement("div"); panel.className="live-panel hidden";
+    liveBtn.onclick=()=>{
+      const opening = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !opening);
+      if (opening) renderLivePanel(panel, name);
+    };
     const btn=document.createElement("button"); btn.className="mini-btn"+(saved?" danger":" solid");
     btn.textContent=saved?"삭제":"내 정류장 추가";
     btn.onclick=()=>{ const cur=getMyStops(); setMyStops(saved?cur.filter(n=>n!==name):[...cur,name]); renderMyStops(); renderSavedCustomList(); runStopSearch(document.getElementById("searchInput").value.trim(), true); };
-    el.append(info,btn); return el;
+    btns.append(liveBtn,btn);
+    el.append(info,btns);
+    wrap.append(el,panel);
+    return wrap;
   }
   function renderMyStops(){
     const el=document.getElementById("myStopsList"); if(!el) return;
