@@ -360,6 +360,9 @@ document.currentScript.remove();
     align-items: center;
     gap: 6px;
     text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
     background: #FFFFFF;
     color: #0F172A;
     font-size: 13px;
@@ -1243,11 +1246,11 @@ document.currentScript.remove();
       <div class="hero-actions">
         <span class="hero-next" id="heroNext"></span>
         <div class="alarm-group" id="alarmGroup">
-          <a class="alarm-link" id="alarmBtn" href="prompt:현곡 전용 버스 시간표 앱에서 내가 선택한 다음 버스 출발 5분 전에 알려 줘">
+          <button type="button" class="alarm-link" id="alarmBtn">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
             5분 전 알림
-          </a>
-          <span class="alarm-hint">피클 앱 전용 · 누르면 출발 5분 전에<br>봉구가 메시지로 알려 드려요</span>
+          </button>
+          <span class="alarm-hint">누르면 출발 5분 전에 알려드려요<br>(이 화면을 열어둔 동안)</span>
         </div>
       </div>
     </div>
@@ -1356,7 +1359,7 @@ document.currentScript.remove();
 (function() {
   // ===== GitHub Pages 정적 배포본 (정적 호스팅 전용) =====
   // 이 파일은 GitHub Pages 전용이라 api/arrivals·api/search·embed/googlemap 서버가 없습니다.
-  // 실시간 도착 조회·정류장 검색/추가는 Pickle 링크(실시간 버전)에서만 동작하므로,
+  // 실시간 도착 조회·정류장 검색/추가,
   // 여기서는 네트워크 요청 없이 안내 카드(#pane-live · #pane-search)만 보여 줍니다.
   const IS_STATIC_WEB = true;
 
@@ -1802,12 +1805,15 @@ document.currentScript.remove();
         ? `그다음 ${upcoming[1].route}번 · ${upcoming[1].showDep} (${fmtDiff(upcoming[1].showMin - nowMin)} 후)`
         : "오늘 마지막 배차예요";
       alarmBtn.onclick = () => {
-        localStorage.setItem("selected_alarm_bus", JSON.stringify({
+        const info = {
           route: nextBus.route,
           dep: nextBus.showDep,
+          showMin: nextBus.showMin,
           stop: nextBus.stopName,
           direction: isPrugio ? "현곡 푸르지오행" : "경주시내행",
-        }));
+        };
+        localStorage.setItem("selected_alarm_bus", JSON.stringify(info));
+        if (window.__setBusAlarm) window.__setBusAlarm(info);
       };
       alarmGroup.classList.remove("hidden");
     } else {
@@ -2207,32 +2213,47 @@ document.currentScript.remove();
 })();
 </script>
 <script>
-// GitHub Pages(독립 웹)용 안내: Pickle 앱 전용 prompt: 링크는 브라우저에서 열리지 않아요.
+// 출발 5분 전 알림: 이 페이지가 열려 있는 동안 브라우저 알림(거부 시 화면 토스트)으로 알려요.
 (function () {
-  var toast = null, timer = null;
-  function showToast() {
+  var toast = null, toastTimer = null, alarmTimer = null;
+  function showToast(msg, ms) {
     if (!toast) {
       toast = document.createElement("div");
       toast.setAttribute("role", "status");
-      toast.textContent = "이 버튼은 Pickle 앱에서 열었을 때만 동작해요.";
       toast.style.cssText = "position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);background:#0F172A;color:#FFFFFF;font-size:13px;font-weight:600;line-height:1.4;padding:11px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(15,23,42,.28);z-index:99;text-align:center;pointer-events:none;opacity:0;transition:opacity 180ms ease;";
       document.body.appendChild(toast);
-      requestAnimationFrame(function () { toast.style.opacity = "1"; });
-    } else {
-      toast.style.opacity = "1";
     }
-    clearTimeout(timer);
-    timer = setTimeout(function () { toast.style.opacity = "0"; }, 2600);
+    toast.textContent = msg;
+    requestAnimationFrame(function () { toast.style.opacity = "1"; });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.style.opacity = "0"; }, ms || 3200);
   }
-  document.addEventListener("click", function (e) {
-    var node = e.target;
-    while (node && node.nodeType === 1 && node.localName !== "a") node = node.parentNode;
-    if (!node || node.nodeType !== 1) return;
-    var href = node.getAttribute("href") || "";
-    if (href.indexOf("prompt:") !== 0) return;
-    e.preventDefault();
-    showToast();
-  });
+  function fire(info) {
+    var msg = info.route + "번 버스 " + info.dep + " 출발 5분 전이에요 (" + info.direction + ")";
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification("버스 출발 5분 전", { body: msg }); } catch (e) {}
+    }
+    showToast("🔔 " + msg, 8000);
+    var btn = document.getElementById("alarmBtn");
+    if (btn) btn.lastChild.textContent = " 5분 전 알림";
+  }
+  window.__setBusAlarm = function (info) {
+    clearTimeout(alarmTimer);
+    var now = new Date();
+    var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, info.showMin - 5, 0, 0);
+    var delay = target.getTime() - now.getTime();
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission().catch(function () {});
+    }
+    var btn = document.getElementById("alarmBtn");
+    if (delay <= 0) {
+      showToast(info.route + "번 " + info.dep + " 출발이 5분 이내예요. 지금 준비하세요!", 6000);
+      return;
+    }
+    alarmTimer = setTimeout(function () { fire(info); }, delay);
+    if (btn) btn.lastChild.textContent = " 알림 켜짐 ✓";
+    showToast(info.route + "번 " + info.dep + " 출발 5분 전에 알려드릴게요 (이 화면을 열어둔 동안)", 4000);
+  };
 })();
 </script>
 </body>
