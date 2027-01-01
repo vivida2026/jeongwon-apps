@@ -175,7 +175,7 @@ document.currentScript.remove();
   /* Tabs */
   .tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 5px;
     padding: 4px;
     background: var(--surface);
@@ -1210,7 +1210,6 @@ document.currentScript.remove();
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="prugio" role="tab">푸르지오행(집)</button>
     <button class="tab" data-tab="city" role="tab">시내행(외출)</button>
-    <button class="tab" data-tab="live" role="tab">내 정류장</button>
     <button class="tab" data-tab="search" role="tab">정류장 검색</button>
   </nav>
 
@@ -1565,7 +1564,11 @@ document.currentScript.remove();
   const PRUGIO_LINES = new Set(["230", "231", "30", "31", "301", "306"]);
 
   // ===== State =====
+  // "live"(내 정류장) 탭은 제거됨 → 예전에 저장된 값이어도 "prugio"(푸르지오행(집))로 안전하게 폴백
+  const REMOVED_TABS = { live: "prugio" };
   let activeTab = sessionStorage.getItem("gj_tab_v4") || "prugio";
+  if (REMOVED_TABS[activeTab]) activeTab = REMOVED_TABS[activeTab];
+  if (!["prugio", "city", "search"].includes(activeTab)) activeTab = "prugio";
   let boardingId = { prugio: "origin", city: "origin" };
   let filterKey = "all";
   let showPast = false;
@@ -2041,6 +2044,9 @@ document.currentScript.remove();
   }
 
   function switchTab(tab) {
+    // 제거된 "live" 탭으로 진입하면 푸르지오행(집) 탭으로 안전하게 폴백
+    if (REMOVED_TABS[tab]) tab = REMOVED_TABS[tab];
+    if (!["prugio", "city", "search"].includes(tab)) tab = "prugio";
     activeTab = tab;
     filterKey = "all";
     sessionStorage.setItem("gj_tab_v4", tab);
